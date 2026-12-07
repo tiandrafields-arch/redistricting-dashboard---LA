@@ -1,0 +1,25 @@
+
+/* December runoff participation. Editorial design without partisan color coding. */
+.december-early{margin:28px 0 46px;padding:28px 30px;background:#f7f4ed;border:1px solid #d8d1c4;border-top:6px solid #244d49;border-radius:4px;color:#21332f}
+.december-early .dec-eyebrow{font:700 .76rem/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#3c625d}
+.december-early h2{font:700 clamp(1.55rem,3vw,2.3rem)/1.15 Georgia,serif;max-width:22ch;margin:10px 0}
+.december-early p{max-width:86ch;line-height:1.6}
+.dec-number-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:24px 0;background:#d8d1c4;border:1px solid #d8d1c4}
+.dec-number-grid>div{background:#fffdf9;padding:18px;min-width:0}
+.dec-number-grid strong{display:block;font:700 clamp(1.55rem,3vw,2.35rem)/1.1 Georgia,serif;font-variant-numeric:tabular-nums;color:#173f3a}
+.dec-number-grid span{display:block;margin-top:10px;color:#354a46;font-size:.85rem;line-height:1.35}
+.dec-controls{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin:22px 0}
+.dec-controls label{display:block;font-weight:700;margin-bottom:6px}
+.dec-controls select{padding:11px 12px;min-height:48px;min-width:240px;max-width:100%;background:#fff;color:#21332f;border:2px solid #406b64;border-radius:4px;font:inherit}
+.dec-detail{background:#fffdf9;border:1px solid #d8d1c4;padding:20px;margin:14px 0;min-height:100px}
+.dec-detail h3{font:700 1.2rem Georgia,serif;margin:0 0 14px}
+.dec-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dec-detail-grid div{border-top:1px solid #ddd8cd;padding-top:12px}
+.dec-detail-grid strong{font-size:1.15rem;display:block;font-variant-numeric:tabular-nums}
+.dec-detail-grid span{color:#425550;font-size:.86rem;line-height:1.5}
+.dec-source{font-size:.85rem;color:#425550}
+.december-early a{color:#155b54;text-decoration:underline;text-underline-offset:3px}
+.december-early a:focus-visible,.december-early select:focus-visible{outline:3px solid #b56826;outline-offset:4px}
+.dec-unavailable{border-left:4px solid #a26031;padding-left:12px}
+@media(max-width:600px){.december-early{padding:20px 16px}.dec-number-grid{grid-template-columns:1fr}.dec-detail-grid{grid-template-columns:1fr}.dec-controls select{width:100%}}
+@media print{.december-early{background:#fff;border:2px solid #000}.dec-number-grid>div,.dec-detail{border:1px solid #555}}
