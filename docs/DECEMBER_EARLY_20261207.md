@@ -2,7 +2,7 @@
 
 Civic Lens Data is the product. Provisional Consulting LLC publishes this dashboard, with analysis by Tiandra Fields.
 
-The December 7 statewide snapshot below is preserved. The updated dashboard also uses the corresponding parish workbook. Its 4,412 detailed rows make it possible to report all six congressional district geographies and verify every parish subtotal across all 16 numeric fields. The Secretary of State’s December election guide confirms that Cameron, Iberia, Orleans and St. Bernard had no election. The November map now uses audited turnout by default.
+The December 7 statewide snapshot below is preserved. The updated dashboard also uses the corresponding parish workbook. Its 4,412 detailed rows make it possible to report all six congressional district geographies and verify every parish subtotal across all 16 numeric fields. The Secretary of State’s December election guide confirms that Cameron, Iberia, Orleans and St. Bernard had no election. The dashboard opens with December early and absentee counts and a map for the December 12 election. The November 3 primary archive contains the map of full election turnout audited on November 14.
 
 [Current source record and reproducible builds](../README.md) · [December primary sources and checksums](../data/sources/20261207/source_manifest.json) · [Secretary of State election guide](https://www.sos.la.gov/media/x2jfrc1e/louisiana-election-quick-facts.pdf)
 

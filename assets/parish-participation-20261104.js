@@ -82,6 +82,8 @@
     $('view-panel').setAttribute('aria-labelledby','view-'+view);
   }
   function saveURL() {
+    const archive = $('november-archive');
+    if (archive && (!archive.open || !archive.contains(document.activeElement))) return;
     const u=new URL(location.href);u.searchParams.delete('v');
     if(current==='state')u.searchParams.delete('parish');else u.searchParams.set('parish',current);
     u.searchParams.set('view',view);u.searchParams.set('group',group);u.searchParams.set('measure',measure);
@@ -204,7 +206,15 @@
     const u=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
     $('export-status').textContent='Spreadsheet ready. It includes the view, dates and an explanation of the numbers.';
   }
-  function permalink() { const u=new URL(location.href);u.hash='parish-map';return u.href; }
+  function permalink() {
+    const u = new URL(location.href);
+    u.hash = $('november-archive') ? 'november-parish-map' : 'parish-map';
+    if (current === 'state') u.searchParams.delete('parish'); else u.searchParams.set('parish', current);
+    u.searchParams.set('view', view);
+    u.searchParams.set('group', group);
+    u.searchParams.set('measure', measure);
+    return u.href;
+  }
   async function share(copyOnly=false) {
     const u=permalink();
     try {
@@ -268,7 +278,7 @@
       for(const e of document.querySelectorAll('#parish-map [disabled]'))e.disabled=false;
       bind();readURL();update();document.documentElement.dataset.parishReady='true';
       try{const g=await fetch('data/louisiana_parishes_2026.geojson');if(!g.ok)throw Error('Map unavailable');draw(await g.json());}catch(e){$('map-loading').textContent='Map unavailable. Use the parish menu to explore or download participation data.';document.documentElement.dataset.mapReady='error';}
-      if(location.hash==='#parish-comparison'){history.replaceState(null,'',location.pathname+location.search+'#parish-map');}if(location.hash==='#parish-map')requestAnimationFrame(()=>$('parish-map').scrollIntoView());
+      if(!$('november-archive') && location.hash==='#parish-comparison'){history.replaceState(null,'',location.pathname+location.search+'#parish-map');}if(location.hash==='#parish-map')requestAnimationFrame(()=>$('parish-map').scrollIntoView());
     } catch(e) {
       $('scope-label').textContent='Participation data could not be loaded or did not pass validation.';
       $('map-loading').textContent='Data unavailable. Use the official SOS links below.';

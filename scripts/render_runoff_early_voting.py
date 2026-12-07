@@ -4,6 +4,8 @@ from html import escape
 import json
 from pathlib import Path
 
+from december_map import render_december_map
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = "data/processed/early_voting_2026-12-12.json"
 PARISH_CSV = "data/processed/early_voting_parishes_2026-12-12.csv"
@@ -77,7 +79,7 @@ def profile_picker(data):
     options = "".join(f'<option value="{escape(row["parish_code"])}">{escape(row["parish"])}</option>' for row in records)
     return f'''<section id="december-parish-profile" aria-labelledby="civic-profile-title" tabindex="-1">
 <div class="civic-picker-row"><div><h2 id="civic-profile-title">Your December parish profile</h2>
-<p id="dec-profile-intro">Choose once to see your December figures, November map and voting plan for the same parish.</p></div>
+<p id="dec-profile-intro">Choose a parish to see who voted early, which contests are on the ballot and how to make a voting plan.</p></div>
 <div id="civic-picker-control" hidden><label for="civic-parish-select">Choose my parish</label>
 <select id="civic-parish-select"><option value="">Select a parish</option>{options}</select></div></div>
 <noscript><a href="#dec-parishes">Read the parish figures and ballot information</a></noscript>
@@ -121,10 +123,10 @@ def district_table(districts):
         for p in sorted(selected, key=lambda row: int(row["district"]))
     )
     return f"""<div class="dec-districts"><h3>House runoff districts</h3>
-<p>These are ballots from residents of each district across all December contests, including local races. A ballot can include a House race that the voter skipped.</p>
 <table><caption class="sr-only">Early and absentee ballots by congressional district</caption>
 <thead><tr><th scope="col">District</th><th scope="col">In person</th><th scope="col">Absentee</th><th scope="col">Total</th></tr></thead>
 <tbody>{rows}</tbody></table>
+<p>Counts include all ballots from district residents, including voters who skipped the House race.</p>
 <a href="{DISTRICT_CSV}" download>Download all district counts (CSV)</a></div>"""
 
 
@@ -145,15 +147,16 @@ def render(data):
         raise ValueError("Expected four parishes with no December election")
     missing = ", ".join(no_election[:-1]) + ", and " + no_election[-1]
     return f"""{START}
-{profile_picker(data)}
 <section id="december-early" aria-labelledby="dec-title">
-<h2 id="dec-title"><span id="december-early-voting">December early and absentee voting</span></h2>
-<p class="dec-dateline">Louisiana Secretary of State · Through {through}</p>
+<h2 id="dec-title"><span id="december-early-voting">Statewide participation</span></h2>
+<p class="dec-dateline"><span>Through <strong>{through}</strong></span><span>Published {printed:%B} {printed.day} · <a href="{escape(data["source_url"], quote=True)}">Louisiana Secretary of State</a></span></p>
 <div class="dec-overview"><div class="dec-state"><dl class="dec-summary">{cards}</dl>
 <div class="dec-method-bar" aria-hidden="true"><span style="width:{in_person_share:.4f}%"></span></div>
 <p class="dec-method-caption"><span>{in_person_share:.1f}% in person</span><span>{absentee_share:.1f}% absentee</span></p>
-<p>In person early voting ended December 5. Absentee ballots can still arrive. The state issued these cumulative participation figures before certification of the December election results.</p></div>
+<p>In person early voting ended December 5. The absentee count can grow as registrars receive more ballots.</p></div>
 {district_table(data["districts"])}</div>
+{render_december_map(data)}
+{profile_picker(data)}
 <details class="dec-disclosure"><summary>Explore all statewide voting statistics</summary>
 {breakdown(state, 3)}
 <p class="fine">Percentages are shares of all reported early and absentee ballots in the selected geography. Unclassified is the difference between the total and the two sex columns the state publishes. The military and overseas figures and the assistance figures describe people already included in the total. Party is the voter’s registration.</p></details>

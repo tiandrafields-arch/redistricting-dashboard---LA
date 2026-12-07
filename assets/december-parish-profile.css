@@ -1,36 +1,36 @@
 /* A shareable and printable December profile keeps its attribution with its figures. */
 #dec-profile-content { margin: 1rem 0; min-width: 0; }
 .dp-sheet {
-  background: #0b1424; color: #fdfaf4; border-top: 4px solid #00e5ff;
+  background: white; color: var(--lens-ink); border: 1px solid var(--lens-rule); border-top: 2px solid var(--lens-night);
   padding: clamp(.95rem, 3vw, 2.2rem); font-family: Inter, Arial, sans-serif; min-width: 0;
 }
-.dp-sheet .dp-brand { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .8rem; border-bottom: 1px solid #526072; padding-bottom: .75rem; }
-.dp-brand strong { color: white; font: 650 1.25rem/1.2 "Space Grotesk", Arial, sans-serif; letter-spacing: -.045em; }
-.dp-brand span, .dp-sheet .dp-through, .dp-sheet .dp-observation, .dp-sheet .dp-source { color: #c7d3e8; }
+.dp-sheet .dp-brand { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .8rem; border-bottom: 1px solid var(--lens-rule); padding-bottom: .75rem; }
+.dp-brand strong { color: var(--lens-night); font: 650 1.25rem/1.2 var(--lens-wordmark); letter-spacing: -.045em; }
+.dp-brand span, .dp-sheet .dp-through, .dp-sheet .dp-observation, .dp-sheet .dp-source { color: var(--lens-muted); }
 .dp-brand span { font-size: .79rem; }
 .dp-sheet .dp-heading { margin: 1.15rem 0 .5rem; }
-.dp-sheet .dp-heading p { font-size: .8rem; color: #a6edf5; margin: 0 0 .25rem; }
-.dp-sheet .dp-heading h3 { color: #fdfaf4; font: 650 clamp(1.7rem, 4vw, 3.65rem)/1.08 "Space Grotesk", Arial, sans-serif; letter-spacing: -.055em; margin: 0; overflow-wrap: break-word; }
+.dp-sheet .dp-heading p { font-size: .8rem; color: var(--lens-link); margin: 0 0 .25rem; }
+.dp-sheet .dp-heading h3 { color: var(--lens-night); font: 400 clamp(1.7rem, 4vw, 3.65rem)/1.08 var(--lens-display); letter-spacing: -.04em; margin: 0; overflow-wrap: break-word; }
 .dp-sheet .dp-display { display: flex; gap: .75rem; align-items: center; justify-content: space-between; margin: .65rem 0; }
 .dp-sheet .dp-figure { min-width: 0; flex: 1; }
-.dp-sheet .dp-figure p { margin: .25rem 0; font-size: .91rem; color: #e3eaf1; line-height: 1.45; }
-.dp-sheet .dp-number { display: block; color: #fdfaf4; font: 650 clamp(2.25rem, 6vw, 5.4rem)/1.05 "Space Grotesk", Arial, sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-.dp-sheet .dp-no-election { display: block; color: #fdfaf4; font: 650 clamp(1.3rem, 3vw, 2.3rem)/1.18 "Space Grotesk", Arial, sans-serif; }
+.dp-sheet .dp-figure p { margin: .25rem 0; font-size: .91rem; color: var(--lens-muted); line-height: 1.45; }
+.dp-sheet .dp-number { display: block; color: var(--lens-night); font: 580 clamp(2.25rem, 6vw, 5.4rem)/1.05 var(--lens-sans); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.dp-sheet .dp-no-election { display: block; color: var(--lens-night); font: 550 clamp(1.3rem, 3vw, 2.3rem)/1.18 var(--lens-sans); }
 .dp-sheet .dp-map { display: block; flex: 0 1 auto; width: 29%; max-width: 14rem; height: auto; }
-.dp-map path { fill: #223649; stroke: #00e5ff; stroke-width: 2px; stroke-linejoin: round; }
-.dp-sheet .dp-chart { height: .7rem; display: flex; background: repeating-linear-gradient(135deg, #223649 0 3px, #c7d3e8 3px 5px); margin: .75rem 0 .5rem; }
-.dp-sheet .dp-chart-in-person { background: #00e5ff; }
+.dp-map path { fill: #d4ebec; stroke: var(--lens-teal); stroke-width: 2px; stroke-linejoin: round; }
+.dp-sheet .dp-chart { margin: .75rem 0 .5rem; }
+.dp-sheet .dp-chart-in-person { background: var(--lens-teal); }
 .dp-sheet .dp-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0; }
 .dp-sheet .dp-methods > div:last-child { text-align: right; }
-.dp-sheet .dp-methods dt { color: #e3eaf1; font-size: .85rem; }
-.dp-sheet .dp-methods dd { color: white; font: 650 clamp(1.1rem, 2.3vw, 1.5rem)/1.3 "Space Grotesk", Arial, sans-serif; margin: 0; font-variant-numeric: tabular-nums; }
+.dp-sheet .dp-methods dt { color: var(--lens-muted); font-size: .85rem; }
+.dp-sheet .dp-methods dd { color: var(--lens-night); font: 600 clamp(1.1rem, 2.3vw, 1.5rem)/1.3 var(--lens-sans); margin: 0; font-variant-numeric: tabular-nums; }
 .dp-sheet .dp-observation { margin: .7rem 0 0; font-size: .85rem; line-height: 1.5; }
-.dp-sheet footer.dp-source { padding: .8rem 0 0; border-top: 1px solid #526072; margin: 1rem 0 0; background: transparent; }
+.dp-sheet footer.dp-source { padding: .8rem 0 0; border-top: 1px solid var(--lens-rule); margin: 1rem 0 0; background: transparent; }
 .dp-sheet .dp-source p { line-height: 1.5; margin: 0; color: inherit; font-size: .82rem; }
-.dp-sheet .dp-source a { color: #d6eeff; text-decoration: underline; text-underline-offset: .15em; }
+.dp-sheet .dp-source a { color: var(--lens-link); text-decoration: underline; text-underline-offset: .15em; }
 .dp-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
-#dec-profile-content .dp-action { background: #fdfaf4; color: #0b1424; font: 600 .87rem/1.3 Inter, Arial, sans-serif; min-height: 44px; border: 1px solid #647388; border-radius: 3px; padding: .55rem .8rem; cursor: pointer; }
-#dec-profile-content .dp-action:hover { background: #e6edf1; }
+#dec-profile-content .dp-action { background: white; color: var(--lens-ink); font: 600 .87rem/1.3 Inter, Arial, sans-serif; min-height: 44px; border: 1px solid #647388; border-radius: 3px; padding: .55rem .8rem; cursor: pointer; }
+#dec-profile-content .dp-action:hover { background: var(--lens-pale); }
 #dec-profile-content .dp-status { color: #344253; font-size: .87rem; margin: .5rem 0; }
 #dec-profile-content .dp-status:empty { margin: 0; }
 #dec-profile-content .dp-link-field { width: 100%; max-width: 50rem; min-height: 44px; margin-top: .65rem; color: #0b1424; background: white; border: 1px solid #647388; padding: .45rem; }
@@ -50,7 +50,7 @@
   body.dp-printing #dec-profile-printout { display: block !important; break-inside: avoid; }
   #dec-profile-printout.dp-sheet { background: white; color: black; padding: .25in; border: 1pt solid #293747; border-top-width: 3pt; }
   #dec-profile-printout.dp-sheet :is(h3, p, span, strong, dt, dd, a) { color: black; }
-  #dec-profile-printout.dp-sheet .dp-brand, #dec-profile-printout.dp-sheet .dp-source { border-color: #526072; }
+  #dec-profile-printout.dp-sheet .dp-brand, #dec-profile-printout.dp-sheet .dp-source { border-color: var(--lens-rule); }
   #dec-profile-printout.dp-sheet footer.dp-source { display: block !important; color: black; }
   #dec-profile-printout .dp-chart { border: 1px solid #263847; print-color-adjust: exact; }
   #dec-profile-printout .dp-chart-in-person { background: #304658; }

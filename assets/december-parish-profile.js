@@ -7,7 +7,10 @@
   const cache = new Map();
   const format = new Intl.NumberFormat('en-US');
   const dateFormat = new Intl.DateTimeFormat('en-US', {month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
-  const colors = {ink: '#0B1424', paper: '#FDFAF4', cyan: '#00E5FF', slate: '#223649', soft: '#C7D3E8'};
+  const colors = {
+    ink: '#101b22', paper: '#ffffff', muted: '#455762', rule: '#c8d1d5',
+    teal: '#006974', map: '#d4ebec', hatch: '#637680'
+  };
   let revision = 0;
 
   function load(url) {
@@ -162,7 +165,9 @@
   async function downloadImage(model) {
     const {row, hasElection, path, through, reportDate, electionDate} = model;
     if (document.fonts) await Promise.allSettled([
-      document.fonts.load('650 60px "Space Grotesk"'), document.fonts.load('400 26px Inter')
+      document.fonts.load('400 67px "Noto Serif Display"'),
+      document.fonts.load('650 40px "Space Grotesk"'),
+      document.fonts.load('400 26px Inter')
     ]);
     const canvas = document.createElement('canvas');
     canvas.width = 1200;
@@ -170,58 +175,57 @@
     const c = canvas.getContext('2d');
     if (!c) throw new Error('Image export unavailable');
     const rect = (x, y, width, height, fill) => { c.fillStyle = fill; c.fillRect(x, y, width, height); };
-    const type = (text, x, y, size, weight, color, display = false, maxWidth = 1092) => {
-      const face = display ? '"Space Grotesk", Arial, sans-serif' : 'Inter, Arial, sans-serif';
+    const type = (text, x, y, size, weight, color, face = 'Inter, Arial, sans-serif', maxWidth = 1092) => {
       c.font = weight + ' ' + size + 'px ' + face;
       while (c.measureText(text).width > maxWidth && size > 18) c.font = weight + ' ' + (--size) + 'px ' + face;
       c.fillStyle = color;
       c.fillText(text, x, y);
     };
-    rect(0, 0, 1200, 840, colors.ink);
-    rect(0, 0, 1200, 7, colors.cyan);
-    type('Civic Lens Data', 54, 82, 40, 650, colors.paper, true);
-    type('A product of Provisional Consulting LLC', 54, 117, 23, 400, colors.soft);
-    rect(54, 145, 1092, 2, colors.slate);
-    type(electionDate + ' election', 54, 205, 27, 400, colors.cyan);
-    type(row.parish, 54, 283, 67, 650, colors.paper, true);
+    rect(0, 0, 1200, 840, colors.paper);
+    rect(0, 0, 1200, 7, colors.ink);
+    type('Civic Lens Data', 54, 82, 40, 650, colors.ink, '"Space Grotesk", Arial, sans-serif');
+    type('A product of Provisional Consulting LLC', 54, 117, 23, 400, colors.muted);
+    rect(54, 145, 1092, 2, colors.rule);
+    type(electionDate + ' election', 54, 205, 27, 550, colors.teal);
+    type(row.parish, 54, 283, 67, 400, colors.ink, '"Noto Serif Display", Georgia, serif');
     if (path) {
       c.save();
       c.translate(798, 315);
       c.scale(1.45, 1.45);
       const shape = new Path2D(path);
-      c.fillStyle = colors.slate;
-      c.strokeStyle = colors.cyan;
+      c.fillStyle = colors.map;
+      c.strokeStyle = colors.teal;
       c.lineWidth = 1.8;
       c.fill(shape, 'evenodd');
       c.stroke(shape);
       c.restore();
     }
     if (hasElection) {
-      type('Early and absentee ballots', 54, 365, 32, 400, colors.paper);
-      type(format.format(row.total), 54, 482, 110, 650, colors.paper, true);
-      type('Through ' + through, 54, 538, 27, 400, colors.soft);
+      type('Early and absentee ballots', 54, 365, 32, 400, colors.ink);
+      type(format.format(row.total), 54, 482, 110, 650, colors.ink);
+      type('Through ' + through, 54, 538, 27, 400, colors.muted);
       const split = Math.round(1092 * (row.total ? row.in_person / row.total : 0));
-      rect(54, 586, split, 26, colors.cyan);
+      rect(54, 586, split, 26, colors.teal);
       c.save();
       c.beginPath(); c.rect(54 + split, 586, 1092 - split, 26); c.clip();
-      rect(54 + split, 586, 1092 - split, 26, colors.slate);
+      rect(54 + split, 586, 1092 - split, 26, colors.rule);
       c.beginPath();
       for (let x = 54 + split - 26; x < 1146; x += 12) { c.moveTo(x, 612); c.lineTo(x + 26, 586); }
-      c.strokeStyle = colors.soft; c.lineWidth = 3; c.stroke();
+      c.strokeStyle = colors.hatch; c.lineWidth = 3; c.stroke();
       c.restore();
-      type(format.format(row.in_person) + ' in person', 54, 653, 30, 550, colors.paper);
+      type(format.format(row.in_person) + ' in person', 54, 653, 30, 550, colors.ink);
       c.textAlign = 'right';
-      type(format.format(row.absentee) + ' absentee', 1146, 653, 30, 550, colors.paper);
+      type(format.format(row.absentee) + ' absentee', 1146, 653, 30, 550, colors.ink);
       c.textAlign = 'left';
-      type('Cumulative participation across all contests on parish ballots.', 54, 698, 23, 400, colors.soft);
+      type('Cumulative participation across all contests on parish ballots.', 54, 698, 23, 400, colors.muted);
     } else {
-      type('No December election', 54, 420, 60, 650, colors.paper, true, 715);
-      type('The state lists no contests in this parish', 54, 473, 29, 400, colors.soft);
-      type('for ' + electionDate + '.', 54, 514, 29, 400, colors.soft);
+      type('No December election', 54, 420, 60, 550, colors.ink, 'Inter, Arial, sans-serif', 715);
+      type('The state lists no contests in this parish', 54, 473, 29, 400, colors.muted);
+      type('for ' + electionDate + '.', 54, 514, 29, 400, colors.muted);
     }
-    rect(54, 727, 1092, 2, colors.slate);
-    type('Louisiana Secretary of State · ' + (hasElection ? 'Report printed ' + reportDate : 'December election guide'), 54, 772, 23, 400, colors.paper);
-    type((path ? 'Boundary from U.S. Census Bureau · ' : '') + 'Analysis by Tia Fields', 54, 808, 23, 400, colors.soft);
+    rect(54, 727, 1092, 2, colors.rule);
+    type('Louisiana Secretary of State · ' + (hasElection ? 'Report printed ' + reportDate : 'December election guide'), 54, 772, 23, 400, colors.ink);
+    type((path ? 'Boundary from U.S. Census Bureau · ' : '') + 'Analysis by Tia Fields', 54, 808, 23, 400, colors.muted);
     const blob = await new Promise((resolve, reject) => canvas.toBlob(result => result ? resolve(result) : reject(new Error('No image')), 'image/png'));
     const link = node('a');
     link.download = 'Civic_Lens_Data_' + row.parish.replace(/[^a-z0-9]+/gi, '_') + '_' + model.electionISO + '.png';

@@ -8,15 +8,15 @@ A Civic Lens Data product published by Provisional Consulting LLC. Research by T
 
 The Louisiana Secretary of State recorded **179,353 early and absentee ballots** through December 6 for the December 12 election. The December 7 report shows **145,244 in person** and **34,109 absentee**. These cumulative figures can change as registrars receive absentee ballots.
 
-The parish list includes the 60 participating parishes and identifies the four with no election. District figures use the congressional code on each detailed workbook row. District 5 recorded 53,347 ballots and District 6 recorded 49,373 across all contests on those ballots.
+The dashboard opens with December participation. The parish map shows total, in person and absentee ballot counts for the 60 participating parishes. Stripes identify the four parishes without a December election. District figures use the congressional code on each detailed workbook row. District 5 recorded 53,347 ballots and District 6 recorded 49,373 across all contests on those ballots.
 
-The November 10 workbook revised November early and absentee participation to 536,190, including 448,588 in person and 87,602 absentee. The November 14 post election reports record 1,500,524 voters among 2,985,998 registrants, or 50.25%. The Senate contest view preserves the November 4 snapshot.
+The closed November 3 primary archive preserves its map, results and registration snapshot. The November 10 workbook revised November early and absentee participation to 536,190, including 448,588 in person and 87,602 absentee. The November 14 post election reports record 1,500,524 voters among 2,985,998 registrants, or 50.25%. The Senate contest view preserves the November 4 snapshot.
 
 [December data and source checksums](data/sources/20261207/source_manifest.json) · [November revised data and sources](data/processed/parish_participation_2026-11-03_revised.json) · [Official statistical definitions](https://www.sos.la.gov/elections-voting/election-results-statistics)
 
 ### December parish profiles and congressional returns
 
-The My parish menu carries the selection into the November map and both voting plan forms. A public parish link contains only the two digit parish code. For example, [the East Baton Rouge profile](https://tiandrafields-arch.github.io/redistricting-dashboard---LA/?parish=17#dec-parish-17) also opens the corresponding HTML record when JavaScript is disabled. Its print and PNG versions include the geographic outline, source date, analyst and publisher. Parishes with no December election have a distinct profile without a ballot count.
+The My parish menu carries the selection into the December map, the archived November map and both voting plan forms. A public parish link contains only the two digit parish code. For example, [the East Baton Rouge profile](https://tiandrafields-arch.github.io/redistricting-dashboard---LA/?parish=17#dec-parish-17) also opens the corresponding HTML record when JavaScript is disabled. Its print and PNG versions include the geographic outline, source date, analyst and publisher. Parishes with no December election have a distinct profile without a ballot count.
 
 The [parish coverage record](data/processed/runoff_coverage_2026-12-12.json) compares all six November House parish rosters, the two December runoff rosters and the December election guide. Rebuild it with `python scripts/build_runoff_coverage.py` and run the December HTML renderer. A parish can span multiple congressional districts. Readers should use the state's precinct lookup for their individual ballot.
 
@@ -42,7 +42,7 @@ python scripts/build_december_early_voting.py
 python scripts/render_runoff_early_voting.py
 ```
 
-The December build reconciles all 16 numeric columns across 4,412 detailed rows, the official parish subtotals and the statewide totals. The parish list, district table and data downloads work with JavaScript disabled.
+The December build reconciles all 16 numeric columns across 4,412 detailed rows, the official parish subtotals and the statewide totals. The December map, parish list, district table and data downloads work with JavaScript disabled.
 
 ## Historical October release
 

@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from functools import partial
 import csv,json,math,threading
 from playwright.sync_api import sync_playwright
-from runoff_browser import check_december_page
+from runoff_browser import check_december_page, open_november_archive
 import os
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'test-output';OUT.mkdir(exist_ok=True)
@@ -32,7 +32,8 @@ class Quiet(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
-expected=['runoffs','parish-map','november-results','registration','voting-plan','methodology']
+expected=['runoffs','voting-plan','november-archive','methodology']
+navigation=['december-early','december-parish-map','december-parish-profile','runoff-candidates','voting-plan','november-archive','methodology']
 report={'data':'PASS','parishes':64,'demographic_scope':'Early and absentee participation by race and sex. Audited all voter participation by race.'}
 try:
  with sync_playwright() as pw:
@@ -41,11 +42,15 @@ try:
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.on('response',lambda r:failures.append(r.url) if r.status>=400 and 'favicon' not in r.url else None)
   page.goto(base,wait_until='networkidle');page.wait_for_selector('html[data-parish-ready="true"][data-map-ready="true"]')
-  assert page.locator('#main > section').evaluate_all('(es)=>es.map(e=>e.id)')==expected
-  assert page.locator('.nav-inner a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href").slice(1))')==['december-parish-profile','runoff-candidates','december-early',*expected[1:]]
+  assert page.locator('#main > section, #main > details').evaluate_all('(es)=>es.map(e=>e.id)')==expected
+  assert page.locator('.nav-inner a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href").slice(1))')==navigation
   assert page.locator('#polling-research,#house-races,#senate-research,#election-results,#early-voting,#calculator').count()==0
   assert page.locator('#runoffs .runoff-card').count()==2
   assert page.locator('#runoffs .runoff-person').count()==4
+  assert page.locator('#november-archive').get_attribute('open') is None
+  for historical in ['parish-map','november-results','registration']:
+   assert page.locator('#november-archive #'+historical).is_hidden()
+  open_november_archive(page)
   assert page.locator('#map-shapes path').count()==64
   assert page.locator('#district-cards .district-card').count()==6
   assert page.locator('#selected-total').inner_text()=='50.25%'
@@ -71,6 +76,7 @@ try:
   assert len(rows)==2 and rows[1][0]=='East Baton Rouge Parish' and rows[1][3]=='race' and rows[1][4]=='black'
   assert rows[1][8]==str(p['early']['total'])
   page.reload(wait_until='networkidle');page.wait_for_selector('html[data-parish-ready="true"]')
+  open_november_archive(page)
   assert page.locator('#parish-select').input_value()=='17'
   assert page.locator('#view-race').get_attribute('aria-selected')=='true'
   assert page.locator('#group-select').input_value()=='black'
@@ -148,6 +154,7 @@ try:
   for width in [320,390,768]:
    phone=b.new_page(viewport={'width':width,'height':844},is_mobile=True,has_touch=True)
    phone.goto(base,wait_until='networkidle');phone.wait_for_selector('html[data-map-ready="true"]')
+   open_november_archive(phone)
    phone.click('#detail-body .number-notes > summary')
    assert phone.locator('#detail-body table').is_visible()
    assert phone.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),(width,'audited race table')
@@ -166,6 +173,7 @@ try:
   assert plain.locator('#polling-research,#senate-research,#house-races').count()==0
   broken=b.new_page();broken.route('**/data/processed/parish_participation_2026-11-03_revised.json*',lambda r:r.fulfill(status=503,body='Unavailable'))
   broken.goto(base,wait_until='networkidle');broken.wait_for_selector('html[data-parish-ready="error"]')
+  open_november_archive(broken)
   assert broken.locator('#parish-select').is_disabled()
   assert 'could not be loaded' in broken.locator('#scope-label').inner_text()
   assert broken.locator('#runoffs').is_visible()

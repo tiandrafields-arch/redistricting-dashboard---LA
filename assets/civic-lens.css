@@ -1,161 +1,248 @@
-/* Colors and display type follow the Civic Lens Data platform. Paper draws from Tia Fields's practice site. */
-@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-latin.woff2") format("woff2"); font-display: swap; font-weight: 300 700; }
-@font-face { font-family: Inter; src: url("fonts/inter-latin.woff2") format("woff2"); font-display: swap; font-weight: 100 900; }
+/* Shared publication styles for the Civic Lens Data voter guide. */
+@font-face {
+  font-family: "Noto Serif Display";
+  src: url("fonts/noto-serif-display-latin.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
-  --lens-night: #0b1424; --lens-slate: #1b2a45; --lens-cyan: #00e5ff; --lens-amber: #ffb13d;
-  --page-paper: #fdfaf4; --lens-ink: #202a37; --lens-muted: #4b5666;
-  --lens-link: #174d66; --lens-rule: #c5c7c6; --lens-pale: #f1f0eb;
-  --lens-display: "Space Grotesk", Inter, Arial, sans-serif;
-  --lens-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --navy: var(--lens-slate); --navy-deep: var(--lens-night); --ink: var(--lens-ink);
-  --muted: var(--lens-muted); --line: var(--lens-rule); --bg: var(--page-paper); --paper: #fff;
-  font-family: Inter, Arial, sans-serif;
+  --page-paper: #fff;
+  --lens-night: #101b22;
+  --lens-slate: #21323c;
+  --lens-ink: #17242c;
+  --lens-muted: #455762;
+  --lens-link: #065966;
+  --lens-cyan: #00d7e9;
+  --lens-teal: #006974;
+  --lens-rule: #c8d1d5;
+  --lens-pale: #f3f6f7;
+  --lens-display: "Noto Serif Display", Georgia, "Times New Roman", serif;
+  --lens-sans: Inter, Arial, sans-serif;
+  --lens-wordmark: "Space Grotesk", Inter, Arial, sans-serif;
+  --navy: var(--lens-slate);
+  --navy-deep: var(--lens-night);
+  --ink: var(--lens-ink);
+  --muted: var(--lens-muted);
+  --line: var(--lens-rule);
+  --bg: var(--page-paper);
+  --paper: #fff;
+  background: white;
+  font-family: var(--lens-sans);
 }
 .civic-guide { background: var(--page-paper); color: var(--lens-ink); }
-.civic-guide h1, .civic-guide h2, .civic-guide h3 { font-family: var(--lens-display); }
-.civic-guide a { color: var(--lens-link); }
-.civic-guide .masthead { background: var(--lens-night); color: white; border-top: 3px solid var(--lens-cyan); }
-.civic-guide .masthead-row { min-height: 78px; }
-.civic-guide .civic-wordmark { display: inline-flex; align-items: center; column-gap: .8rem; color: #fff; text-decoration: none; }
-.civic-wordmark .wordmark-text { color: #fff; margin: 0; font: 650 clamp(1.3rem, 2.4vw, 1.85rem)/1.1 var(--lens-display); letter-spacing: -.055em; }
-.civic-wordmark .wordmark-text b { font: inherit; color: var(--lens-cyan); }
-.civic-wordmark .lens-glyph { display: block; width: 1.85rem; height: 1.85rem; margin: 0; position: relative; border: 1px solid #8096ac; background: linear-gradient(45deg, transparent 48%, #00e5ff 49%, #00e5ff 51%, transparent 52%); }
-.lens-glyph::before,.lens-glyph::after { content: ""; position: absolute; }
-.lens-glyph::before { inset: 22%; border: 1px solid #bfd1df; }
-.lens-glyph::after { top: 42%; left: 42%; width: 16%; height: 16%; background: var(--lens-cyan); }
-.civic-guide .civic-publisher { color: #edf2fb; text-decoration: none; font: 600 .84rem/1.35 var(--lens-display); }
-.civic-publisher span { display: block; color: #b8c6d9; font: 400 .68rem/1.45 var(--lens-mono); }
-.civic-guide .nav { background: var(--page-paper); border-color: var(--lens-rule); }
-.civic-guide .nav a { color: #344253; }
-.civic-guide .nav a:hover { color: var(--lens-night); border-color: var(--lens-link); }
-.civic-guide .runoff-overview { margin-top: 0; padding: clamp(1.6rem, 4vw, 3rem) 0 2rem; border: 0; border-radius: 0; background: transparent; color: var(--lens-ink); }
-.civic-guide .eyebrow,.civic-guide .vp-kicker { font-family: var(--lens-mono); font-size: .7rem; letter-spacing: .085em; }
-.civic-guide #runoff-title { color: var(--lens-night); font-size: clamp(2.5rem, 5.5vw, 4.95rem); max-width: 24ch; margin: .55rem 0 .5rem; line-height: 1; letter-spacing: -.065em; }
-.civic-guide .runoff-lead { margin: .55rem 0; color: var(--lens-slate); font-weight: 600; font-size: clamp(.97rem,1.9vw,1.2rem); }
-.civic-guide .guide-purpose { margin: .5rem 0; max-width: 78ch; color: var(--lens-muted); }
-.civic-guide .civic-byline { color: var(--lens-muted); font-size: .87rem; margin: .55rem 0 0; }
-.civic-guide #december-early { padding: 1.3rem 0 0; border: 0; border-top: 2px solid var(--lens-slate); background: transparent; margin: 1.4rem 0; }
-#december-early #dec-title { font-size: clamp(1.6rem,3vw,2.3rem); letter-spacing: -.055em; }
-#december-early .dec-dateline { font-family: var(--lens-mono); font-size: .8rem; margin-bottom: 1rem; }
-#december-early .dec-overview { display: grid; gap: 1.2rem; align-items: stretch; }
-#december-early .dec-state { background: var(--lens-slate); color: white; padding: clamp(1rem,2.1vw,1.7rem); border-top: 3px solid var(--lens-cyan); }
-#december-early .dec-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.65rem; margin: 0; }
-#december-early .dec-summary > div:first-child { grid-column: 1 / -1; }
-#december-early .dec-summary dt { color: #e1e9f6; font-size: .91rem; }
-#december-early .dec-summary dd { font: 650 clamp(1.55rem,3.2vw,2.4rem)/1 var(--lens-display); font-variant-numeric: tabular-nums; letter-spacing: -.05em; margin-top: .22rem; }
-#december-early .dec-summary > div:first-child dd { font-size: clamp(3.2rem,6vw,5.2rem); letter-spacing: -.06em; }
-.dec-method-bar { display: flex; height: 9px; background: repeating-linear-gradient(135deg, var(--lens-slate) 0 3px, #b8c6d9 3px 5px); margin: 1.2rem 0 .4rem; }
-.dec-method-bar span { display: block; background: var(--lens-cyan); border-right: 3px solid var(--lens-slate); }
-#december-early .dec-method-caption { display: flex; justify-content: space-between; gap: .5rem; font: 450 .77rem/1.4 var(--lens-mono); color: #edf2fb; margin: 0; }
-#december-early .dec-state > p:last-child { color: #e1e9f6; font-size: .87rem; line-height: 1.55; padding-top: .85rem; margin-bottom: 0; }
-#december-early .dec-districts { padding: 1rem 0; border: 0; margin: 0; }
-#december-early .dec-districts h3 { font-size: clamp(1.3rem,2.1vw,1.6rem); }
-#december-early .dec-districts table { max-width: none; }
-#december-early table th { background: #e9e9e5; color: var(--lens-slate); }
-#december-early .dec-districts tbody tr th { background: transparent; }
-#december-early .dec-districts td, #december-early .dec-districts th { border-color: var(--lens-rule); font-variant-numeric: tabular-nums; }
-#december-early .dec-districts tbody tr > :last-child { font-weight: 700; }
-#december-early a,.civic-guide .resource-row a { color: var(--lens-link); }
-#december-early .dec-districts a { font-size: .88rem; }
-#december-early details { background: transparent; border-color: var(--lens-rule); }
-#december-early .dec-breakdown dl > div,#december-early #dec-parish-list li,.dec-sources { border-color: var(--lens-rule); }
-.civic-guide .civic-byline a,.civic-guide .resource-row a { text-underline-offset: .2em; }
-.civic-guide .runoff-card,.civic-guide .november-card,.civic-guide .district-card,.civic-guide .source-cards article { background: #fff; border: 1px solid var(--lens-rule); border-top: 2px solid var(--lens-slate); border-radius: 2px; }
-/* Candidate portraits and parties use the same visual treatment in both districts. */
-.civic-guide .runoff-directory { border-top: 2px solid var(--lens-slate); margin-top: 2.1rem; padding-top: 1.3rem; }
-.runoff-directory, .runoff-directory .runoff-card { scroll-margin-top: 5rem; }
-.civic-guide #runoff-candidates-title { color: var(--lens-night); font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.12; letter-spacing: -.045em; margin: 0; }
-.runoff-ballot-lookup { margin: .55rem 0 0; }
-.civic-guide .runoff-directory .runoff-card { padding: clamp(1rem, 2vw, 1.5rem); }
-.civic-guide .runoff-directory .runoff-card h3 { font: 650 1.5rem/1.2 var(--lens-display); color: var(--lens-night); margin: 0 0 .85rem; }
-.runoff-roster { list-style: none; padding: 0; margin: 0; }
-.civic-guide .runoff-person { display: flex; align-items: center; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--lens-rule); }
-.runoff-person:last-child { padding-bottom: 0; }
-.runoff-portrait { display: block; width: 4rem; height: 4rem; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--lens-rule); object-fit: cover; background: var(--lens-pale); }
-.runoff-person-label { min-width: 0; }
-.runoff-person-label strong { display: block; color: var(--lens-night); font: 650 clamp(1.08rem, 2vw, 1.3rem)/1.25 var(--lens-display); }
-.runoff-person-label span { display: block; margin-top: .2rem; color: var(--lens-muted); font-size: .94rem; }
-.runoff-directory .runoff-source { color: var(--lens-muted); font-size: .85rem; margin: .65rem 0 0; }
-.runoff-directory a, .guide-purpose a { text-underline-offset: .16em; }
-#december-early .dec-districts tbody th a { display: inline-flex; min-width: 2.25rem; min-height: 2.25rem; align-items: center; font-size: inherit; }
-@media (max-width: 600px) {
-  .civic-guide .runoff-person { gap: .75rem; }
-  .runoff-portrait { width: 3.25rem; height: 3.25rem; }
+.civic-guide .wrap { max-width: 1184px; padding-inline: clamp(1rem, 4vw, 3rem); }
+.civic-guide h1, .civic-guide h2, .civic-guide h3 {
+  color: var(--lens-night);
+  font: 400 clamp(1.75rem, 3vw, 2.65rem)/1.12 var(--lens-display);
+  letter-spacing: -.035em;
 }
-.civic-guide .runoff-person > span,.civic-guide .result-status { color: var(--lens-muted); }
-.civic-guide .results-note,.civic-guide .coverage-banner,.civic-guide .local-results,.civic-guide .number-notes,.civic-guide .parish-next { background: var(--lens-pale); border-color: var(--lens-rule); color: var(--lens-ink); }
-.civic-guide .results-note,.civic-guide .coverage-banner { border-left: 3px solid var(--lens-slate); }
-.civic-guide .button,.civic-guide .button:visited { border-radius: 3px; background: var(--lens-slate); color: #fff; border-color: var(--lens-slate); }
-.civic-guide .button.secondary { background: #fff; color: var(--lens-slate); border-color: #737e86; }
-.civic-guide .badge.neutral { color: var(--lens-muted); border-color: var(--lens-rule); background: var(--lens-pale); border-radius: 3px; }
-.civic-guide .map-card,.civic-guide .selection-card,.civic-guide details,.civic-guide .november-summary { border-radius: 3px; }
-.civic-guide .map-frame,.civic-guide .bar-track,.civic-guide .zoom-controls button { background: var(--lens-pale); border-color: var(--lens-rule); }
-.civic-guide .map-frame path:focus,.civic-guide .map-frame path:hover,.civic-guide .map-frame path.selected { stroke: var(--lens-night); }
-.civic-guide .parish-tabs button { border-color: #82919d; border-radius: 3px; }
-.civic-guide .parish-tabs button[aria-selected=true],.civic-guide #voting-plan .vp-tabs [aria-selected=true] { background: var(--lens-slate); color: #fff!important; border-color: var(--lens-slate); box-shadow: inset 0 -3px var(--lens-cyan); }
-.civic-guide input,.civic-guide select,.civic-guide textarea { accent-color: var(--lens-slate); }
-.civic-guide #voting-plan { border-color: var(--lens-rule); border-radius: 3px; color: var(--lens-ink); }
-.civic-guide #voting-plan .vp-hero { background: var(--lens-slate); color: white; border-top: 3px solid var(--lens-cyan); }
-.civic-guide #voting-plan .vp-kicker { color: #c7d3e8; }
-.civic-guide .vp-card,.civic-guide .vp-note,.civic-guide .vp-preview,.civic-guide .vp-print-preview { background: var(--lens-pale); border-color: var(--lens-rule); border-radius: 3px; color: var(--lens-ink); }
-.civic-guide .vp-note { border-left-color: var(--lens-slate); }
-.civic-guide .vp-warning { background: #fff0d3; border-left-color: #8b540c; }
+.civic-guide h3 { font-size: clamp(1.35rem, 1.8vw, 1.6rem); }
+.civic-guide a { color: var(--lens-link); text-underline-offset: .18em; }
+.civic-guide a:hover { text-decoration-thickness: .13em; }
+.civic-guide .eyebrow,.civic-guide .vp-kicker {
+  color: var(--lens-link);
+  font: 700 .71rem/1.45 var(--lens-sans);
+  letter-spacing: .105em;
+}
+
+.civic-guide .masthead { color: var(--lens-night); background: #fff; border-block: 4px solid var(--lens-night); border-bottom: 1px solid var(--lens-rule); }
+.civic-guide .masthead-row { min-height: 65px; }
+.civic-guide .civic-wordmark { display: inline-flex; align-items: center; column-gap: .62rem; color: var(--lens-night); text-decoration: none; }
+.civic-wordmark .wordmark-text { color: inherit; margin: 0; font: 700 clamp(1.35rem, 2.3vw, 1.8rem)/1 var(--lens-wordmark); letter-spacing: -.062em; }
+.civic-wordmark .wordmark-text b { font: inherit; color: var(--lens-link); }
+.civic-wordmark .lens-glyph {
+  display: block; position: relative; width: 1.7rem; height: 1.7rem; margin: 0;
+  border: 1px solid var(--lens-night);
+  background: linear-gradient(45deg, transparent 47%, var(--lens-night) 48% 52%, transparent 53%);
+}
+.lens-glyph::before,.lens-glyph::after { content: ""; position: absolute; }
+.lens-glyph::before { inset: 21%; border: 1px solid var(--lens-teal); }
+.lens-glyph::after { top: 37%; left: 37%; width: 26%; height: 26%; background: var(--lens-cyan); border: 1px solid var(--lens-night); }
+.civic-guide .civic-publisher { color: var(--lens-ink); text-align: right; text-decoration: none; font: 650 .82rem/1.35 var(--lens-sans); }
+.civic-publisher span { display: block; color: var(--lens-muted); font: 450 .72rem/1.4 var(--lens-sans); }
+.civic-guide .nav { background: white; border-bottom: 1px solid var(--lens-rule); }
+.civic-guide .nav-inner { gap: clamp(1rem, 2.6vw, 2.2rem); min-height: 44px; }
+.civic-guide .nav a { padding-block: .72rem; color: var(--lens-ink); font-size: .84rem; font-weight: 600; }
+.civic-guide .nav a:hover,.civic-guide .nav a:focus-visible { color: var(--lens-link); border-bottom-color: var(--lens-teal); }
+.civic-guide .runoff-overview { margin: 0; padding: clamp(1.4rem, 3vw, 2rem) 0 0; border: 0; border-radius: 0; background: white; color: var(--lens-ink); }
+.civic-guide .runoff-overview > .eyebrow,.edition-heading .eyebrow { margin-bottom: .2rem; }
+.civic-guide #runoff-title { color: var(--lens-night); font: 400 clamp(2.5rem, 4.15vw, 3.6rem)/1.04 var(--lens-display); letter-spacing: -.047em; margin: .3rem 0 .5rem; text-wrap: balance; }
+.civic-guide .runoff-lead { margin: .35rem 0; color: var(--lens-ink); font: 500 clamp(.95rem, 1.4vw, 1.06rem)/1.55 var(--lens-sans); }
+.civic-guide .guide-purpose,.civic-guide .civic-byline { margin: .35rem 0; color: var(--lens-muted); font-size: .91rem; max-width: 76ch; }
+.edition-heading { display: flex; align-items: end; justify-content: space-between; gap: .35rem 2rem; margin: 0 0 .5rem; }
+.edition-meta { flex: none; text-align: right; padding-bottom: .18rem; }
+.edition-heading .eyebrow { text-transform: uppercase; }
+.edition-links { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; font-size: .88rem; }
+.edition-links a { padding-block: .4rem; }
+.civic-guide .section { padding-block: clamp(1.7rem, 4vw, 3.2rem); }
+
+.civic-guide #december-early { background: #fff; border: 0; border-top: 2px solid var(--lens-night); margin: 1.4rem 0 0; padding: clamp(1.25rem, 2.7vw, 2rem) 0 0; }
+#december-early #dec-title { font: 400 clamp(1.65rem, 3vw, 2.45rem)/1.13 var(--lens-display); letter-spacing: -.035em; }
+#december-early .dec-dateline { display: block; max-width: none; margin: .45rem 0 clamp(.95rem, 2.3vw, 1.5rem); color: var(--lens-muted); font: 525 clamp(.79rem, 1.4vw, .88rem)/1.4 var(--lens-sans); }
+#december-early .dec-dateline > span + span { margin-left: .8rem; padding-left: .8rem; border-left: 1px solid var(--lens-rule); }
+#december-early .dec-dateline::before { content: ""; display: inline-block; vertical-align: .19em; width: 1.35rem; height: 3px; margin-right: .45rem; background: var(--lens-teal); }
+#december-early .dec-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-bottom: 1.3rem; }
+#december-early .dec-state,#december-early .dec-districts { min-width: 0; background: #fff; border: 0; padding: 0; margin: 0; }
+#december-early .dec-summary { display: grid; grid-template-columns: max-content max-content; gap: .9rem clamp(1.35rem, 3vw, 2.8rem); margin: 0; padding: 0; }
+#december-early .dec-summary > div:first-child { grid-column: 1 / -1; }
+#december-early .dec-summary dt { color: var(--lens-muted); font: 550 .89rem/1.35 var(--lens-sans); }
+#december-early .dec-summary > div:first-child dt { color: var(--lens-ink); font-weight: 650; }
+#december-early .dec-summary dd,#december-early .dec-districts td { font-variant-numeric: tabular-nums; }
+#december-early .dec-summary dd { color: var(--lens-night); font: 580 clamp(1.4rem, 2.45vw, 1.9rem)/1.08 var(--lens-sans); font-variant-numeric: tabular-nums; letter-spacing: -.055em; margin: .15rem 0 0; }
+#december-early .dec-summary > div:first-child dd { font-size: clamp(3.65rem, 6vw, 5.1rem); line-height: 1.02; letter-spacing: -.072em; }
+.dec-method-bar,.dp-sheet .dp-chart { display: flex; height: .55rem; background: repeating-linear-gradient(135deg, #d9e1e4 0 3px, #637680 3px 5px); }
+.dec-method-bar { margin: .9rem 0 .4rem; }
+.dec-method-bar span { display: block; background: var(--lens-teal); border-right: 2px solid #fff; }
+#december-early .dec-method-caption { display: flex; justify-content: space-between; gap: .5rem; color: var(--lens-muted); font: 500 .8rem/1.4 var(--lens-sans); margin: 0; }
+#december-early .dec-state > p:last-child { color: var(--lens-muted); font-size: .88rem; line-height: 1.55; margin: .75rem 0 0; }
+#december-early .dec-districts h3 { margin: 0 0 .45rem; font-size: clamp(1.35rem, 2.1vw, 1.65rem); }
+#december-early .dec-districts p { color: var(--lens-muted); font-size: .92rem; margin: 0; }
+#december-early .dec-districts table { width: 100%; max-width: none; margin: .8rem 0 .45rem; border-top: 1px solid var(--lens-ink); }
+#december-early .dec-districts td,#december-early .dec-districts th { font-size: .93rem; border-color: var(--lens-rule); }
+#december-early .dec-districts th { background: white; color: var(--lens-ink); }
+#december-early .dec-districts thead th { color: var(--lens-muted); font-size: .78rem; font-weight: 600; white-space: normal; }
+#december-early .dec-districts :is(th,td):last-child { font-weight: 720; }
+#december-early .dec-districts td,#december-early .dec-districts tbody th { padding-block: .02rem; }
+#december-early .dec-districts tbody th a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: inherit; }
+#december-early a,.civic-guide .resource-row a { color: var(--lens-link); }
+#december-early .dec-districts > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; }
+#december-early details { background: white; border-color: var(--lens-rule); }
+#december-early .dec-breakdown dl > div,#december-early #dec-parish-list li,.dec-sources { border-color: var(--lens-rule); }
+#december-early .dec-breakdown :is(h3,h4) { font: 680 .96rem/1.45 var(--lens-sans); letter-spacing: 0; }
+#december-early summary { color: var(--lens-ink); }
+#december-early summary::marker,.civic-guide details > summary::marker { color: var(--lens-teal); }
+#december-early details[open] > summary { color: var(--lens-link); }
+
+#december-parish-profile,.civic-guide .runoff-directory,#december-parish-map {
+  border-top: 2px solid var(--lens-night); margin: clamp(1.7rem, 4vw, 3rem) 0 0;
+  padding: clamp(1.25rem, 2.7vw, 2rem) 0 0; scroll-margin-top: 5rem;
+}
+.civic-picker-row { display: flex; align-items: end; justify-content: space-between; gap: .9rem 2rem; flex-wrap: wrap; }
+.civic-picker-row > div:first-child { flex: 1 1 20rem; }
+#civic-profile-title,.civic-guide #runoff-candidates-title { font: 400 clamp(1.7rem, 3vw, 2.45rem)/1.12 var(--lens-display); letter-spacing: -.035em; margin: 0; }
+#dec-profile-intro { margin: .4rem 0 0; color: var(--lens-muted); font-size: .94rem; }
+#civic-picker-control { flex: 0 1 18rem; min-width: 0; }
+#civic-picker-control label { display: block; margin-bottom: .25rem; font-weight: 650; font-size: .89rem; }
+#civic-parish-select { width: 100%; min-height: 44px; padding: .5rem; color: var(--lens-ink); background: white; border: 1px solid #697b85; border-radius: 2px; font: inherit; }
+#dec-profile-ballot { padding: .8rem 0 0; }
+#dec-profile-ballot h3 { font-size: 1.4rem; margin: 0; }
+.dec-record-coverage p { margin: .45rem 0; }
+.dec-open-profile { display: none; }
+html[data-civic-ready] .dec-open-profile { display: inline-block; margin: .35rem 0 .6rem; }
+[id^="dec-parish-"],.runoff-directory .runoff-card { scroll-margin-top: 5rem; }
+
+/* Each district uses the same space, portrait dimensions and ballot order. */
+.runoff-ballot-lookup { margin: .55rem 0 0; }
+.civic-guide .runoff-grid { gap: 1.2rem clamp(1.5rem, 4.3vw, 3.6rem); margin: 1.2rem 0; }
+.civic-guide .runoff-directory .runoff-card { padding: .9rem 0 0; border: 0; border-top: 1px solid var(--lens-night); border-radius: 0; background: white; }
+.civic-guide .runoff-directory .runoff-card h3 { color: var(--lens-night); margin: 0 0 .75rem; font-size: clamp(1.45rem, 2.3vw, 1.85rem); }
+.runoff-roster { list-style: none; padding: 0; margin: 0; }
+.civic-guide .runoff-person { display: flex; align-items: center; gap: .85rem; padding: .68rem 0; border-top: 1px solid var(--lens-rule); }
+.runoff-portrait { display: block; width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; border: 1px solid var(--lens-rule); object-fit: cover; background: var(--lens-pale); }
+.runoff-person-label { min-width: 0; }
+.runoff-person-label strong { display: block; color: var(--lens-night); font: 650 clamp(1rem, 1.7vw, 1.15rem)/1.3 var(--lens-sans); }
+.runoff-person-label span { display: block; margin-top: .12rem; color: var(--lens-muted); font-size: .88rem; }
+.runoff-directory .runoff-source,.civic-guide .result-status { color: var(--lens-muted); font-size: .86rem; }
+.runoff-directory .runoff-status h4 { font: 650 1rem/1.4 var(--lens-sans); }
+.civic-guide .results-note,.civic-guide .coverage-banner,.civic-guide .local-results,.civic-guide .number-notes,.civic-guide .parish-next,.civic-guide .notice {
+  background: white; border-color: var(--lens-rule); color: var(--lens-ink); border-radius: 0;
+}
+.civic-guide .results-note,.civic-guide .coverage-banner,.civic-guide .notice { border-left: 3px solid var(--lens-teal); }
+.civic-guide .button,.civic-guide .button:visited,.civic-guide .vp-button,.civic-guide .vp-sticky a {
+  border-radius: 2px; min-height: 44px; color: white; background: var(--lens-night); border: 1px solid var(--lens-night);
+}
+.civic-guide .button.secondary,.civic-guide .button.outline-light,.civic-guide .vp-button.vp-outline,.civic-guide .vp-button.vp-light,.civic-guide .vp-sticky .vp-outline {
+  background: white; color: var(--lens-ink) !important; border-color: #7c8c94;
+}
+.civic-guide .badge.neutral { color: var(--lens-muted); border-color: var(--lens-rule); border-radius: 2px; background: white; }
+.civic-guide .district-card,.civic-guide .source-cards article,.civic-guide .november-card,.civic-guide .commission-grid article {
+  border: 0; border-top: 1px solid var(--lens-rule); padding: 1rem 0; border-radius: 0; background: white;
+}
+.civic-guide :is(.map-card,.selection-card,details,.november-summary,.map-frame) { border-radius: 2px; }
+.civic-guide .map-frame,.civic-guide .zoom-controls button { background: white; border-color: var(--lens-rule); }
+.civic-guide .map-frame path:is(:focus,:hover,.selected) { stroke: var(--lens-night); }
+.civic-guide .bar-track { background: var(--lens-pale); }
+.civic-guide .parish-tabs button { border-color: #82919d; border-radius: 2px; }
+.civic-guide .parish-tabs button[aria-selected=true],.civic-guide #voting-plan .vp-tabs [aria-selected=true] { background: var(--lens-night); color: #fff !important; border-color: var(--lens-night); box-shadow: inset 0 -3px var(--lens-cyan); }
+.civic-guide :is(input,select,textarea) { accent-color: var(--lens-teal); }
+.civic-guide #voting-plan { margin-top: clamp(1.7rem, 4vw, 3rem); padding-top: clamp(1.25rem, 2.7vw, 2rem); border: 0; border-top: 2px solid var(--lens-night); border-radius: 0; color: var(--lens-ink); background: white; overflow: visible; }
+.civic-guide #voting-plan .vp-hero,.civic-guide #voting-plan .vp-body { color: var(--lens-ink); background: white; border: 0; padding: 0; }
+.civic-guide #voting-plan .vp-hero h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); }
+.civic-guide #voting-plan .vp-hero a { color: var(--lens-link); }
+.civic-guide #voting-plan .vp-hero .vp-small { color: var(--lens-muted) !important; }
+.civic-guide #voting-plan .vp-kicker { color: var(--lens-link); }
+.civic-guide .vp-card,.civic-guide .vp-preview,.civic-guide .vp-print-preview,.civic-guide .vp-note {
+  background: white; border-color: var(--lens-rule); border-radius: 2px; color: var(--lens-ink);
+}
+.civic-guide #voting-plan .vp-card { border: 0; border-top: 1px solid var(--lens-rule); padding: 1rem 0; }
+.civic-guide #voting-plan .vp-card h3 { font-size: 1.5rem; }
+.civic-guide .vp-note,.civic-guide .vp-warning { background: white; border-left: 3px solid var(--lens-teal); }
 .civic-guide .vp-small,.civic-guide .vp-footer { color: var(--lens-muted); }
-.civic-guide .vp-button,.civic-guide .vp-sticky a { background: var(--lens-slate); color: #fff!important; border-radius: 3px; border-color: var(--lens-slate); }
-.civic-guide .vp-button.vp-light,.civic-guide .vp-button.vp-outline,.civic-guide .vp-sticky .vp-outline { background: white; color: var(--lens-slate)!important; border-color: #8391a0; }
 .civic-guide .vp-sticky { border-color: var(--lens-rule); }
-.civic-guide .vp-input { border-color: #798590; border-radius: 3px; color: var(--lens-ink); }
-.civic-guide footer { background: var(--lens-night); color: #fff; }
-.civic-guide footer .eyebrow,.civic-guide .footer-base a { color: var(--lens-cyan); }
-.civic-guide .commission-intro,.civic-guide .commission-grid p,.civic-guide .footer-base { color: #d3dfef; }
-.civic-guide .commission-grid article,.civic-guide .footer-base { border-color: #536378; border-radius: 0; }
-.civic-guide .button.light { background: #fff; color: var(--lens-night); border-color: white; }
-.civic-guide .button.outline-light { background: transparent; color: white; border-color: #a7b7ca; }
-.civic-guide :is(button,a,input,select,textarea,summary):focus-visible,
+.civic-guide .vp-input { border-color: #71818a; border-radius: 2px; color: var(--lens-ink); }
+.civic-guide footer { color: var(--lens-ink); background: white; }
+.civic-guide #commission { border-top: 3px solid var(--lens-night); }
+.civic-guide #commission .eyebrow,.civic-guide .footer-base a { color: var(--lens-link); }
+.civic-guide .commission-intro,.civic-guide .commission-grid p,.civic-guide .footer-base { color: var(--lens-muted); }
+.civic-guide .commission-grid,.civic-guide .footer-base { border-color: var(--lens-rule); }
+.civic-guide .button.light { color: white; background: var(--lens-night); }
+
+.civic-guide #november-archive { margin: 2rem 0 1.5rem; padding: 0; border: 0; border-radius: 0; border-block: 1px solid var(--lens-night); background: white; }
+.civic-guide #november-archive > summary { padding: 1rem 0; min-height: 44px; color: var(--lens-ink); font-size: 1.12rem; }
+.civic-guide #november-archive[open] > summary { border-bottom: 1px solid var(--lens-rule); margin: 0; }
+.civic-guide #november-archive .section { padding-block: 1.65rem; }
+.audit-table-wrap { max-width: 100%; min-width: 0; overflow-x: auto; }
+.civic-guide :is(button,a,input,select,textarea,summary,.audit-table-wrap):focus-visible,
 .civic-guide #december-early :focus-visible,.civic-guide #runoffs a:focus-visible,
 .civic-guide #voting-plan :focus-visible,.civic-guide .vp-sticky :focus-visible {
-  outline: 3px solid var(--lens-night); outline-offset: 2px; box-shadow: 0 0 0 6px var(--lens-amber);
+  outline: 3px solid #006b7a; outline-offset: 3px; box-shadow: 0 0 0 2px white;
 }
-@media (min-width: 850px) {
-  #december-early .dec-overview { grid-template-columns: 1fr 1fr; gap: clamp(1.5rem,4vw,3.5rem); }
-  #december-early .dec-districts { align-self: center; padding: .75rem 0; }
+
+@media (min-width: 800px) {
+  #december-early .dec-overview { grid-template-columns: 1fr 1fr; gap: clamp(1.65rem, 4.4vw, 3.5rem); }
+  #december-early .dec-districts { align-self: stretch; border-left: 1px solid var(--lens-rule); padding-left: clamp(1.65rem, 3.5vw, 2.8rem); }
+}
+@media (max-width: 799px) {
+  .edition-heading { display: block; }
+  .edition-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .12rem .9rem; text-align: left; }
+  .civic-guide .edition-meta p { margin: .06rem 0; }
+  #december-early .dec-districts { border-top: 1px solid var(--lens-rule); padding-top: 1rem; }
 }
 @media (max-width: 600px) {
-  .civic-guide .masthead-row { min-height: 68px; gap: .5rem; }
-  .civic-guide .civic-wordmark { column-gap: .44rem; }
-  .civic-wordmark .lens-glyph { width: 1.25rem; height: 1.25rem; }
-  .civic-guide .civic-publisher { font-size: .69rem; max-width: 14ch; }
-  .civic-publisher span { font-size: .6rem; }
-  .civic-guide #runoff-title { font-size: clamp(2.4rem, 9.4vw, 3.3rem); }
-  #december-early .dec-districts { padding: .1rem 0 1rem; }
+  #december-early .dec-dateline { line-height: 1.55; }
+  #december-early .dec-dateline > span + span { display: block; margin: 0; padding: 0; border: 0; }
+  .civic-guide .masthead-row { min-height: 54px; gap: .5rem; }
+  .civic-guide .civic-wordmark { column-gap: .45rem; }
+  .civic-wordmark .lens-glyph { width: 1.35rem; height: 1.35rem; }
+  .civic-guide .civic-publisher { font-size: .68rem; }
+  .civic-publisher span { font-size: .62rem; }
+  .civic-guide .runoff-overview { padding-top: 1.05rem; }
+  .civic-guide #runoff-title { font-size: clamp(2.2rem, 9.1vw, 3.15rem); }
+  .civic-guide #december-early { margin-top: 1rem; }
+  .civic-guide .runoff-person { gap: .75rem; }
+  .runoff-portrait { width: 3rem; height: 3rem; }
+  #civic-picker-control { flex: 1 1 100%; }
 }
-@media print {
-  .dec-state { print-color-adjust: exact; }
-  #parish-printout .print-brand,#vp-printout .vp-print-brand { border-color: var(--lens-slate); color: black; }
-}
-/* The audited table remains readable at high zoom and in a narrow parish panel. */
-.audit-table-wrap { max-width: 100%; min-width: 0; overflow-x: auto; }
-.audit-table-wrap:focus-visible { outline: 3px solid var(--lens-night); outline-offset: 1px; }
 @media (max-width: 480px) {
   .audit-table-wrap table { min-width: 0; white-space: normal; }
   .audit-table-wrap th,.audit-table-wrap td { padding: .35rem .25rem; }
 }
 @media print {
   .audit-table-wrap { overflow: visible; }
+  .civic-guide .wrap { max-width: none; padding-inline: 0; }
+  .dec-method-bar { print-color-adjust: exact; }
+  #parish-printout .print-brand,#vp-printout .vp-print-brand { border-color: var(--lens-slate); color: black; }
 }
-
-#december-parish-profile { border-top: 2px solid var(--lens-slate); margin-top: 1.5rem; padding: 1.15rem 0 .25rem; scroll-margin-top: 5rem; }
-.civic-picker-row { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
-.civic-picker-row > div:first-child { flex: 1 1 20rem; }
-#civic-profile-title { font: 650 clamp(1.45rem, 2.8vw, 2.15rem)/1.15 var(--lens-display); letter-spacing: -.045em; margin: 0; }
-#dec-profile-intro { margin: .45rem 0 0; color: var(--lens-muted); font-size: .95rem; }
-#civic-picker-control { flex: 0 1 18rem; min-width: 0; }
-#civic-picker-control label { display: block; margin-bottom: .25rem; font-weight: 650; font-size: .9rem; }
-#civic-parish-select { width: 100%; min-height: 44px; padding: .5rem; color: var(--lens-ink); background: white; border: 1px solid #728195; border-radius: 3px; font: inherit; }
-#dec-profile-ballot { padding: 1rem 0 0; }
-#dec-profile-ballot h3 { color: var(--lens-night); font-size: 1.2rem; margin: 0; }
-.dec-record-coverage p { margin: .45rem 0; }
-.dec-open-profile { display: none; }
-html[data-civic-ready] .dec-open-profile { display: inline-block; margin: .35rem 0 .6rem; }
-[id^="dec-parish-"] { scroll-margin-top: 5rem; }
-@media (max-width: 600px) { #civic-picker-control { flex: 1 1 100%; } }

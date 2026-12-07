@@ -11,6 +11,29 @@
     return valid.has(code) ? code : '';
   };
   let current = fromURL();
+  const archive = document.getElementById('november-archive');
+  function showLinkedSection() {
+    const url = new URL(location.href);
+    let id = url.hash.slice(1);
+    if (id === 'parish-map' || id === 'parish-comparison') {
+      const historical = id === 'parish-comparison' || ['view', 'group', 'measure'].some(key => url.searchParams.has(key));
+      id = historical ? 'november-parish-map' : 'december-parish-map';
+      url.hash = id;
+      history.replaceState(null, '', url);
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (archive && (target === archive || archive.contains(target))) archive.open = true;
+    if (id === 'november-parish-map' || id === 'december-parish-map') {
+      requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+    }
+  }
+  showLinkedSection();
+  window.addEventListener('hashchange', showLinkedSection);
+  document.querySelector('a[href="#november-archive"]')?.addEventListener('click', () => {
+    if (archive) archive.open = true;
+  });
+
   function showCoverage(code) {
     coverage.replaceChildren();
     const source = code && document.querySelector('#dec-parish-list [data-code="' + code + '"] .dec-record-coverage');

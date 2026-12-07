@@ -10,6 +10,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+from runoff_browser import open_november_archive
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PARISH_SELECTORS = ("#civic-parish-select", "#parish-select", "#vp-parish", "#vp-org-parish")
@@ -88,6 +90,7 @@ def exercise_browser(browser, base):
         check_east_baton_rouge(page)
         shared = check_exports(page)
 
+        open_november_archive(page)
         page.locator("#parish-select").select_option("36")
         expect_selection(page, "36")
         expect(page.locator(".dp-no-election")).to_have_text("No December election")
@@ -113,6 +116,17 @@ def exercise_browser(browser, base):
         check_east_baton_rouge(page)
 
         restored = context.new_page()
+        restored.goto(base + "#parish-map")
+        expect(restored.locator("#december-parish-map")).to_be_in_viewport()
+        assert urlsplit(restored.url).fragment == "december-parish-map"
+        assert restored.locator("#november-archive").get_attribute("open") is None
+
+        restored.goto(base + "?parish=17&view=race&group=black&measure=share#parish-map")
+        expect(restored.locator("#november-parish-map")).to_be_in_viewport()
+        expect(restored.locator("#parish-select")).to_have_value("17")
+        expect(restored.locator("#map-metric")).to_have_value("share")
+        assert urlsplit(restored.url).fragment == "november-parish-map"
+
         restored.goto(shared)
         expect_selection(restored, "17")
         check_east_baton_rouge(restored)
