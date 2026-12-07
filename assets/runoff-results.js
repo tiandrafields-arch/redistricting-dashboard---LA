@@ -9,6 +9,16 @@
   const panels = new Map(districts.map(id => [id, document.getElementById("runoff-status-" + id)]));
   if (districts.some(id => !panels.get(id))) return;
   const pollsClose = Date.parse("2026-12-13T02:00:00Z");
+  const cutoff = Date.parse("2027-01-09T06:00:00Z");
+  const api = "https://api.github.com/repos/tiandrafields-arch/redistricting-dashboard---LA/actions";
+  const runQuery = new URLSearchParams({branch: "main", status: "success", created: "2026-12-07..2027-01-08", per_page: "1"});
+  const storageKey = "civic-results-20261212-v2";
+  const publishedWebsite = location.hostname === "tiandrafields-arch.github.io";
+  let current;
+  let lastRun;
+  let nextCheck = 0;
+  let checking = false;
+  let timer;
   const dates = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Chicago", year: "numeric", month: "short", day: "numeric",
     hour: "numeric", minute: "2-digit", timeZoneName: "short"
@@ -68,7 +78,7 @@
     return now - Date.parse(snapshot.checked) > grace;
   }
 
-  function render(current) {
+  function render(current, unavailable = false) {
     for (const id of districts) {
       const parent = panels.get(id);
       let body = parent.querySelector(".runoff-results-reading");
@@ -93,26 +103,106 @@
       if (current.updated) content.push(element("p", "State results update " + dates.format(new Date(current.updated)) + ".", "runoff-stamp"));
       else if (started) content.push(element("p", "The state feed provides no results update time.", "runoff-stamp"));
       content.push(element("p", "State source checked " + dates.format(new Date(current.checked)) + ".", "runoff-stamp"));
-      if (isStale(current)) {
+      if (unavailable || isStale(current)) {
         content.push(element("p", "Showing the last verified snapshot. Check the official portal for newer returns.", "runoff-stale"));
       }
       body.replaceChildren(...content);
     }
   }
 
-  async function loadPublishedSnapshot() {
-    try {
-      const response = await fetch("data/processed/runoff_results_20261212.json", {credentials: "same-origin"});
-      if (!response.ok) throw Error("Snapshot unavailable");
-      const snapshot = await response.json();
-      if (!valid(snapshot)) throw Error("Snapshot invalid");
-      render(snapshot);
-    } catch {
-      for (const panel of panels.values()) {
-        panel.append(element("p", "Showing the published snapshot. The official portal may have newer returns.", "runoff-stale"));
-      }
+  function accept(snapshot) {
+    if (!valid(snapshot)) throw Error("Unverified results snapshot");
+    if (!current || snapshot.checked >= current.checked) current = snapshot;
+    render(current);
+  }
+
+  function fromJobs(jobs) {
+    const pattern = /^Civic Lens \| 20261212 \| ([56]) \| ([\dTZ:-]+) \| (na|[\dTZ:-]+) \| (official|unofficial) \| (\d+)\/(\d+) \| (\d+)\/(\d+) \| (\d+)=(\d+) \| (\d+)=(\d+)$/;
+    const races = {};
+    let snapshot;
+    for (const job of jobs) {
+      const match = pattern.exec(job.name);
+      if (!match || job.conclusion !== "success") continue;
+      const [, id, checked, updated, state, reported, expected, absentee, units, first, v1, second, v2] = match;
+      const timestamp = updated === "na" ? null : updated;
+      const official = state === "official";
+      if (races[id] || (snapshot && (checked !== snapshot.checked || official !== snapshot.official || timestamp !== snapshot.updated)))
+        throw Error("Conflicting district snapshots");
+      if (!snapshot) snapshot = {election: "2026-12-12", checked, updated: timestamp, official, races};
+      races[id] = {precincts: [+reported, +expected], absentee: [+absentee, +units], votes: {[first]: +v1, [second]: +v2}};
+    }
+    if (!valid(snapshot)) throw Error("Incomplete district results");
+    return snapshot;
+  }
+
+  async function json(url) {
+    const response = await fetch(url, {credentials: "omit", cache: "no-cache", signal: AbortSignal.timeout(12000)});
+    if (!response.ok) throw Error("Results source unavailable");
+    return response.json();
+  }
+
+  function fallback() {
+    if (current) render(current, true);
+    else for (const panel of panels.values()) {
+      if (!panel.querySelector(".runoff-stale")) panel.append(element("p", "Showing the published snapshot. The official portal may have newer returns.", "runoff-stale"));
     }
   }
 
-  loadPublishedSnapshot();
+  async function checkPublishedReturns() {
+    const now = Date.now();
+    if (!publishedWebsite || checking || document.hidden || now < pollsClose || now < nextCheck) return;
+    const interval = now < pollsClose + 9 * 3600000 ? 15 * 60000 : 6 * 3600000;
+    nextCheck = now < cutoff ? now + interval : Infinity;
+    checking = true;
+    try {
+      const index = await json(api + "/workflows/runoff-results.yml/runs?" + runQuery);
+      const run = index.workflow_runs?.[0];
+      if (run?.conclusion !== "success" || run?.head_branch !== "main" || !Number.isSafeInteger(run?.id) ||
+          !["push", "schedule", "workflow_dispatch"].includes(run.event)) throw Error("No completed state check");
+      if (run.id !== lastRun) {
+        const jobs = await json(api + "/runs/" + run.id + "/jobs?per_page=10");
+        const snapshot = fromJobs(jobs.jobs);
+        accept(snapshot);
+        lastRun = run.id;
+        try { localStorage.setItem(storageKey, JSON.stringify({id: run.id, snapshot})); } catch { /* Optional offline cache. */ }
+      } else if (current) render(current);
+    } catch {
+      fallback();
+    } finally {
+      checking = false;
+    }
+  }
+
+  async function checkWhileOpen() {
+    clearTimeout(timer);
+    await checkPublishedReturns();
+    const now = Date.now();
+    if (publishedWebsite && now < cutoff && !document.hidden) {
+      // Only visible guides check; nothing continues after the January 8 closeout.
+      const when = Math.min(cutoff, Math.max(pollsClose, nextCheck, now + 1000));
+      clearTimeout(timer);
+      timer = setTimeout(checkWhileOpen, Math.min(when - now, 2147483647));
+    }
+  }
+
+  async function initialize() {
+    if (publishedWebsite) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(storageKey));
+        if (cached && valid(cached.snapshot) && Number.isSafeInteger(cached.id)) {
+          accept(cached.snapshot);
+          lastRun = cached.id;
+        }
+      } catch { /* The verified published file is always available without storage. */ }
+    }
+    try { accept(await json("data/processed/runoff_results_20261212.json")); } catch { fallback(); }
+    if (publishedWebsite) {
+      if (Date.now() < cutoff) document.addEventListener("visibilitychange", checkWhileOpen);
+      // Later visits do one lookup against the fixed historical window. The dated
+      // local closeout remains authoritative when newer than the workflow's last run.
+      await checkWhileOpen();
+    }
+  }
+
+  initialize();
 })();

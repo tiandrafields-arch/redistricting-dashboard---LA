@@ -22,6 +22,8 @@ The [parish coverage record](data/processed/runoff_coverage_2026-12-12.json) com
 
 Each House race shows the source check time, precinct coverage and state reporting status. After returns begin, the panel shows candidate counts, shares and the state's update time when supplied. The checked in [results snapshot](data/processed/runoff_results_20261212.json) and an official link are available during a feed outage. Each published snapshot comes from a deliberate review of the Secretary of State’s election status, candidate list and returns. The source check time belongs to that review. The official portal link beside each race opens the state’s current report. The dashboard follows the state’s official designation even when all precincts have already reported.
 
+The public results check runs every 15 minutes on election night starting at 8:02 p.m. Central, twice daily during the remainder of December and daily from January 1 through January 8. The checks read the state’s public records and the browser reads the latest successful published check. A failure retains the last verified snapshot and source time. A final January 8 review preserves the state’s then current status in the permanent release. The public schedule is separate from personal notifications.
+
 For a reviewed results release, run the collector from the repository root, inspect both districts and publish the JSON and the matching HTML together.
 
 ```sh

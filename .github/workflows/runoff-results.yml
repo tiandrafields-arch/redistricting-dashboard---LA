@@ -1,0 +1,52 @@
+name: December 2026 House results
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/runoff-results.yml
+      - scripts/collect_runoff_results.py
+  workflow_dispatch:
+  schedule:
+    # Louisiana polls close at 02:00 UTC on December 13.
+    - cron: '2,17,32,47 2-10 13 12 *'
+    - cron: '17 13,19 13-31 12 *'
+    - cron: '17 19 1-8 1 *'
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.read.outputs.matrix }}
+    steps:
+      - id: window
+        name: Check the December 2026 reporting window
+        run: |
+          today=$(date -u +%Y%m%d)
+          if [[ "$today" -ge 20261207 && "$today" -le 20270108 ]]; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.active == 'true'
+        with:
+          persist-credentials: false
+      - id: read
+        if: steps.window.outputs.active == 'true'
+        name: Verify state election status, candidate identities and counts
+        run: python3 scripts/collect_runoff_results.py --github-output "$GITHUB_OUTPUT"
+  publish:
+    needs: collect
+    if: needs.collect.outputs.matrix != ''
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.collect.outputs.matrix) }}
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Make this validated district snapshot readable in the public guide
+        run: echo "The state source check succeeded."

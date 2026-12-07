@@ -134,16 +134,37 @@ def write(path, contents):
     Path(staging.name).replace(path)
 
 
+def public_job_labels(snapshot):
+    # Public job names remain readable without credentials or a repository write.
+    labels = []
+    for district, race in snapshot["races"].items():
+        fields = ["Civic Lens", "20261212", district, snapshot["checked"], snapshot["updated"] or "na",
+                  "official" if snapshot["official"] else "unofficial",
+                  "/".join(map(str, race["precincts"])), "/".join(map(str, race["absentee"]))]
+        fields.extend(f"{number}={votes}" for number, votes in sorted(race["votes"].items()))
+        labels.append({"label": " | ".join(fields)})
+    return {"include": labels}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snapshot", type=Path, required=True, help="Reviewed local snapshot to create")
+    parser.add_argument("--snapshot", type=Path, help="Reviewed local snapshot to create")
     parser.add_argument("--html", type=Path, help="Update these static race panels from the same source check")
+    parser.add_argument("--github-output", type=Path, help="Expose this check to the read only publication workflow")
     args = parser.parse_args()
+    if not args.snapshot and not args.github_output:
+        parser.error("Provide --snapshot or --github-output")
+    if args.html and not args.snapshot:
+        parser.error("Use --html with --snapshot to keep both published views synchronized")
     with ThreadPoolExecutor(max_workers=3) as pool:
         dates, choices, returns = pool.map(fetch, FEEDS)
     snapshot = collect(dates, choices, returns, datetime.now(timezone.utc))
     html = update_html(args.html.read_text(), snapshot) if args.html else None
-    write(args.snapshot, json.dumps(snapshot, indent=2) + "\n")
+    if args.github_output:
+        with args.github_output.open("a") as output:
+            output.write("matrix=" + json.dumps(public_job_labels(snapshot), separators=(",", ":")) + "\n")
+    if args.snapshot:
+        write(args.snapshot, json.dumps(snapshot, indent=2) + "\n")
     if html is not None:
         write(args.html, html)
 

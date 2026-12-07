@@ -115,6 +115,54 @@ class DisplayTests(unittest.TestCase):
         finally:
             page.close()
 
+    def test_published_jobs_and_archive(self):
+        site = "https://tiandrafields-arch.github.io/"
+        run = {"conclusion": "success", "event": "schedule", "head_branch": "main", "id": 100}
+        for mode in ("waiting", "partial", "complete", "official", "failure", "archive"):
+            with self.subTest(mode=mode):
+                page = self.browser.new_page()
+                try:
+                    archive = mode == "archive"
+                    now = "2027-01-10T14:00:00Z" if archive else "2026-12-13T04:00:00Z"
+                    page.add_init_script("Date.now = () => Date.parse(" + json.dumps(now) + ")")
+                    publications = []
+                    page.on("request", lambda req: publications.append(req.url))
+                    dated = json.loads((ROOT / "data/processed/runoff_results_20261212.json").read_text())
+                    if archive:
+                        dated = snapshot("official")
+                        dated["checked"] = "2027-01-08T22:00:00Z"
+                    html = "".join(f'<section id="runoff-status-{d}"></section>' for d in source.RACES)
+                    html = source.update_html(html, dated) + '<script src="/assets/runoff-results.js"></script>'
+                    page.route(site, lambda route: route.fulfill(body=html, content_type="text/html"))
+                    page.route("**/assets/runoff-results.js", lambda route: route.fulfill(path=ROOT / "assets/runoff-results.js", content_type="application/javascript"))
+                    page.route("**/data/processed/runoff_results_20261212.json", lambda route: route.fulfill(json=dated))
+                    page.route("**/workflows/runoff-results.yml/runs?*", lambda route: route.fulfill(json={"workflow_runs": [run]}))
+                    live = [] if mode == "failure" else source.public_job_labels(snapshot("partial" if archive else mode))["include"]
+                    jobs = [{"name": job["label"], "conclusion": "success"} for job in live]
+                    page.route("**/runs/100/jobs?*", lambda route: route.fulfill(json={"jobs": jobs}))
+                    page.goto(site, wait_until="networkidle")
+                    from urllib.parse import parse_qs, urlparse
+                    indexes = [p for p in publications if "/workflows/runoff-results.yml/runs?" in p]
+                    self.assertEqual(len(indexes), 1)
+                    self.assertEqual(parse_qs(urlparse(indexes[0]).query)["created"], ["2026-12-07..2027-01-08"])
+                    for district in ("5", "6"):
+                        panel = page.locator("#runoff-status-" + district)
+                        title = panel.locator("h4").inner_text()
+                        if mode in ("waiting", "failure"):
+                            self.assertEqual(title, "Awaiting results")
+                        elif mode == "official" or archive:
+                            self.assertEqual(title, "Official results")
+                        else:
+                            self.assertEqual(title, "Unofficial returns")
+                        if mode == "failure":
+                            self.assertIn("last verified snapshot", panel.inner_text())
+                        elif mode != "waiting":
+                            self.assertIn("80%", panel.inner_text())
+                        if archive:
+                            self.assertIn("Jan 8, 2027", panel.inner_text())
+                finally:
+                    page.close()
+
     def test_returns_and_outage(self):
         for mode in ("waiting", "partial", "complete", "official", "failure"):
             with self.subTest(mode=mode):
