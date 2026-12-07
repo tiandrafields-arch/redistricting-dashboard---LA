@@ -42,7 +42,7 @@ try:
   page.on('response',lambda r:failures.append(r.url) if r.status>=400 and 'favicon' not in r.url else None)
   page.goto(base,wait_until='networkidle');page.wait_for_selector('html[data-parish-ready="true"][data-map-ready="true"]')
   assert page.locator('#main > section').evaluate_all('(es)=>es.map(e=>e.id)')==expected
-  assert page.locator('.nav-inner a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href").slice(1))')==['runoffs','december-early',*expected[1:]]
+  assert page.locator('.nav-inner a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href").slice(1))')==['runoff-candidates','december-early',*expected[1:]]
   assert page.locator('#polling-research,#house-races,#senate-research,#election-results,#early-voting,#calculator').count()==0
   assert page.locator('#runoffs .runoff-card').count()==2
   assert page.locator('#runoffs .runoff-person').count()==4

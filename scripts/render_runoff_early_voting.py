@@ -73,7 +73,9 @@ def district_table(districts):
     if {int(row["district"]) for row in selected} != {5, 6} or len(selected) != 2:
         raise ValueError("Expected the two House runoff districts")
     rows = "".join(
-        f'<tr><th scope="row">{int(p["district"])}</th><td>{p["in_person"]:,}</td>'
+        f'<tr><th scope="row"><a href="#house-district-{int(p["district"])}" '
+        f'aria-label="See District {int(p["district"])} candidates">{int(p["district"])}</a></th>'
+        f'<td>{p["in_person"]:,}</td>'
         f'<td>{p["absentee"]:,}</td><td>{p["total"]:,}</td></tr>'
         for p in sorted(selected, key=lambda row: int(row["district"]))
     )

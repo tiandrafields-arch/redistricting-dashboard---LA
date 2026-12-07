@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from playwright.sync_api import expect
+
 
 def check_december_page(browser, base):
     root = Path(__file__).resolve().parents[1]
@@ -10,6 +12,39 @@ def check_december_page(browser, base):
         page = browser.new_page(java_script_enabled=scripts, viewport={"width": 320, "height": 800})
         try:
             page.goto(base, wait_until="networkidle")
+            candidate_link = page.locator('a[href="#runoff-candidates"]').first
+            candidate_link.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_function("location.hash === '#runoff-candidates'")
+            candidates = page.locator("#runoff-candidates")
+            expect(candidates).to_be_in_viewport()
+            expected_candidates = {
+                5: [("Gabe Firment", "Republican", 63), ("Patricia Pat Moore", "Democrat", 66)],
+                6: [("Chauna Banks", "Democrat", 60), ("Blake Miguez", "Republican", 67)],
+            }
+            portrait_sizes = set()
+            for district, ballot in expected_candidates.items():
+                people = candidates.locator(f"#house-district-{district} .runoff-person")
+                assert people.count() == len(ballot)
+                for person, (name, party, number) in zip(people.all(), ballot):
+                    label = " ".join(person.inner_text().translate(str.maketrans("", "", '"“”')).split())
+                    assert name in label
+                    assert party in label.split()
+                    assert f"Ballot {number}" in label
+                    portrait = person.locator("img.runoff-portrait")
+                    assert portrait.get_attribute("alt") == ""
+                    assert name.split()[-1].lower() in portrait.get_attribute("src").lower()
+                    portrait.evaluate("image => image.decode()")
+                    rendered = portrait.evaluate("""image => {
+                        const bounds = image.getBoundingClientRect();
+                        const style = getComputedStyle(image);
+                        return [bounds.width, bounds.height, style.borderRadius, image.naturalWidth];
+                    }""")
+                    width, height, radius, source_width = rendered
+                    assert width == height and width > 0 and source_width >= width
+                    assert radius == "50%" or (radius.endswith("px") and float(radius[:-2]) >= width / 2)
+                    portrait_sizes.add(width)
+            assert len(portrait_sizes) == 1
             section = page.locator("#december-early")
             assert section.is_visible()
             assert "179,353" in section.locator(".dec-summary").inner_text()

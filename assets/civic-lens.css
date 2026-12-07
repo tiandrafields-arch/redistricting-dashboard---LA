@@ -44,7 +44,7 @@
 #december-early .dec-summary dt { color: #e1e9f6; font-size: .91rem; }
 #december-early .dec-summary dd { font: 650 clamp(1.55rem,3.2vw,2.4rem)/1 var(--lens-display); font-variant-numeric: tabular-nums; letter-spacing: -.05em; margin-top: .22rem; }
 #december-early .dec-summary > div:first-child dd { font-size: clamp(3.2rem,6vw,5.2rem); letter-spacing: -.06em; }
-.dec-method-bar { display: flex; height: 9px; background: var(--lens-amber); margin: 1.2rem 0 .4rem; }
+.dec-method-bar { display: flex; height: 9px; background: repeating-linear-gradient(135deg, var(--lens-slate) 0 3px, #b8c6d9 3px 5px); margin: 1.2rem 0 .4rem; }
 .dec-method-bar span { display: block; background: var(--lens-cyan); border-right: 3px solid var(--lens-slate); }
 #december-early .dec-method-caption { display: flex; justify-content: space-between; gap: .5rem; font: 450 .77rem/1.4 var(--lens-mono); color: #edf2fb; margin: 0; }
 #december-early .dec-state > p:last-child { color: #e1e9f6; font-size: .87rem; line-height: 1.55; padding-top: .85rem; margin-bottom: 0; }
@@ -61,7 +61,27 @@
 #december-early .dec-breakdown dl > div,#december-early #dec-parish-list li,.dec-sources { border-color: var(--lens-rule); }
 .civic-guide .civic-byline a,.civic-guide .resource-row a { text-underline-offset: .2em; }
 .civic-guide .runoff-card,.civic-guide .november-card,.civic-guide .district-card,.civic-guide .source-cards article { background: #fff; border: 1px solid var(--lens-rule); border-top: 2px solid var(--lens-slate); border-radius: 2px; }
-.civic-guide .runoff-person { border-color: var(--lens-rule); }
+/* Candidate portraits and parties use the same visual treatment in both districts. */
+.civic-guide .runoff-directory { border-top: 2px solid var(--lens-slate); margin-top: 2.1rem; padding-top: 1.3rem; }
+.runoff-directory, .runoff-directory .runoff-card { scroll-margin-top: 5rem; }
+.civic-guide #runoff-candidates-title { color: var(--lens-night); font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.12; letter-spacing: -.045em; margin: 0; }
+.runoff-ballot-lookup { margin: .55rem 0 0; }
+.civic-guide .runoff-directory .runoff-card { padding: clamp(1rem, 2vw, 1.5rem); }
+.civic-guide .runoff-directory .runoff-card h3 { font: 650 1.5rem/1.2 var(--lens-display); color: var(--lens-night); margin: 0 0 .85rem; }
+.runoff-roster { list-style: none; padding: 0; margin: 0; }
+.civic-guide .runoff-person { display: flex; align-items: center; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--lens-rule); }
+.runoff-person:last-child { padding-bottom: 0; }
+.runoff-portrait { display: block; width: 4rem; height: 4rem; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--lens-rule); object-fit: cover; background: var(--lens-pale); }
+.runoff-person-label { min-width: 0; }
+.runoff-person-label strong { display: block; color: var(--lens-night); font: 650 clamp(1.08rem, 2vw, 1.3rem)/1.25 var(--lens-display); }
+.runoff-person-label span { display: block; margin-top: .2rem; color: var(--lens-muted); font-size: .94rem; }
+.runoff-directory .runoff-source { color: var(--lens-muted); font-size: .85rem; margin: .65rem 0 0; }
+.runoff-directory a, .guide-purpose a { text-underline-offset: .16em; }
+#december-early .dec-districts tbody th a { display: inline-flex; min-width: 2.25rem; min-height: 2.25rem; align-items: center; font-size: inherit; }
+@media (max-width: 600px) {
+  .civic-guide .runoff-person { gap: .75rem; }
+  .runoff-portrait { width: 3.25rem; height: 3.25rem; }
+}
 .civic-guide .runoff-person > span,.civic-guide .result-status { color: var(--lens-muted); }
 .civic-guide .results-note,.civic-guide .coverage-banner,.civic-guide .local-results,.civic-guide .number-notes,.civic-guide .parish-next { background: var(--lens-pale); border-color: var(--lens-rule); color: var(--lens-ink); }
 .civic-guide .results-note,.civic-guide .coverage-banner { border-left: 3px solid var(--lens-slate); }
