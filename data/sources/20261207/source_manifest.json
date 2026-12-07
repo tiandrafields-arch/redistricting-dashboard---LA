@@ -1,0 +1,36 @@
+{
+  "publisher": "Louisiana Secretary of State",
+  "election_date": "2026-12-12",
+  "reporting_period_end": "2026-12-06",
+  "timezone": "America/Chicago",
+  "sources": {
+    "statewide.xlsx": {
+      "url": "https://electionstatistics.sos.la.gov/Data/Early_Voting_Statistics/statewide/2026_1212_StatewideStats.xlsx",
+      "retrieved_at": "2026-12-07T08:52:58-06:00",
+      "sha256": "51cf3a893ebd22bd19a75de9c617064f8413b40298d2d165563ab20a6a0f0921"
+    },
+    "parish.xlsx": {
+      "url": "https://electionstatistics.sos.la.gov/Data/Early_Voting_Statistics/parish/2026_1212_ParishStats.xlsx",
+      "retrieved_at": "2026-12-07T08:52:58-06:00",
+      "sha256": "b8833176a46fdba9ce2ffe5e8dbf10574baf127c521589d0a90a41a574f6a590"
+    },
+    "statewide.pdf": {
+      "url": "https://electionstatistics.sos.la.gov/Data/Early_Voting_Statistics/statewide/2026_1212_StatewideStats.pdf",
+      "retrieved_at": "2026-12-07T08:52:58-06:00",
+      "sha256": "b7a8fe46cc1ffbd08fd2a3ea538b2a879a33155ada89f8d670dd8ec8283c28b7"
+    },
+    "quick_facts.pdf": {
+      "url": "https://www.sos.la.gov/media/x2jfrc1e/louisiana-election-quick-facts.pdf",
+      "retrieved_at": "2026-12-07T08:53:00-06:00",
+      "sha256": "4c43d4e83034af154032b04e953e40e0d65d717cd3cb723c4a4e47a09af54462"
+    }
+  },
+  "methods_url": "https://www.sos.la.gov/elections-voting/election-results-statistics",
+  "notes": "Published cumulative participation during the runoff period. The December 7 reports describe all December contests through December 6. The statewide PDF and spreadsheet cover 60 parishes. Quick Facts identifies four parishes with no December election. The parish workbook includes aggregate ward, precinct and jurisdiction splits. The CG field identifies congressional district. Participation by district includes all ballots from that geography.",
+  "quick_facts_no_election": {
+    "12": "Cameron",
+    "23": "Iberia",
+    "36": "Orleans",
+    "44": "St. Bernard"
+  }
+}

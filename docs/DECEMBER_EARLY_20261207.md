@@ -1,3 +1,13 @@
+# December runoff participation
+
+Civic Lens Data is the product. Provisional Consulting LLC publishes this dashboard, with analysis by Tiandra Fields.
+
+The December 7 statewide snapshot below is preserved. The updated dashboard also uses the corresponding parish workbook. Its 4,412 detailed rows make it possible to report all six congressional district geographies and verify every parish subtotal across all 16 numeric fields. The Secretary of State’s December election guide confirms that Cameron, Iberia, Orleans and St. Bernard had no election. The November map now uses audited turnout by default.
+
+[Current source record and reproducible builds](../README.md) · [December primary sources and checksums](../data/sources/20261207/source_manifest.json) · [Secretary of State election guide](https://www.sos.la.gov/media/x2jfrc1e/louisiana-election-quick-facts.pdf)
+
+## Original December 7 release notes
+
 # December 12, 2026 runoff election: official early participation release
 
 **Reviewed December 7, 2026.** Louisiana Secretary of State early voting statistics report printed **December 7, 2026 at 3:10:05 a.m. Central Time**. Reporting period through **December 6, 2026**. This is an official administrative report, **not a certification of election results or an audited final participation report**. December 12 Election Day has not yet occurred and absentee receipt deadlines have not passed.
@@ -47,8 +57,8 @@ The interactive reader is under `#december-early-voting`; its implementation is 
 3. Once SOS publishes audited post election statistics, replace provisional labels where justified and reconcile race and parish denominators.
 4. For any detailed congressional district early voting maps, obtain SOS district or precinct level source data and enforce geography boundary crosswalk validation.
 
-## Design and accessibility review
+## Original design proposal
 
-Recommended visual identity: **civic archival editorial**, warm paper `#F7F4ED`, evergreen `#244D49`, deep ink `#21332F`, and restrained ochre `#A26031`. Use Georgia or a locally available serif for editorial titles and a legible system sans serif for labels. Map scales should be sequential and colorblind accessible; do not encode party affiliation into map coloring. Maintain high contrast, a visible keyboard focus ring, readable source timestamps, and printable tables. Replace old navy map colors only after testing contrast and its legends, not by swapping single hex values.
+Earlier design proposal, superseded by the Civic Lens Data design: **civic archival editorial**, warm paper `#F7F4ED`, evergreen `#244D49`, deep ink `#21332F`, and restrained ochre `#A26031`. Use Georgia or a locally available serif for editorial titles and a legible system sans serif for labels. Map scales should be sequential and colorblind accessible; do not encode party affiliation into map coloring. Maintain high contrast, a visible keyboard focus ring, readable source timestamps, and printable tables. Replace old navy map colors only after testing contrast and its legends, not by swapping single hex values.
 
 Published source fields are intentionally aggregate and nonpartisan; no individual voter records or tracking are collected.

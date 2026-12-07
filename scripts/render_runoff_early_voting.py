@@ -1,0 +1,148 @@
+"""Render the December runoff statistics as accessible HTML from the verified release JSON."""
+from datetime import date, datetime
+from html import escape
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = "data/processed/early_voting_2026-12-12.json"
+PARISH_CSV = "data/processed/early_voting_parishes_2026-12-12.csv"
+DISTRICT_CSV = "data/processed/early_voting_districts_2026-12-12.csv"
+ARCHIVE = "data/sources/20261207"
+START = "<!-- December early voting begins -->"
+END = "<!-- December early voting ends -->"
+METHOD = [("in_person", "In person"), ("absentee", "Absentee")]
+GROUPS = [
+    ("Voting method", METHOD),
+    ("Race", [("white", "White"), ("black", "Black"), ("other_race", "Other")]),
+    ("Sex", [("male", "Male"), ("female", "Female"), ("sex_unallocated", "Unclassified")]),
+    ("Party registration", [
+        ("democratic", "Democratic"), ("republican", "Republican"),
+        ("no_party", "No party"), ("other_party", "Other parties"),
+    ]),
+    ("Military and overseas voters", [
+        ("uocava_in", "Within the United States"), ("uocava_out", "Outside the United States"),
+    ]),
+    ("Voting assistance requested", [
+        ("assistance_disability", "Disability"), ("assistance_literacy", "Literacy"),
+    ]),
+]
+
+
+def full_date(value):
+    return value.strftime("%B %d, %Y").replace(" 0", " ")
+
+
+def breakdown(record, level=4):
+    groups = []
+    for title, fields in GROUPS:
+        entries = []
+        for field, label in fields:
+            count = record[field]
+            share = ""
+            if title in ("Voting method", "Race", "Party registration") and record["total"]:
+                share = f" <small>({100 * count / record['total']:.1f}%)</small>"
+            entries.append(f"<div><dt>{label}</dt><dd>{count:,}{share}</dd></div>")
+        entries = "".join(entries)
+        groups.append(f"<div><h{level}>{title}</h{level}><dl>{entries}</dl></div>")
+    return '<div class="dec-breakdown">' + "".join(groups) + "</div>"
+
+
+def parish_list(data):
+    output = []
+    all_places = sorted(data["parishes"] + data["no_election"], key=lambda row: row["parish"])
+    for p in all_places:
+        name = escape(p["parish"])
+        code = escape(p["parish_code"])
+        if "total" not in p:
+            cell = f'<div class="dec-no-election"><span>{name}</span><span>No election</span></div>'
+            total = ""
+        else:
+            total = str(p["total"])
+            cell = (
+                f'<details><summary aria-label="{name}, {p["total"]:,} ballots, view breakdown">'
+                f'<span>{name}</span> <span>{p["total"]:,} ballots</span></summary>'
+                f'{breakdown(p)}</details>'
+            )
+        output.append(f'<li data-parish="{name}" data-code="{code}" data-total="{total}">{cell}</li>')
+    return "\n".join(output)
+
+
+def district_table(districts):
+    selected = [row for row in districts if int(row["district"]) in (5, 6)]
+    if {int(row["district"]) for row in selected} != {5, 6} or len(selected) != 2:
+        raise ValueError("Expected the two House runoff districts")
+    rows = "".join(
+        f'<tr><th scope="row">{int(p["district"])}</th><td>{p["in_person"]:,}</td>'
+        f'<td>{p["absentee"]:,}</td><td>{p["total"]:,}</td></tr>'
+        for p in sorted(selected, key=lambda row: int(row["district"]))
+    )
+    return f"""<div class="dec-districts"><h3>House runoff districts</h3>
+<p>These are ballots from residents of each district across all December contests, including local races. A ballot can include a House race that the voter skipped.</p>
+<table><caption class="sr-only">Early and absentee ballots by congressional district</caption>
+<thead><tr><th scope="col">District</th><th scope="col">In person</th><th scope="col">Absentee</th><th scope="col">Total</th></tr></thead>
+<tbody>{rows}</tbody></table>
+<a href="{DISTRICT_CSV}" download>Download all district counts (CSV)</a></div>"""
+
+
+def render(data):
+    printed = datetime.fromisoformat(data["report_printed_at"])
+    stamp = full_date(printed) + printed.strftime(" at %I:%M:%S %p").replace("at 0", "at ") + " Central"
+    through = full_date(date.fromisoformat(data["reporting_period_end"]))
+    state = data["statewide"]
+    figures = [("total", "Total ballots reported"), ("in_person", "In person"), ("absentee", "Absentee")]
+    cards = "".join(f"<div><dt>{label}</dt><dd>{state[key]:,}</dd></div>" for key, label in figures)
+    in_person_share = 100 * state["in_person"] / state["total"]
+    absentee_share = 100 * state["absentee"] / state["total"]
+    no_election = [p["parish"].removesuffix(" Parish") for p in data["no_election"]]
+    if len(no_election) != 4:
+        raise ValueError("Expected four parishes with no December election")
+    missing = ", ".join(no_election[:-1]) + ", and " + no_election[-1]
+    return f"""{START}
+<section id="december-early" aria-labelledby="dec-title">
+<h2 id="dec-title"><span id="december-early-voting">December early and absentee voting</span></h2>
+<p class="dec-dateline">Louisiana Secretary of State · Through {through}</p>
+<div class="dec-overview"><div class="dec-state"><dl class="dec-summary">{cards}</dl>
+<div class="dec-method-bar" aria-hidden="true"><span style="width:{in_person_share:.4f}%"></span></div>
+<p class="dec-method-caption"><span>{in_person_share:.1f}% in person</span><span>{absentee_share:.1f}% absentee</span></p>
+<p>In person early voting ended December 5. Absentee ballots can still arrive. The state issued these cumulative participation figures before certification of the December election results.</p></div>
+{district_table(data["districts"])}</div>
+<details class="dec-disclosure"><summary>Explore all statewide voting statistics</summary>
+{breakdown(state, 3)}
+<p class="fine">Percentages are shares of all reported early and absentee ballots in the selected geography. Unclassified is the difference between the total and the two sex columns the state publishes. The military and overseas figures and the assistance figures describe people already included in the total. Party is the voter’s registration.</p></details>
+<details id="dec-parishes" class="dec-disclosure"><summary>Find early and absentee ballots in your parish</summary>
+<p>The report covers {len(data["parishes"])} parishes. {escape(missing)} had no December election. Select a parish for counts and its share by voting method, race and party registration. Each percentage uses that parish’s reported early and absentee ballots.</p>
+<div class="dec-controls" id="dec-controls" hidden>
+<label for="dec-query">Find a parish<input type="search" id="dec-query" autocomplete="off" placeholder="Parish name or number"></label>
+<label for="dec-sort">Order by<select id="dec-sort"><option value="name">Parish name</option><option value="total">Most ballots first</option></select></label>
+</div>
+<p class="dec-matches" id="dec-matches" role="status" aria-live="polite" aria-atomic="true"></p>
+<ul id="dec-parish-list">{parish_list(data)}</ul>
+</details>
+<div class="dec-sources"><p><a href="{escape(data["source_url"], quote=True)}">Louisiana Secretary of State report</a> · Printed {stamp}.</p>
+<details><summary>Download data and source files</summary><ul>
+<li><a href="{ARCHIVE}/statewide.pdf">December 7 report (PDF)</a></li>
+<li><a href="data/processed/early_voting_statewide_2026-12-12.csv" download>Download statewide counts (CSV)</a></li>
+<li><a href="{PARISH_CSV}" download>Download parish counts (CSV)</a></li>
+<li><a href="{escape(data["detail_source_url"], quote=True)}">Detailed parish workbook (XLSX)</a></li>
+<li><a href="{DATA}" download>Download all counts (JSON)</a></li>
+<li><a href="docs/DECEMBER_EARLY_20261207.md">Release notes and source definitions</a></li></ul></details></div>
+</section>
+{END}"""
+
+
+def main():
+    index = ROOT / "index.html"
+    html = index.read_text(encoding="utf-8")
+    body = render(json.loads((ROOT / DATA).read_text(encoding="utf-8")))
+    if html.count(START) != 1 or html.count(END) != 1:
+        raise ValueError("Could not identify exactly one December early voting section")
+    a, final = html.split(START, 1)
+    _, b = final.split(END, 1)
+    updated = a + body + b
+    if html != updated:
+        index.write_text(updated, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

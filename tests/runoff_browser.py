@@ -1,0 +1,39 @@
+"""Exercise the public December report with and without JavaScript."""
+import json
+from pathlib import Path
+
+
+def check_december_page(browser, base):
+    root = Path(__file__).resolve().parents[1]
+    data = json.loads((root / "data/processed/early_voting_2026-12-12.json").read_text())
+    for scripts in (False, True):
+        page = browser.new_page(java_script_enabled=scripts, viewport={"width": 320, "height": 800})
+        try:
+            page.goto(base, wait_until="networkidle")
+            section = page.locator("#december-early")
+            assert section.is_visible()
+            assert "179,353" in section.locator(".dec-summary").inner_text()
+            assert [r.inner_text().split() for r in section.locator(".dec-districts tbody tr").all()] == [
+                ["5", "43,881", "9,466", "53,347"], ["6", "41,548", "7,825", "49,373"]
+            ]
+            section.locator("#dec-parishes > summary").focus()
+            page.keyboard.press("Enter")
+            rows = section.locator("#dec-parish-list > li")
+            assert rows.count() == 64
+            actual = {r["code"]: r["total"] for r in rows.evaluate_all("(rows) => rows.map(r => ({...r.dataset}))")}
+            expected = {r["parish_code"]: str(r["total"]) for r in data["parishes"]}
+            expected.update({r["parish_code"]: "" for r in data["no_election"]})
+            assert actual == expected
+            if scripts:
+                page.locator("#dec-query").fill("East Baton Rouge")
+                assert section.locator("#dec-parish-list > li:visible").count() == 1
+            parish = section.locator('[data-code="17"]')
+            parish.locator("summary").focus()
+            page.keyboard.press("Space")
+            assert "23,866" in parish.inner_text() and "4,769" in parish.inner_text()
+            if scripts:
+                page.locator("#dec-query").fill("Orleans")
+                assert "No election" in section.locator("#dec-parish-list > li:visible").inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+        finally:
+            page.close()

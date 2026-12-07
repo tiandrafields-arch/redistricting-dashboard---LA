@@ -1,12 +1,33 @@
-# Louisiana Election Intelligence
+# Louisiana Congressional Voter & Participation Dashboard
 
-## Congressional Voter & Participation Dashboard
+A Civic Lens Data product published by Provisional Consulting LLC. Research by Tiandra Fields.
 
-Independent research, spatial analysis and public data storytelling by Tia Fields / Provisional Consulting LLC.
+[Open the dashboard](https://tiandrafields-arch.github.io/redistricting-dashboard---LA/)
 
-[Open the public dashboard](https://tiandrafields-arch.github.io/redistricting-dashboard---LA/)
+## December 7, 2026 release
 
-## Current release
+The Louisiana Secretary of State recorded **179,353 early and absentee ballots** through December 6 for the December 12 election. The December 7 report shows **145,244 in person** and **34,109 absentee**. These cumulative figures can change as registrars receive absentee ballots.
+
+The parish list includes the 60 participating parishes and identifies the four with no election. District figures use the congressional code on each detailed workbook row. District 5 recorded 53,347 ballots and District 6 recorded 49,373 across all contests on those ballots.
+
+The November 10 workbook revised November early and absentee participation to 536,190, including 448,588 in person and 87,602 absentee. The November 14 post election reports record 1,500,524 voters among 2,985,998 registrants, or 50.25%. The Senate contest view preserves the November 4 snapshot.
+
+[December data and source checksums](data/sources/20261207/source_manifest.json) · [November revised data and sources](data/processed/parish_participation_2026-11-03_revised.json) · [Official statistical definitions](https://www.sos.la.gov/elections-voting/election-results-statistics)
+
+### Reproduce the published figures
+
+Run from the repository root with Python 3.11 or later and openpyxl. The December build and static HTML renderer use the Python standard library. The source records include the official URLs and checksums. The first command verifies archived files and restores any missing originals.
+
+```sh
+python scripts/restore_participation_sources.py
+python scripts/build_november_participation.py
+python scripts/build_december_early_voting.py
+python scripts/render_runoff_early_voting.py
+```
+
+The December build reconciles all 16 numeric columns across 4,412 detailed rows, the official parish subtotals and the statewide totals. The parish list, district table and data downloads work with JavaScript disabled.
+
+## Historical October release
 
 Release `20261028.parish.2` puts early voting first and replaces the earlier pending display with a verified snapshot of the two supplied Louisiana Secretary of State workbooks. The observation covers the November 3, 2026 election through October 27, 2026. It is not a certified final election return.
 
