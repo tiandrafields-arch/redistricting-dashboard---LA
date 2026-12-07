@@ -46,8 +46,8 @@
 
   function paint() {
     picker.value = current;
-    window.CivicDecemberProfile?.render(current);
     showCoverage(current);
+    return window.CivicDecemberProfile?.render(current);
   }
 
   function select(code) {
@@ -77,14 +77,19 @@
     const code = fromURL();
     if (code !== current) select(code);
   });
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
     document.documentElement.dataset.civicReady = 'true';
     document.getElementById('civic-picker-control').hidden = false;
-    paint();
+    const initialAddress = location.href;
+    const initialProfile = paint();
     const shared = location.hash.match(/^#dec-parish-(\d{2})$/);
     if (shared && current === shared[1]) {
       history.replaceState(null, '', location.pathname + location.search + '#december-parish-profile');
       requestAnimationFrame(() => profile.scrollIntoView({block: 'start'}));
+    } else if (current && location.hash === '#november-parish-map') {
+      // The shared parish profile above the archive grows when its data and fonts arrive.
+      await Promise.all([initialProfile, document.fonts?.ready]);
+      if (location.href === initialAddress) showLinkedSection();
     }
   });
 })();

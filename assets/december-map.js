@@ -61,7 +61,7 @@
       }
       detail.append(list);
     }
-    detail.append(profileLink(shape, 'Explore selected parish'));
+    detail.append(profileLink(shape, count(shape, 'total') === null ? 'Explore selected parish' : 'See parish breakdowns by party, race and sex'));
   }
   function select(code) {
     if (parishes.has(selected)) parishes.get(selected).removeAttribute('aria-current');

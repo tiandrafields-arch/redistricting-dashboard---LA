@@ -12,6 +12,36 @@ def open_november_archive(page):
     expect(archive.locator("#parish-map")).to_be_visible()
 
 
+DEMOGRAPHIC_FIELDS = {
+    "Party registration": {"democratic", "republican", "no_party", "other_party"},
+    "Race": {"white", "black", "other_race"},
+    "Sex recorded by the state": {"male", "female", "sex_unallocated"},
+}
+
+
+def check_demographic_tables(container, record):
+    tables = container.locator(".dec-demographic-tables").first.locator("table")
+    expect(tables).to_have_count(len(DEMOGRAPHIC_FIELDS))
+    assert set(tables.locator("caption").all_inner_texts()) == set(DEMOGRAPHIC_FIELDS)
+    for table in tables.all():
+        expect(table).to_be_visible()
+        caption = table.locator("caption").inner_text()
+        assert table.locator("thead th").all_inner_texts() == ["Category", "Ballots", "Share"]
+        entries = table.locator("tbody tr").evaluate_all("""rows => rows.map(row => ({
+            field: row.dataset.field,
+            label: row.querySelector("th").innerText.trim(),
+            values: Array.from(row.querySelectorAll("td"), cell => cell.innerText.trim())
+        }))""")
+        fields = DEMOGRAPHIC_FIELDS[caption]
+        assert {entry["field"] for entry in entries} == fields and len(entries) == len(fields)
+        assert sum(record[key] for key in fields) == record["total"]
+        for entry in entries:
+            count = record[entry["field"]]
+            assert entry["label"] and entry["values"] == [
+                f"{count:,}", f"{100 * count / record['total']:.2f}%"
+            ], (caption, entry, count)
+
+
 def check_december_map(page, data, scripts):
     section = page.locator("#december-parish-map")
     expect(section).to_be_visible()
@@ -83,6 +113,19 @@ def check_december_landing(page, data, scripts):
         }""")
         assert background == white, (surface, background)
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1")
+    page.locator('.nav-inner a[href="#december-demographics"]').click()
+    demographics = page.locator("#december-demographics")
+    expect(demographics).to_be_in_viewport()
+    check_demographic_tables(demographics, data["statewide"])
+    district_details = page.locator("#dec-district-demographics")
+    district_details.locator(":scope > summary").click()
+    panels = district_details.locator("[data-district]")
+    assert set(panels.evaluate_all("els => els.map(el => el.dataset.district)")) == {"5", "6"}
+    for district in data["districts"]:
+        if district["district"] in (5, 6):
+            check_demographic_tables(district_details.locator(f'[data-district="{district["district"]}"]'), district)
+    district_details.locator(":scope > summary").click()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
     check_december_map(page, data, scripts)
 
 

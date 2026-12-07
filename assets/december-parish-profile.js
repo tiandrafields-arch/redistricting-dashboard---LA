@@ -121,7 +121,10 @@
         pair.append(node('dt', '', label), node('dd', '', format.format(value)));
         methods.append(pair);
       }
-      sheet.append(chart, methods, node('p', 'dp-observation', 'Cumulative participation across all contests on parish ballots.'));
+      sheet.append(chart, methods);
+      const demographicHeading = node('h4', 'dp-demographic-heading', 'Who voted early in this parish?');
+      sheet.append(demographicHeading, model.demographics.cloneNode(true),
+        node('p', 'dp-observation', 'Each share uses all early and absentee ballots in this parish. Party is voter registration. The state reports male and female. Unclassified is the difference between their sum and the parish total.'));
     }
     const foot = node('footer', 'dp-source');
     const credit = node('a', '', 'Louisiana Secretary of State');
@@ -183,15 +186,16 @@
     };
     rect(0, 0, 1200, 840, colors.paper);
     rect(0, 0, 1200, 7, colors.ink);
-    type('Civic Lens Data', 54, 82, 40, 650, colors.ink, '"Space Grotesk", Arial, sans-serif');
-    type('A product of Provisional Consulting LLC', 54, 117, 23, 400, colors.muted);
-    rect(54, 145, 1092, 2, colors.rule);
-    type(electionDate + ' election', 54, 205, 27, 550, colors.teal);
-    type(row.parish, 54, 283, 67, 400, colors.ink, '"Noto Serif Display", Georgia, serif');
+    type('Civic Lens Data', 54, 65, 38, 650, colors.ink, '"Space Grotesk", Arial, sans-serif');
+    c.textAlign = 'right';
+    type('A product of Provisional Consulting LLC', 1146, 64, 22, 400, colors.muted);
+    c.textAlign = 'left';
+    rect(54, 90, 1092, 2, colors.rule);
+    type(electionDate + ' election', 54, 132, 24, 550, colors.teal);
+    type(row.parish, 54, 197, 60, 400, colors.ink, '"Noto Serif Display", Georgia, serif', 850);
     if (path) {
       c.save();
-      c.translate(798, 315);
-      c.scale(1.45, 1.45);
+      c.translate(900, 155);
       const shape = new Path2D(path);
       c.fillStyle = colors.map;
       c.strokeStyle = colors.teal;
@@ -201,31 +205,53 @@
       c.restore();
     }
     if (hasElection) {
-      type('Early and absentee ballots', 54, 365, 32, 400, colors.ink);
-      type(format.format(row.total), 54, 482, 110, 650, colors.ink);
-      type('Through ' + through, 54, 538, 27, 400, colors.muted);
+      type('Early and absentee ballots through ' + through, 54, 244, 26, 400, colors.muted);
+      type(format.format(row.total), 54, 323, 85, 650, colors.ink);
       const split = Math.round(1092 * (row.total ? row.in_person / row.total : 0));
-      rect(54, 586, split, 26, colors.teal);
+      rect(54, 348, split, 17, colors.teal);
       c.save();
-      c.beginPath(); c.rect(54 + split, 586, 1092 - split, 26); c.clip();
-      rect(54 + split, 586, 1092 - split, 26, colors.rule);
+      c.beginPath(); c.rect(54 + split, 348, 1092 - split, 17); c.clip();
+      rect(54 + split, 348, 1092 - split, 17, colors.rule);
       c.beginPath();
-      for (let x = 54 + split - 26; x < 1146; x += 12) { c.moveTo(x, 612); c.lineTo(x + 26, 586); }
+      for (let x = 54 + split - 17; x < 1146; x += 12) { c.moveTo(x, 365); c.lineTo(x + 17, 348); }
       c.strokeStyle = colors.hatch; c.lineWidth = 3; c.stroke();
       c.restore();
-      type(format.format(row.in_person) + ' in person', 54, 653, 30, 550, colors.ink);
+      type(format.format(row.in_person) + ' in person', 54, 399, 25, 550, colors.ink);
       c.textAlign = 'right';
-      type(format.format(row.absentee) + ' absentee', 1146, 653, 30, 550, colors.ink);
+      type(format.format(row.absentee) + ' absentee', 1146, 399, 25, 550, colors.ink);
       c.textAlign = 'left';
-      type('Cumulative participation across all contests on parish ballots.', 54, 698, 23, 400, colors.muted);
+
+      // Read the published parish table so labels, counts and rounding match the page.
+      const columns = model.demographics.querySelectorAll('table');
+      columns.forEach((table, index) => {
+        const left = 54 + index * 373;
+        type(table.caption.textContent, left, 455, 29, 600, colors.ink, 'Inter, Arial, sans-serif', 346);
+        rect(left, 469, 346, 2, colors.rule);
+        const positions = [left, left + 250, left + 346];
+        for (const [i, label] of ['Category', 'Ballots', 'Share'].entries()) {
+          c.textAlign = i === 0 ? 'left' : 'right';
+          type(label, positions[i], 498, 19, 550, colors.muted);
+        }
+        Array.from(table.tBodies[0].rows).forEach((tr, rowIndex) => {
+          const y = 535 + rowIndex * 35;
+          Array.from(tr.cells).forEach((cell, column) => {
+            c.textAlign = column === 0 ? 'left' : 'right';
+            type(cell.textContent.trim(), positions[column], y, 22, column === 0 ? 400 : 550,
+              colors.ink, 'Inter, Arial, sans-serif', column === 0 ? 168 : 88);
+          });
+        });
+        c.textAlign = 'left';
+      });
+      type('Shares use all early and absentee ballots in this parish. Party is voter registration.', 54, 693, 22, 400, colors.muted);
+      type('Unclassified is the difference between the parish total and the two reported sex counts.', 54, 725, 22, 400, colors.muted);
     } else {
       type('No December election', 54, 420, 60, 550, colors.ink, 'Inter, Arial, sans-serif', 715);
       type('The state lists no contests in this parish', 54, 473, 29, 400, colors.muted);
       type('for ' + electionDate + '.', 54, 514, 29, 400, colors.muted);
     }
-    rect(54, 727, 1092, 2, colors.rule);
-    type('Louisiana Secretary of State · ' + (hasElection ? 'Report printed ' + reportDate : 'December election guide'), 54, 772, 23, 400, colors.ink);
-    type((path ? 'Boundary from U.S. Census Bureau · ' : '') + 'Analysis by Tia Fields', 54, 808, 23, 400, colors.muted);
+    rect(54, 748, 1092, 2, colors.rule);
+    type('Louisiana Secretary of State · ' + (hasElection ? 'Report printed ' + reportDate : 'December election guide'), 54, 785, 23, 400, colors.ink);
+    type((path ? 'Boundary from U.S. Census Bureau · ' : '') + 'Analysis by Tia Fields', 54, 818, 22, 400, colors.muted);
     const blob = await new Promise((resolve, reject) => canvas.toBlob(result => result ? resolve(result) : reject(new Error('No image')), 'image/png'));
     const link = node('a');
     link.download = 'Civic_Lens_Data_' + row.parish.replace(/[^a-z0-9]+/gi, '_') + '_' + model.electionISO + '.png';
@@ -256,8 +282,9 @@
       if (!row) throw new Error('No parish entry');
       const feature = geography?.features.find(f => f.properties.GEOID === row.geoid);
       const hasElection = row.status === 'reported';
+      const demographics = document.querySelector('#dec-parish-' + code + ' .dec-demographic-tables');
       const model = {
-        row, hasElection, path: outline(feature?.geometry), through: displayDate(report.reporting_period_end),
+        row, hasElection, demographics, path: outline(feature?.geometry), through: displayDate(report.reporting_period_end),
         reportDate: displayDate(report.report_printed_at), electionDate: displayDate(report.election_date),
         electionISO: report.election_date, source: hasElection ? report.source_url : guideURL
       };

@@ -24,6 +24,7 @@
 .dp-sheet .dp-methods > div:last-child { text-align: right; }
 .dp-sheet .dp-methods dt { color: var(--lens-muted); font-size: .85rem; }
 .dp-sheet .dp-methods dd { color: var(--lens-night); font: 600 clamp(1.1rem, 2.3vw, 1.5rem)/1.3 var(--lens-sans); margin: 0; font-variant-numeric: tabular-nums; }
+.dp-sheet .dp-demographic-heading { margin: 1.3rem 0 .65rem; color: var(--lens-ink); font: 600 1.12rem/1.3 var(--lens-sans); }
 .dp-sheet .dp-observation { margin: .7rem 0 0; font-size: .85rem; line-height: 1.5; }
 .dp-sheet footer.dp-source { padding: .8rem 0 0; border-top: 1px solid var(--lens-rule); margin: 1rem 0 0; background: transparent; }
 .dp-sheet .dp-source p { line-height: 1.5; margin: 0; color: inherit; font-size: .82rem; }
@@ -52,6 +53,11 @@
   #dec-profile-printout.dp-sheet :is(h3, p, span, strong, dt, dd, a) { color: black; }
   #dec-profile-printout.dp-sheet .dp-brand, #dec-profile-printout.dp-sheet .dp-source { border-color: var(--lens-rule); }
   #dec-profile-printout.dp-sheet footer.dp-source { display: block !important; color: black; }
+  #dec-profile-printout .dec-demographic-tables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10pt; align-items: start; }
+  #dec-profile-printout .dec-demographic-tables table { width: 100%; min-width: 0; border-collapse: collapse; margin: 0; font: 9pt/1.4 Inter, Arial, sans-serif; }
+  #dec-profile-printout .dec-demographic-tables caption { text-align: left; font-weight: 700; }
+  #dec-profile-printout .dec-demographic-tables :is(th, td) { padding: 3pt 1pt; color: black; border-bottom: 1px solid #bbb; text-align: right; }
+  #dec-profile-printout .dec-demographic-tables tr > :first-child { text-align: left; }
   #dec-profile-printout .dp-chart { border: 1px solid #263847; print-color-adjust: exact; }
   #dec-profile-printout .dp-chart-in-person { background: #304658; }
   #dec-profile-printout .dp-map path { fill: #e1e7ec; stroke: #263847; }

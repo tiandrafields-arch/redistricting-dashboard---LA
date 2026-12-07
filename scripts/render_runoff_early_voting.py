@@ -14,14 +14,18 @@ ARCHIVE = "data/sources/20261207"
 START = "<!-- December early voting begins -->"
 END = "<!-- December early voting ends -->"
 METHOD = [("in_person", "In person"), ("absentee", "Absentee")]
-GROUPS = [
-    ("Voting method", METHOD),
-    ("Race", [("white", "White"), ("black", "Black"), ("other_race", "Other")]),
-    ("Sex", [("male", "Male"), ("female", "Female"), ("sex_unallocated", "Unclassified")]),
+DEMOGRAPHICS = [
     ("Party registration", [
         ("democratic", "Democratic"), ("republican", "Republican"),
         ("no_party", "No party"), ("other_party", "Other parties"),
     ]),
+    ("Race", [("white", "White"), ("black", "Black"), ("other_race", "Other")]),
+    ("Sex recorded by the state", [
+        ("female", "Female"), ("male", "Male"), ("sex_unallocated", "Unclassified"),
+    ]),
+]
+GROUPS = [
+    ("Voting method", METHOD),
     ("Military and overseas voters", [
         ("uocava_in", "Within the United States"), ("uocava_out", "Outside the United States"),
     ]),
@@ -42,12 +46,59 @@ def breakdown(record, level=4):
         for field, label in fields:
             count = record[field]
             share = ""
-            if title in ("Voting method", "Race", "Party registration") and record["total"]:
+            if title == "Voting method" and record["total"]:
                 share = f" <small>({100 * count / record['total']:.1f}%)</small>"
             entries.append(f"<div><dt>{label}</dt><dd>{count:,}{share}</dd></div>")
         entries = "".join(entries)
         groups.append(f"<div><h{level}>{title}</h{level}><dl>{entries}</dl></div>")
     return '<div class="dec-breakdown">' + "".join(groups) + "</div>"
+
+
+def demographic_tables(record):
+    total = record["total"]
+    tables = []
+    for title, fields in DEMOGRAPHICS:
+        if sum(record[key] for key, _ in fields) != total:
+            raise ValueError(f"{title} counts do not reconcile to {total}")
+        rows = []
+        for key, label in fields:
+            count = record[key]
+            share = f"{100 * count / total:.2f}%" if total else "N/A"
+            rows.append(
+                f'<tr data-field="{key}"><th scope="row">{label}</th>'
+                f'<td>{count:,}</td><td>{share}</td></tr>'
+            )
+        tables.append(
+            f'<table><caption>{title}</caption>'
+            '<thead><tr><th scope="col">Category</th><th scope="col">Ballots</th>'
+            '<th scope="col">Share</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>'
+        )
+    return '<div class="dec-demographic-tables">' + "".join(tables) + '</div>'
+
+
+def demographic_section(data, through):
+    district_panels = []
+    for district in data["districts"]:
+        if int(district["district"]) not in (5, 6):
+            continue
+        number = int(district["district"])
+        district_panels.append(
+            f'<section data-district="{number}" aria-label="Congressional district {number} demographics">'
+            f'<h4>District {number} · {district["total"]:,} ballots</h4>'
+            f'{demographic_tables(district)}</section>'
+        )
+    total = data["statewide"]["total"]
+    return f'''<section id="december-demographics" aria-labelledby="dec-demo-title">
+<h3 id="dec-demo-title">Early voting by party, race and sex</h3>
+<p class="dec-demo-intro">Statewide · {total:,} early and absentee ballots through {through}.</p>
+{demographic_tables(data["statewide"])}
+<p class="dec-demo-note">Each share uses all reported early and absentee ballots in the area shown. Party is the voter’s registered affiliation. The state reports sex as female or male. Unclassified is the difference between the total and those two counts.</p>
+<details id="dec-district-demographics"><summary>See the breakdowns for congressional districts 5 and 6</summary>
+<p>Each district table includes all early and absentee ballots cast by its residents across all contests.</p>
+{"".join(district_panels)}</details>
+<p class="dec-demo-links"><a href="#december-parish-profile">Find my parish breakdown</a> · <a href="{escape(data["source_url"], quote=True)}">Statewide source report</a> · <a href="{escape(data["detail_source_url"], quote=True)}">Detailed source workbook</a></p>
+</section>'''
 
 
 def parish_coverage(record):
@@ -105,7 +156,7 @@ def parish_list(data, coverage):
                 f'<details><summary aria-label="{name}, {p["total"]:,} ballots, view breakdown">'
                 f'<span>{name}</span> <span>{p["total"]:,} ballots</span></summary>'
                 f'<div id="dec-parish-{code}" tabindex="-1"><p><strong>{name}</strong> · {p["total"]:,} ballots through {full_date(date.fromisoformat(data["reporting_period_end"]))}.</p>'
-                f'{ballot}{open_link}{breakdown(p)}</div></details>'
+                f'{demographic_tables(p)}{ballot}{open_link}{breakdown(p)}</div></details>'
             )
         output.append(f'<li data-parish="{name}" data-code="{code}" data-total="{total}">{cell}</li>')
     return "\n".join(output)
@@ -155,13 +206,14 @@ def render(data):
 <p class="dec-method-caption"><span>{in_person_share:.1f}% in person</span><span>{absentee_share:.1f}% absentee</span></p>
 <p>In person early voting ended December 5. The absentee count can grow as registrars receive more ballots.</p></div>
 {district_table(data["districts"])}</div>
+{demographic_section(data, through)}
 {render_december_map(data)}
 {profile_picker(data)}
-<details class="dec-disclosure"><summary>Explore all statewide voting statistics</summary>
+<details class="dec-disclosure"><summary>Voting methods, military and overseas voters, and voting assistance</summary>
 {breakdown(state, 3)}
-<p class="fine">Percentages are shares of all reported early and absentee ballots in the selected geography. Unclassified is the difference between the total and the two sex columns the state publishes. The military and overseas figures and the assistance figures describe people already included in the total. Party is the voter’s registration.</p></details>
+<p class="fine">Voting method shares use all reported statewide early and absentee ballots. Military, overseas and assistance figures describe voters already included in that total.</p></details>
 <details id="dec-parishes" class="dec-disclosure"><summary>Find early and absentee ballots in your parish</summary>
-<p>The report covers {len(data["parishes"])} parishes. {escape(missing)} had no December election. Select a parish for counts and its share by voting method, race and party registration. Each percentage uses that parish’s reported early and absentee ballots.</p>
+<p>The report covers {len(data["parishes"])} parishes. {escape(missing)} had no December election. Select a parish to see party registration, race, recorded sex and voting method. Shares use all reported early and absentee ballots in that parish. Unclassified counts ballots outside the two published sex columns.</p>
 <div class="dec-controls" id="dec-controls" hidden>
 <label for="dec-query">Find a parish<input type="search" id="dec-query" autocomplete="off" placeholder="Parish name or number"></label>
 <label for="dec-sort">Order by<select id="dec-sort"><option value="name">Parish name</option><option value="total">Most ballots first</option></select></label>

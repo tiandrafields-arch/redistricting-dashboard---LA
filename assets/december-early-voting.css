@@ -70,3 +70,23 @@
   .dec-districts table { white-space: normal; }
   .dec-districts table th,.dec-districts table td { font-size: .84rem; padding-inline: .15rem; }
 }
+
+#december-demographics { padding-top: 1.25rem; border-top: 2px solid var(--lens-night); margin-top: 1.4rem; }
+#december-demographics > h3 { margin: 0; font: 400 clamp(1.55rem, 3vw, 2.35rem)/1.15 var(--lens-display); letter-spacing: -.035em; }
+#december-demographics .dec-demo-intro { margin: .4rem 0 1.1rem; color: var(--lens-muted); }
+.dec-demographic-tables {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  align-items: start; gap: 1.3rem clamp(1rem, 2.5vw, 2rem); margin: .75rem 0;
+}
+.dec-demographic-tables table { border-collapse: collapse; width: 100%; min-width: 0; margin: 0; background: white; font-variant-numeric: tabular-nums; color: var(--lens-ink); }
+.dec-demographic-tables caption { text-align: left; color: var(--lens-ink); font-weight: 700; font-size: 1rem; padding: 0 0 .45rem; }
+.dec-demographic-tables :is(th,td) { text-align: right; vertical-align: baseline; padding: .38rem .2rem; font-size: .9rem; border: 0; border-bottom: 1px solid var(--lens-rule); background: white; }
+.dec-demographic-tables thead th { color: var(--lens-muted); font-size: .77rem; border-top: 1px solid var(--lens-ink); font-weight: 650; }
+.dec-demographic-tables :is(thead,tbody) th:first-child { text-align: left; padding-left: 0; }
+.dec-demographic-tables tbody th { font-weight: 500; color: var(--lens-ink); }
+.dec-demographic-tables td:last-child { color: var(--lens-link); }
+#december-demographics .dec-demo-note, #december-demographics .dec-demo-links { margin: .85rem 0; font-size: .88rem; color: var(--lens-muted); }
+#dec-district-demographics { margin: 1rem 0; }
+#dec-district-demographics > section { margin: 1.1rem 0 1.8rem; }
+#dec-district-demographics h4 { font-size: 1.12rem; }
+@media print { .dec-demographic-tables table { break-inside: avoid; } }
