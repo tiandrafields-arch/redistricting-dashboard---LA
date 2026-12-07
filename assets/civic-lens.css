@@ -143,3 +143,19 @@
 @media print {
   .audit-table-wrap { overflow: visible; }
 }
+
+#december-parish-profile { border-top: 2px solid var(--lens-slate); margin-top: 1.5rem; padding: 1.15rem 0 .25rem; scroll-margin-top: 5rem; }
+.civic-picker-row { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.civic-picker-row > div:first-child { flex: 1 1 20rem; }
+#civic-profile-title { font: 650 clamp(1.45rem, 2.8vw, 2.15rem)/1.15 var(--lens-display); letter-spacing: -.045em; margin: 0; }
+#dec-profile-intro { margin: .45rem 0 0; color: var(--lens-muted); font-size: .95rem; }
+#civic-picker-control { flex: 0 1 18rem; min-width: 0; }
+#civic-picker-control label { display: block; margin-bottom: .25rem; font-weight: 650; font-size: .9rem; }
+#civic-parish-select { width: 100%; min-height: 44px; padding: .5rem; color: var(--lens-ink); background: white; border: 1px solid #728195; border-radius: 3px; font: inherit; }
+#dec-profile-ballot { padding: 1rem 0 0; }
+#dec-profile-ballot h3 { color: var(--lens-night); font-size: 1.2rem; margin: 0; }
+.dec-record-coverage p { margin: .45rem 0; }
+.dec-open-profile { display: none; }
+html[data-civic-ready] .dec-open-profile { display: inline-block; margin: .35rem 0 .6rem; }
+[id^="dec-parish-"] { scroll-margin-top: 5rem; }
+@media (max-width: 600px) { #civic-picker-control { flex: 1 1 100%; } }

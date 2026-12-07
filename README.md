@@ -14,6 +14,21 @@ The November 10 workbook revised November early and absentee participation to 53
 
 [December data and source checksums](data/sources/20261207/source_manifest.json) · [November revised data and sources](data/processed/parish_participation_2026-11-03_revised.json) · [Official statistical definitions](https://www.sos.la.gov/elections-voting/election-results-statistics)
 
+### December parish profiles and congressional returns
+
+The My parish menu carries the selection into the November map and both voting plan forms. A public parish link contains only the two digit parish code. For example, [the East Baton Rouge profile](https://tiandrafields-arch.github.io/redistricting-dashboard---LA/?parish=17#dec-parish-17) also opens the corresponding HTML record when JavaScript is disabled. Its print and PNG versions include the geographic outline, source date, analyst and publisher. Parishes with no December election have a distinct profile without a ballot count.
+
+The [parish coverage record](data/processed/runoff_coverage_2026-12-12.json) compares all six November House parish rosters, the two December runoff rosters and the December election guide. Rebuild it with `python scripts/build_runoff_coverage.py` and run the December HTML renderer. A parish can span multiple congressional districts. Readers should use the state's precinct lookup for their individual ballot.
+
+Each House race shows the source check time, precinct coverage and state reporting status. After returns begin, the panel shows candidate counts, shares and the state's update time when supplied. The checked in [results snapshot](data/processed/runoff_results_20261212.json) and an official link are available during a feed outage. Each published snapshot comes from a deliberate review of the Secretary of State’s election status, candidate list and returns. The source check time belongs to that review. The official portal link beside each race opens the state’s current report. The dashboard follows the state’s official designation even when all precincts have already reported.
+
+For a reviewed results release, run the collector from the repository root, inspect both districts and publish the JSON and the matching HTML together.
+
+```sh
+python scripts/collect_runoff_results.py --snapshot data/processed/runoff_results_20261212.json --html index.html
+```
+
+
 ### Reproduce the published figures
 
 Run from the repository root with Python 3.11 or later and openpyxl. The December build and static HTML renderer use the Python standard library. The source records include the official URLs and checksums. The first command verifies archived files and restores any missing originals.

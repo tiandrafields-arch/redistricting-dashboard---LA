@@ -1,0 +1,12 @@
+.runoff-status { margin-top: 1.05rem; padding-top: .9rem; border-top: 1px solid var(--lens-rule); }
+.runoff-status h4 { font: 650 1.02rem/1.3 var(--lens-display); color: var(--lens-night); margin: 0 0 .3rem; }
+.runoff-status p { font-size: .88rem; line-height: 1.45; margin: .22rem 0; }
+.runoff-status p.runoff-stamp { color: var(--lens-muted); font-size: .8rem; }
+.runoff-status .runoff-stale { border-left: 3px solid var(--lens-slate); padding-left: .5rem; }
+.runoff-status > a { display: inline-block; margin-top: .35rem; font-size: .84rem; }
+.runoff-status .runoff-vote-table { width: 100%; margin: .7rem 0; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.runoff-vote-table th, .runoff-vote-table td { padding: .35rem .2rem; border-bottom: 1px solid var(--lens-rule); text-align: right; }
+.runoff-vote-table th:first-child { text-align: left; }
+@media print {
+  .runoff-status { break-inside: avoid; }
+}

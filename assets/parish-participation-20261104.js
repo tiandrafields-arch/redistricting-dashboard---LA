@@ -129,7 +129,9 @@
     return opening+bars([['Early voting in person',e.in_person],['Absentee',e.absentee]],e.total)+more('<p>The November 10 report separates early in person ballots and absentee ballots. The November 14 audited report counts participation across all voting methods. Choose Turnout to see the full election.</p>')+plan;
   }
   function select(code,scroll=false) {
-    current=code;$('parish-select').value=code;$('parish-find').value='';update();
+    current=code;$('parish-select').value=code;$('parish-find').value='';
+    window.CivicParish?.select(code === 'state' ? '' : code);
+    update();
     if(scroll)$('parish-map').scrollIntoView({behavior:'auto'});
   }
   function update() {
@@ -217,11 +219,16 @@
   }
   function printSummary() {
     const p=point();const out=$('parish-printout');const info=sourceInfo();
-    const decemberContext = hasNoDecemberElection() ? '' : '<p>The December 12 congressional runoff in District 5 is between Patricia “Pat” Moore and Gabe Firment. The District 6 runoff is between Chauna Banks and Blake Miguez. Polls open from 7 a.m. to 8 p.m. Central. Confirm your district and ballot in GeauxVote.</p><p>https://www.sos.la.gov/elections-voting/election-dates</p>';
+    const ballot = document.querySelector('#dec-parish-list li[data-code="' + current + '"] .dec-record-coverage');
+    const decemberContext = ballot ? '<h2>December 12 ballot</h2>' + ballot.innerHTML : '';
     out.innerHTML=`<div class="print-brand">Civic Lens Data | Provisional Consulting LLC | Tia Fields</div><h1>${esc(p.name)} participation</h1><p>November 3, 2026 election</p><h2>${esc(label())}: ${esc(display(p))}</h2><p><strong>${esc(scope())}</strong></p>${detail(p)}<h2>Source and limitations</h2><p>${esc(info.status)} · ${esc(info.date)}</p><p>${esc(info.url)}</p><p>${esc(permalink())}</p>${decemberContext}<p>Aggregate public information. No individual voting choices are inferred.</p>`;
     out.querySelectorAll('details').forEach(n=>n.open=true);document.body.classList.add('parish-printing');window.print();
   }
   function bind() {
+    document.addEventListener('civic:parish', event => {
+      const code = event.detail || 'state';
+      if (code !== current) select(code);
+    });
     document.addEventListener('click',event=>{
       const link=event.target.closest('#start-org-plan,#start-voter-plan,[data-parish-plan]');
       if(!link)return;

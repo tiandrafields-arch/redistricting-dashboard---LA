@@ -1,0 +1,36 @@
+{
+  "election": "2026-12-12",
+  "checked": "2026-12-07T20:54:00Z",
+  "updated": null,
+  "official": false,
+  "races": {
+    "5": {
+      "precincts": [
+        0,
+        791
+      ],
+      "absentee": [
+        0,
+        24
+      ],
+      "votes": {
+        "63": 0,
+        "66": 0
+      }
+    },
+    "6": {
+      "precincts": [
+        0,
+        541
+      ],
+      "absentee": [
+        0,
+        11
+      ],
+      "votes": {
+        "60": 0,
+        "67": 0
+      }
+    }
+  }
+}

@@ -48,21 +48,62 @@ def breakdown(record, level=4):
     return '<div class="dec-breakdown">' + "".join(groups) + "</div>"
 
 
-def parish_list(data):
+def parish_coverage(record):
+    sample = '<a href="https://voterportal.sos.la.gov/sampleballot">Check my sample ballot by precinct</a>'
+    if not record["has_election"]:
+        note = "The Secretary of State lists no December 12 election in this parish."
+        actions = '<a href="https://www.sos.la.gov/media/x2jfrc1e/louisiana-election-quick-facts.pdf">Official election notice</a>'
+    elif not record["runoff_districts"]:
+        note = "This parish has other contests or propositions. There is no U.S. House runoff here."
+        actions = sample
+    else:
+        districts = record["runoff_districts"]
+        all_districts = record["congressional_districts"]
+        names = " and ".join(f"District {d}" for d in districts)
+        if set(all_districts) - set(districts):
+            division = " and ".join(str(d) for d in all_districts)
+            note = f"This parish spans congressional districts {division}. Only addresses in {names} have a U.S. House runoff."
+        else:
+            note = f"The U.S. House runoff here is in {names}."
+        if record["has_other_contests"]:
+            note += " Other contests or propositions may also appear."
+        race_links = [f'<a href="#house-district-{d}">District {d} candidates and results</a>' for d in districts]
+        actions = " · ".join(race_links + [sample])
+    return f'<div class="dec-record-coverage"><p>{note}</p><p>{actions}</p></div>'
+
+
+def profile_picker(data):
+    records = sorted(data["parishes"] + data["no_election"], key=lambda row: row["parish"])
+    options = "".join(f'<option value="{escape(row["parish_code"])}">{escape(row["parish"])}</option>' for row in records)
+    return f'''<section id="december-parish-profile" aria-labelledby="civic-profile-title" tabindex="-1">
+<div class="civic-picker-row"><div><h2 id="civic-profile-title">Your December parish profile</h2>
+<p id="dec-profile-intro">Choose once to see your December figures, November map and voting plan for the same parish.</p></div>
+<div id="civic-picker-control" hidden><label for="civic-parish-select">Choose my parish</label>
+<select id="civic-parish-select"><option value="">Select a parish</option>{options}</select></div></div>
+<noscript><a href="#dec-parishes">Read the parish figures and ballot information</a></noscript>
+<div id="dec-profile-content"></div>
+<div id="dec-profile-ballot" hidden></div>
+</section>'''
+
+
+def parish_list(data, coverage):
     output = []
     all_places = sorted(data["parishes"] + data["no_election"], key=lambda row: row["parish"])
     for p in all_places:
         name = escape(p["parish"])
         code = escape(p["parish_code"])
+        ballot = parish_coverage(coverage[code])
+        open_link = f'<a class="dec-open-profile" data-open-parish="{code}" href="?parish={code}#dec-parish-{code}">Open {name} profile</a>'
         if "total" not in p:
-            cell = f'<div class="dec-no-election"><span>{name}</span><span>No election</span></div>'
+            cell = f'<div class="dec-no-election" id="dec-parish-{code}" tabindex="-1"><span>{name}</span><span>No election</span></div>{ballot}{open_link}'
             total = ""
         else:
             total = str(p["total"])
             cell = (
                 f'<details><summary aria-label="{name}, {p["total"]:,} ballots, view breakdown">'
                 f'<span>{name}</span> <span>{p["total"]:,} ballots</span></summary>'
-                f'{breakdown(p)}</details>'
+                f'<div id="dec-parish-{code}" tabindex="-1"><p><strong>{name}</strong> · {p["total"]:,} ballots through {full_date(date.fromisoformat(data["reporting_period_end"]))}.</p>'
+                f'{ballot}{open_link}{breakdown(p)}</div></details>'
             )
         output.append(f'<li data-parish="{name}" data-code="{code}" data-total="{total}">{cell}</li>')
     return "\n".join(output)
@@ -88,6 +129,9 @@ def district_table(districts):
 
 
 def render(data):
+    coverage = json.loads((ROOT / "data/processed/runoff_coverage_2026-12-12.json").read_text())["parishes"]
+    if set(coverage) != {p["parish_code"] for p in data["parishes"] + data["no_election"]}:
+        raise ValueError("The ballot coverage and participation reports must cover the same 64 parishes")
     printed = datetime.fromisoformat(data["report_printed_at"])
     stamp = full_date(printed) + printed.strftime(" at %I:%M:%S %p").replace("at 0", "at ") + " Central"
     through = full_date(date.fromisoformat(data["reporting_period_end"]))
@@ -101,6 +145,7 @@ def render(data):
         raise ValueError("Expected four parishes with no December election")
     missing = ", ".join(no_election[:-1]) + ", and " + no_election[-1]
     return f"""{START}
+{profile_picker(data)}
 <section id="december-early" aria-labelledby="dec-title">
 <h2 id="dec-title"><span id="december-early-voting">December early and absentee voting</span></h2>
 <p class="dec-dateline">Louisiana Secretary of State · Through {through}</p>
@@ -119,7 +164,7 @@ def render(data):
 <label for="dec-sort">Order by<select id="dec-sort"><option value="name">Parish name</option><option value="total">Most ballots first</option></select></label>
 </div>
 <p class="dec-matches" id="dec-matches" role="status" aria-live="polite" aria-atomic="true"></p>
-<ul id="dec-parish-list">{parish_list(data)}</ul>
+<ul id="dec-parish-list">{parish_list(data, coverage)}</ul>
 </details>
 <div class="dec-sources"><p><a href="{escape(data["source_url"], quote=True)}">Louisiana Secretary of State report</a> · Printed {stamp}.</p>
 <details><summary>Download data and source files</summary><ul>

@@ -42,7 +42,7 @@ try:
   page.on('response',lambda r:failures.append(r.url) if r.status>=400 and 'favicon' not in r.url else None)
   page.goto(base,wait_until='networkidle');page.wait_for_selector('html[data-parish-ready="true"][data-map-ready="true"]')
   assert page.locator('#main > section').evaluate_all('(es)=>es.map(e=>e.id)')==expected
-  assert page.locator('.nav-inner a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href").slice(1))')==['runoff-candidates','december-early',*expected[1:]]
+  assert page.locator('.nav-inner a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href").slice(1))')==['december-parish-profile','runoff-candidates','december-early',*expected[1:]]
   assert page.locator('#polling-research,#house-races,#senate-research,#election-results,#early-voting,#calculator').count()==0
   assert page.locator('#runoffs .runoff-card').count()==2
   assert page.locator('#runoffs .runoff-person').count()==4
@@ -125,8 +125,8 @@ try:
     assert 'December 6, 2026' in packet_text and 'December 7 report' in packet_text
    assert 'Saturday, December 12, 2026' in page.locator('#vp-org-preview').inner_text()
   page.select_option('#vp-org-parish','17');page.locator('#vp-org-form button[type=submit]').click();page.click('#vp-org-map')
-  assert page.locator('#dec-query').input_value()=='East Baton Rouge'
-  assert page.locator('#dec-parish-list li[data-code="17"] details').get_attribute('open') is not None
+  assert page.locator('#civic-parish-select').input_value()=='17'
+  assert page.evaluate("location.hash")=='#december-parish-profile'
   with page.expect_download() as e:page.click('#vp-csv')
   assert e.value.suggested_filename.endswith('20261212.csv')
   with open(e.value.path(), encoding='utf-8-sig', newline='') as f: planning=list(csv.DictReader(f))

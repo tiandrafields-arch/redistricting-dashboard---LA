@@ -202,21 +202,37 @@
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
     $('vp-org-status').textContent = p.noElection ? 'Parish election status CSV prepared.' : 'Checklist CSV prepared. Open it in Excel or Google Sheets. Private voter information is not included.';
   });
+  let selectedParish = '';
+  function syncParish(code) {
+    if (selectedParish !== code) {
+      for (const id of ['vp-precinct', 'vp-address']) $(id).value = '';
+      $('vp-address').setCustomValidity('');
+      $('vp-confirm').checked = false;
+      invalidatePersonal();
+      packet = null;
+      $('vp-org-results').hidden = true;
+      $('vp-org-status').textContent = '';
+    }
+    selectedParish = code;
+    $('vp-parish').value = code;
+    $('vp-org-parish').value = code;
+    updateRides();
+  }
+  if (window.CivicParish) {
+    syncParish(window.CivicParish.value);
+    document.addEventListener('civic:parish', event => syncParish(event.detail));
+    for (const id of ['vp-parish', 'vp-org-parish']) {
+      $(id).addEventListener('change', () => window.CivicParish.select($(id).value));
+    }
+  }
   $('vp-org-map').addEventListener('click', () => {
-    const p = organizationPacket(); if (!p) return;
-    const list = $('dec-parishes');
-    const entry = document.querySelector('#dec-parish-list li[data-code="' + p.code + '"]');
-    if (!list || !entry) return;
-    list.open = true;
-    const search = $('dec-query');
-    search.value = parishName(p.code);
-    search.dispatchEvent(new Event('input'));
-    const details = entry.querySelector('details');
-    if (details) details.open = true;
-    const target = entry.querySelector('summary') || entry;
-    if (!details) target.tabIndex = -1;
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:'center'});
+    const p = organizationPacket();
+    if (!p) return;
+    window.CivicParish?.select(p.code);
+    const profile = $('december-parish-profile');
+    location.hash = 'december-parish-profile';
+    profile.focus({preventScroll:true});
+    profile.scrollIntoView({block:'start'});
   });
   fetch(snapshotPath, {cache:'no-store'}).then(r => { if (!r.ok) throw new Error('No snapshot'); return r.json(); }).then(d => {
     if (d.election_date !== '2026-12-12' || d.status !== 'official_cumulative_participation' ||

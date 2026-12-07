@@ -39,6 +39,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Test the current parish participation page
         run: python tests/test_parish_focus.py
+      - name: Check parish selection, public shares and printable graphics
+        run: python tests/test_december_profiles.py
+      - name: Check House returns, official status and stale source handling
+        run: python tests/test_runoff_results.py
       - name: Test archived desktop and phone interfaces
         run: python tests/test_dashboard.py
       - name: Test archived Senate research and source displays

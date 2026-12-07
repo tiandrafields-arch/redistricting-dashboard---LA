@@ -1,0 +1,748 @@
+{
+  "election_date": "2026-12-12",
+  "sources": {
+    "election_guide": {
+      "url": "https://www.sos.la.gov/media/x2jfrc1e/louisiana-election-quick-facts.pdf",
+      "sha256": "4c43d4e83034af154032b04e953e40e0d65d717cd3cb723c4a4e47a09af54462",
+      "title": "December 12, 2026 Election Quick Facts"
+    },
+    "december_runoffs": {
+      "race_list": {
+        "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261212/RacesCandidates_Multiparish.htm",
+        "sha256": "5f96c9499b94f2b89c63c0dcd558e7cb9e629956eb242ee2d1be54c2a453f866",
+        "source_timestamp": "2026-12-07T05:00:19.407"
+      },
+      "race_parish_lists": [
+        {
+          "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261212/StatsRace/Stats_71423.htm",
+          "sha256": "ad29550b47071b9f1852374cf4074b395b7930f1fc62efb638c5bf58753a42c8",
+          "district": 5,
+          "race_id": "71423",
+          "source_timestamp": "2026-12-07T05:00:24.623"
+        },
+        {
+          "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261212/StatsRace/Stats_71424.htm",
+          "sha256": "6ccdda5c0e5866336318bcc276c96cd516ee5636dc88dad181dbe2a3c0545598",
+          "district": 6,
+          "race_id": "71424",
+          "source_timestamp": "2026-12-07T05:00:24.683"
+        }
+      ]
+    },
+    "november_primary": {
+      "race_list": {
+        "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/RacesCandidates_Multiparish.htm",
+        "sha256": "08cba5af304162cca857787dfe14a49183d16427eaebfa83e4b2ecffb9122d06",
+        "source_timestamp": "2026-12-02T21:01:05.310"
+      },
+      "race_parish_lists": [
+        {
+          "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/StatsRace/Stats_70195.htm",
+          "sha256": "d6cdf693088ac3176da614124b05d6b49ce406c6e2573a76b93b76de1ab4eb0f",
+          "district": 1,
+          "race_id": "70195",
+          "source_timestamp": "2026-12-02T21:02:06.280"
+        },
+        {
+          "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/StatsRace/Stats_70196.htm",
+          "sha256": "070d3dff507331350f4ea90906bca986b5d742600c5fe5000b067f59d408d279",
+          "district": 2,
+          "race_id": "70196",
+          "source_timestamp": "2026-12-02T21:02:06.293"
+        },
+        {
+          "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/StatsRace/Stats_70197.htm",
+          "sha256": "c3d749651d51407b78d80f750967bdab8a988550c661acef30e5be5b8d14518e",
+          "district": 3,
+          "race_id": "70197",
+          "source_timestamp": "2026-12-02T21:02:06.473"
+        },
+        {
+          "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/StatsRace/Stats_70198.htm",
+          "sha256": "aa2d25d6ac0c37a359b54613517d25d8c5ea4a5cfb17adae278704800948c3fc",
+          "district": 4,
+          "race_id": "70198",
+          "source_timestamp": "2026-12-02T21:02:06.577"
+        },
+        {
+          "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/StatsRace/Stats_70199.htm",
+          "sha256": "64951696a420cea72345a7d0ee2649ec2e8a9de3e4d2850d0b39cc61899c55c0",
+          "district": 5,
+          "race_id": "70199",
+          "source_timestamp": "2026-12-02T21:02:06.717"
+        },
+        {
+          "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/StatsRace/Stats_70200.htm",
+          "sha256": "b03fee677ce78e655e65375bd33c8f8d49fc0a6a0147ef3217c4b2e7090c1f14",
+          "district": 6,
+          "race_id": "70200",
+          "source_timestamp": "2026-12-02T21:02:06.727"
+        }
+      ]
+    }
+  },
+  "method": "Each congressional race's official ParishLevel roster supplies parish membership. The same cycle's November six House races establish other congressional districts in split parishes. The December guide independently verifies House, other contest and no election coverage. These are parish coverage records; individual ballots depend on precinct and address.",
+  "parishes": {
+    "01": {
+      "name": "Acadia",
+      "congressional_districts": [
+        3
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "02": {
+      "name": "Allen",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "03": {
+      "name": "Ascension",
+      "congressional_districts": [
+        2,
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "04": {
+      "name": "Assumption",
+      "congressional_districts": [
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "05": {
+      "name": "Avoyelles",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "06": {
+      "name": "Beauregard",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "07": {
+      "name": "Bienville",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "08": {
+      "name": "Bossier",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "09": {
+      "name": "Caddo",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "10": {
+      "name": "Calcasieu",
+      "congressional_districts": [
+        3,
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "11": {
+      "name": "Caldwell",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "12": {
+      "name": "Cameron",
+      "congressional_districts": [
+        3
+      ],
+      "runoff_districts": [],
+      "has_election": false,
+      "has_other_contests": false
+    },
+    "13": {
+      "name": "Catahoula",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "14": {
+      "name": "Claiborne",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "15": {
+      "name": "Concordia",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "16": {
+      "name": "De Soto",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "17": {
+      "name": "East Baton Rouge",
+      "congressional_districts": [
+        2,
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "18": {
+      "name": "East Carroll",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "19": {
+      "name": "East Feliciana",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "20": {
+      "name": "Evangeline",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "21": {
+      "name": "Franklin",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "22": {
+      "name": "Grant",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "23": {
+      "name": "Iberia",
+      "congressional_districts": [
+        3
+      ],
+      "runoff_districts": [],
+      "has_election": false,
+      "has_other_contests": false
+    },
+    "24": {
+      "name": "Iberville",
+      "congressional_districts": [
+        2,
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "25": {
+      "name": "Jackson",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "26": {
+      "name": "Jefferson",
+      "congressional_districts": [
+        1,
+        2
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "27": {
+      "name": "Jefferson Davis",
+      "congressional_districts": [
+        3
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "28": {
+      "name": "Lafayette",
+      "congressional_districts": [
+        3
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "29": {
+      "name": "Lafourche",
+      "congressional_districts": [
+        1,
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "30": {
+      "name": "LaSalle",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "31": {
+      "name": "Lincoln",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "32": {
+      "name": "Livingston",
+      "congressional_districts": [
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "33": {
+      "name": "Madison",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "34": {
+      "name": "Morehouse",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "35": {
+      "name": "Natchitoches",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "36": {
+      "name": "Orleans",
+      "congressional_districts": [
+        1,
+        2
+      ],
+      "runoff_districts": [],
+      "has_election": false,
+      "has_other_contests": false
+    },
+    "37": {
+      "name": "Ouachita",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "38": {
+      "name": "Plaquemines",
+      "congressional_districts": [
+        1
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "39": {
+      "name": "Pointe Coupee",
+      "congressional_districts": [
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "40": {
+      "name": "Rapides",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "41": {
+      "name": "Red River",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "42": {
+      "name": "Richland",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "43": {
+      "name": "Sabine",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "44": {
+      "name": "St. Bernard",
+      "congressional_districts": [
+        1,
+        2
+      ],
+      "runoff_districts": [],
+      "has_election": false,
+      "has_other_contests": false
+    },
+    "45": {
+      "name": "St. Charles",
+      "congressional_districts": [
+        2,
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": false
+    },
+    "46": {
+      "name": "St. Helena",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "47": {
+      "name": "St. James",
+      "congressional_districts": [
+        2
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "48": {
+      "name": "St. John The Baptist",
+      "congressional_districts": [
+        2,
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "49": {
+      "name": "St. Landry",
+      "congressional_districts": [
+        3,
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "50": {
+      "name": "St. Martin",
+      "congressional_districts": [
+        3,
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "51": {
+      "name": "St. Mary",
+      "congressional_districts": [
+        3
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "52": {
+      "name": "St. Tammany",
+      "congressional_districts": [
+        1
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "53": {
+      "name": "Tangipahoa",
+      "congressional_districts": [
+        1,
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "54": {
+      "name": "Tensas",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "55": {
+      "name": "Terrebonne",
+      "congressional_districts": [
+        1,
+        3
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "56": {
+      "name": "Union",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "57": {
+      "name": "Vermilion",
+      "congressional_districts": [
+        3
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "58": {
+      "name": "Vernon",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "59": {
+      "name": "Washington",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "60": {
+      "name": "Webster",
+      "congressional_districts": [
+        4
+      ],
+      "runoff_districts": [],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "61": {
+      "name": "West Baton Rouge",
+      "congressional_districts": [
+        2,
+        6
+      ],
+      "runoff_districts": [
+        6
+      ],
+      "has_election": true,
+      "has_other_contests": false
+    },
+    "62": {
+      "name": "West Carroll",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    },
+    "63": {
+      "name": "West Feliciana",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": false
+    },
+    "64": {
+      "name": "Winn",
+      "congressional_districts": [
+        5
+      ],
+      "runoff_districts": [
+        5
+      ],
+      "has_election": true,
+      "has_other_contests": true
+    }
+  }
+}
