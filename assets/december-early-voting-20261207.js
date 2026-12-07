@@ -50,7 +50,7 @@
       facts(panel,r);
       node('p',panel,'Percentages are shares of early and absentee ballots, not turnout rates among eligible or registered voters. Party registration and race do not establish candidate support.','dec-source');
     };
-    select.addEventListener('change',draw);draw();
+    select.disabled=false;select.addEventListener('change',draw);draw();
     const b=$('dec-export');b.disabled=false;b.addEventListener('click',()=>csv(d));
     $('dec-widget-status').textContent='Verified against all 60 reported parishes. Four parishes were not listed. Last reporting date: December 6, 2026.';
     root.dataset.ready='true';
