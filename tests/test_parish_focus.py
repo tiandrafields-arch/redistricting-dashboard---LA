@@ -33,7 +33,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 expected=['runoffs','voting-plan','november-archive','methodology']
-navigation=['december-early','december-demographics','december-parish-map','december-parish-profile','runoff-candidates','voting-plan','november-archive','methodology']
+navigation=['december-early','december-demographics','december-parish-map','district-boundaries','december-parish-profile','runoff-candidates','voting-plan','november-archive','methodology']
 report={'data':'PASS','parishes':64,'demographic_scope':'Early and absentee participation by race and sex. Audited all voter participation by race.'}
 try:
  with sync_playwright() as pw:

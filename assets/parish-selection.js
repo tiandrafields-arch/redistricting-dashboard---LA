@@ -25,7 +25,7 @@
     if (!target) return;
     if (archive && (target === archive || archive.contains(target))) archive.open = true;
     if (id === 'november-parish-map' || id === 'december-parish-map') {
-      requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+      requestAnimationFrame(() => target.scrollIntoView({block: 'start', behavior: 'instant'}));
     }
   }
   showLinkedSection();
@@ -85,7 +85,7 @@
     const shared = location.hash.match(/^#dec-parish-(\d{2})$/);
     if (shared && current === shared[1]) {
       history.replaceState(null, '', location.pathname + location.search + '#december-parish-profile');
-      requestAnimationFrame(() => profile.scrollIntoView({block: 'start'}));
+      requestAnimationFrame(() => profile.scrollIntoView({block: 'start', behavior: 'instant'}));
     } else if (current && location.hash === '#november-parish-map') {
       // The shared parish profile above the archive grows when its data and fonts arrive.
       await Promise.all([initialProfile, document.fonts?.ready]);

@@ -1,0 +1,48 @@
+{
+  "parish_mask": {
+    "dataset": "Louisiana Legislature validated 2020 Census voting districts, August 23, 2021, dissolved by parish FIPS",
+    "file": "Data/Census/la_pl2020_official/Census_2020_TigerLine_VTD_Shapefile_Layer_as_Validated_by_the_LA_Legislature as of (08-23-2021).shp",
+    "source_page": "https://redist.legis.la.gov/default_ShapeFiles2020",
+    "shp_sha256": "afffa2b1c51f9a42ff559e6d8f8943ac6c8677ab8b4bb0799a2d7efa7ecb75a8",
+    "dbf_sha256": "172967d64a3aeadb898300aa08ebcd3c0ffe47f2ea5c768299766da1552a23c7",
+    "shx_sha256": "936feb11ec5c1899e6274f86e937fa183916313b7eac9aa91e17b80fea2a8389",
+    "prj_sha256": "84cf5b9a3c1a444f83ac30ff76f8c5035990223027ba69b2f4d628388adcbd65"
+  },
+  "plans": {
+    "2024": {
+      "title": "2024 First Extraordinary Session \u00b7 Act 2 (SB8)",
+      "source_page": "https://redist.legis.la.gov/2024_Files/2024CONGRESSACT2",
+      "source_crs": "EPSG:4269",
+      "verified_on": "2026-12-08",
+      "district_shapes": {
+        "url": "https://redist.legis.la.gov/2024_Files/Act2Congress/Shapefile/Act_2_1st_ES_(2024)_-_Congress.zip",
+        "sha256": "86ba79cd56fb51c41822121a2adebb1b28bc90e8d5f2445b8ae992ed24eb731e"
+      },
+      "parish_roster": {
+        "url": "https://redist.legis.la.gov/2024_Files/Act2Congress/Reports/Report%20-%20Congress%20by%20Parish%20-%20Pop%20(2020,%20VAP%20(2020)%20and%20Registration%20(12-2023).pdf",
+        "sha256": "2c6ac7de20ba1fa966e942b0071dbd9ebe1964ebb51487a71e355b44c6a67429"
+      }
+    },
+    "2026": {
+      "title": "2026 Regular Session \u00b7 Act 2 (SB121)",
+      "source_page": "https://redist.legis.la.gov/2026_Files/2026CONGRESSACT2",
+      "source_crs": "EPSG:4269",
+      "verified_on": "2026-12-08",
+      "district_shapes": {
+        "url": "https://redist.legis.la.gov/2026_Files/Act2Congress/Shapefile/Shapefile%20-%20Act_2_(2026_RS).zip",
+        "sha256": "76bc207311a591dbfe90ff70c59cdec548ef402ef246783c214642151f359ca4"
+      },
+      "parish_roster": {
+        "url": "https://redist.legis.la.gov/2026_Files/Act2Congress/Reports/Report%20-%20Population%20and%20Party%20by%20Parish.pdf",
+        "sha256": "7cb6db878ce36e0967dd73291d8b99278200286e1a031439316c29e6e4c1295b"
+      }
+    }
+  },
+  "web_geometry": {
+    "crs": "EPSG:4326",
+    "coordinate_precision_degrees": 1e-05,
+    "generalization": "The Legislature validated Census voting districts are dissolved to 64 parish masks. The masks clip the adopted shapes using a 0.000001 degree NAD83 precision grid and official memberships from each plan\u2019s parish report. Shared edges are simplified together in EPSG:5070 with a 125 meter area based tolerance and exported in WGS84. Layers are generalized for display. Consult the Legislature source for legal delineation.",
+    "transfer_rule": "A district is listed under received_from when its intersection with a different prior district inside the same parish exceeds both 0.1 square kilometer and 0.1% of the whole parish. Areas include water. Lists omit smaller changes, and do not measure voter or population movement.",
+    "participation": "Only the 2026 layer includes participation. Counts come from the archived Secretary of State December election parish workbook, summed by parish and congressional district. No election and no published rows are separate statuses with empty counts."
+  }
+}

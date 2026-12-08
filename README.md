@@ -127,3 +127,22 @@ Copyright 2026 Tia Fields / Provisional Consulting LLC. Analysis under CC BY 4.0
 ## October 28 polling and Central Time update
 
 The public Polling section includes the 419 respondent District 6 survey from a confidential source verified by Tia Fields, with a pull date of October 28, 2026. Pull date is distinct from the unspecified survey field dates. All ten initial ballot percentages are displayed separately from the JMC survey. Central Time is used across report labels and metadata. See `docs/POLLING_METHODS.md` for disclosure and interpretation rules.
+
+### District maps and GIS downloads
+
+The district explorer compares Louisiana’s 2024 Act 2 (SB 8) and 2026 Act 2 (SB 121). The December report uses the congressional district code in the Secretary of State’s detailed workbook. For a split parish, each count covers ballots across all contests in that district portion. The historical boundary layer carries no December election counts. The participation map uses the entire parish early and absentee count as the denominator for each group’s share.
+
+The dashboard provides public GeoJSON links for ArcGIS Online and a GeoPackage for ArcGIS Pro or QGIS. The Esri Web Map definition references the three public files and includes styling, popups and bookmarks. An ArcGIS author can create a Web Map item in their organization using that definition as the item data. The site serves the layers directly from its own publication. Sources, vintages and individual map downloads are linked beside the explorer.
+
+To regenerate a release, restore the pinned source files, run the December data build, then build geography, printable briefs, website and GIS downloads in order.
+
+```sh
+python scripts/restore_participation_sources.py
+python scripts/build_december_early_voting.py
+python scripts/build_district_geography.py
+python scripts/build_district_briefs.py
+python scripts/render_runoff_early_voting.py
+python scripts/build_gis_downloads.py
+```
+
+The geography build requires pyshp 2.x, Shapely 2.1 or later, pyproj 3.x and pdftotext. The PDF build uses ReportLab, Pillow with WebP support and fontTools. The GeoPackage build uses GDAL with ogr2ogr. The published site serves prebuilt files to readers.

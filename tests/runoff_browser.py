@@ -1,8 +1,11 @@
 """Exercise the public December report with and without JavaScript."""
 import json
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect
+
+from district_explorer_checks import check_explorer
 
 
 def open_november_archive(page):
@@ -66,6 +69,24 @@ def check_december_map(page, data, scripts):
             section.locator("#dm-measure").select_option(metric)
             assert expected_value in parish.get_attribute("aria-label")
             expect(section.locator("#dm-detail")).to_contain_text(expected_value)
+        section.locator("#dm-measure").select_option("black")
+        raw = next(r for r in data["parishes"] if r["parish_code"] == "17")
+        expected_share = f"{100 * raw['black'] / raw['total']:.2f}%"
+        section.locator("#dm-units").select_option("share")
+        expect(parish).to_have_attribute("aria-label", re.compile(re.escape(expected_share)))
+        table = section.locator(".dm-table")
+        table.locator("summary").click()
+        row = section.locator('#dm-table-body tr[data-code="17"]')
+        expect(row).to_contain_text(f"{raw['black']:,}")
+        expect(row).to_contain_text(expected_share)
+        expect(row).to_contain_text(f"{raw['total']:,}")
+        expect(section.locator('#dm-table-body tr[data-code="36"]')).to_contain_text("No December election")
+        for metric in ("republican", "female", "sex_unallocated"):
+            section.locator("#dm-measure").select_option(metric)
+            expect(row).to_contain_text(f"{100 * raw[metric] / raw['total']:.2f}%")
+        table.locator("summary").click()
+        section.locator("#dm-measure").select_option("total")
+        expect(section.locator("#dm-units")).to_be_disabled()
         parish.focus()
         page.keyboard.press("ArrowRight")
         page.keyboard.press("ArrowLeft")
@@ -126,6 +147,7 @@ def check_december_landing(page, data, scripts):
             check_demographic_tables(district_details.locator(f'[data-district="{district["district"]}"]'), district)
     district_details.locator(":scope > summary").click()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+    check_explorer(page, data, scripts)
     check_december_map(page, data, scripts)
 
 

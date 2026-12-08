@@ -4,7 +4,8 @@ from html import escape
 import json
 from pathlib import Path
 
-from december_map import render_december_map
+from december_map import render_december_map, write_participation_layer
+from district_explorer import render_district_explorer
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = "data/processed/early_voting_2026-12-12.json"
@@ -208,6 +209,14 @@ def render(data):
 {district_table(data["districts"])}</div>
 {demographic_section(data, through)}
 {render_december_map(data)}
+{render_district_explorer(data)}
+<details class="dec-disclosure" id="gis-downloads"><summary>Use these maps in ArcGIS or QGIS</summary>
+<p>For desktop use, unzip the GeoPackage to open the parish participation layer and both boundary plans in one file. The 2026 district layer includes reported ballots for each district portion of a parish.</p>
+<p><a href="assets/gis/civic-lens-louisiana.gpkg.zip" download>Download three map layers (GeoPackage ZIP)</a> · <a href="assets/gis/civic-lens.webmap.json" download>Download the Esri Web Map definition (JSON)</a></p>
+<p>In ArcGIS Online Map Viewer, choose <strong>Add layer from URL</strong> and paste the link for the layer you want. <a href="https://doc.esri.com/en/arcgis-online/latest/create-maps/add-layers-from-url.html">Esri instructions</a>.</p>
+<ul><li><a href="data/processed/december_parish_participation.geojson">December parish participation layer</a></li>
+<li><a href="data/processed/parish_districts_2026.geojson">2026 Act 2 boundaries with December participation</a></li>
+<li><a href="data/processed/parish_districts_2024.geojson">2024 Act 2 historical boundaries</a></li></ul></details>
 {profile_picker(data)}
 <details class="dec-disclosure"><summary>Voting methods, military and overseas voters, and voting assistance</summary>
 {breakdown(state, 3)}
@@ -236,7 +245,9 @@ def render(data):
 def main():
     index = ROOT / "index.html"
     html = index.read_text(encoding="utf-8")
-    body = render(json.loads((ROOT / DATA).read_text(encoding="utf-8")))
+    data = json.loads((ROOT / DATA).read_text(encoding="utf-8"))
+    write_participation_layer(data)
+    body = render(data)
     if html.count(START) != 1 or html.count(END) != 1:
         raise ValueError("Could not identify exactly one December early voting section")
     a, final = html.split(START, 1)

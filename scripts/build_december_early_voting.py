@@ -110,6 +110,7 @@ def reconcile_detail(manifest, state, parishes):
     districts = {district: Counter() for district in range(1, 7)}
     seen = set()
     timestamps = set()
+    parish_districts = {}
     grand_sums = []
     num_rows = 0
     for rows, timestamp in workbook_sheets(SOURCES / "parish.xlsx"):
@@ -129,6 +130,7 @@ def reconcile_detail(manifest, state, parishes):
         check(code in parishes and code not in seen and name == parishes[code][0], f"Invalid parish sheet: {label[0]}")
         seen.add(code)
         subtotal = counts(only((r for r in numeric if r.get("A") == "SUM"), "parish subtotal"), DETAIL_COLUMNS)
+        parts = {}
         accumulated = Counter()
         for row in numeric:
             if row.get("A") == "SUM":
@@ -136,8 +138,12 @@ def reconcile_detail(manifest, state, parishes):
             check(row.get("D") in {"01", "02", "03", "04", "05", "06"}, f"Unknown CG code: {row}")
             values = counts(row, DETAIL_COLUMNS)
             accumulated.update(values)
-            districts[int(row["D"])].update(values)
+            district = int(row["D"])
+            districts[district].update(values)
+            parts.setdefault(district, Counter()).update(values)
             num_rows += 1
+        parish_districts[code] = dict(sorted(parts.items()))
+        check(sum(parts.values(), Counter()) == accumulated, f"Congressional portions differ for {name}")
         check(accumulated == subtotal == parishes[code][1], f"Detail totals differ for {name}")
     check(seen == parishes.keys(), "A statewide parish has no matching detail worksheet")
     check(only(grand_sums, "grand total") == state, "Statewide workbooks disagree")
@@ -145,7 +151,7 @@ def reconcile_detail(manifest, state, parishes):
     for values in districts.values():
         combined.update(values)
     check(dict(combined) == state, "District totals differ from the statewide total")
-    return districts, num_rows, only(timestamps, "detail report print time")
+    return districts, parish_districts, num_rows, only(timestamps, "detail report print time")
 
 
 def normalize(name):
@@ -164,7 +170,7 @@ def main():
     for filename, source in manifest["sources"].items():
         check(hashlib.sha256((SOURCES / filename).read_bytes()).hexdigest() == source["sha256"], f"Source hash changed: {filename}")
     state, parish_values, printed = statewide_sheet(manifest)
-    district_values, details, parish_printed = reconcile_detail(manifest, state, parish_values)
+    district_values, parish_districts, details, parish_printed = reconcile_detail(manifest, state, parish_values)
 
     # Reuse the established SOS code to Census GEOID crosswalk, checking names independently.
     previous = json.loads((OUTPUT / "parish_participation_2026-11-03.json").read_text())
@@ -209,6 +215,15 @@ def main():
     provenance = {"election_date": election, "reporting_period_end": data["reporting_period_end"],
                   "report_printed_at": printed, "source_status": data["status"], "source_url": data["source_url"]}
     detail_provenance = {**provenance, "report_printed_at": parish_printed, "source_url": data["detail_source_url"]}
+    portions = {
+        **detail_provenance,
+        "source_sha256": manifest["sources"]["parish.xlsx"]["sha256"],
+        "scope": "Reported early and absentee ballots across all contests. Each portion uses the parish sheet and the official CG field. Missing portions have no published detail rows.",
+        "parishes": dict(sorted(parish_districts.items())),
+    }
+    (OUTPUT / f"early_voting_parish_districts_{election}.json").write_text(
+        json.dumps(portions, separators=(",", ":")) + "\n", encoding="utf-8"
+    )
     write_csv(f"early_voting_parishes_{election}.csv", all_parishes,
               ["parish_code", "geoid", "parish", "status", *numeric_fields], provenance)
     write_csv(f"early_voting_districts_{election}.csv", district_rows, ["district", *numeric_fields], detail_provenance)

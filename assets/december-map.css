@@ -54,3 +54,18 @@
   .dm { break-inside: avoid; }
   .dm #dm-legend i { print-color-adjust: exact; }
 }
+
+.dm #dm-controls { display: flex; flex-wrap: wrap; gap: .5rem .8rem; }
+.dm #dm-controls[hidden] { display: none; }
+.dm #dm-controls label { display: grid; gap: .25rem; }
+.dm #dm-controls select { max-width: 100%; }
+.dm .dm-table { margin: .8rem 0; }
+.dm .dm-table > summary { min-height: 44px; padding: .6rem 0; cursor: pointer; }
+.dm .dm-table table { min-width: 0; width: 100%; border-collapse: collapse; table-layout: auto; }
+.dm .dm-table caption { text-align: left; font-weight: 650; padding: .55rem 0; }
+.dm .dm-table :is(th,td) { border-bottom: 1px solid var(--dm-rule); text-align: right; padding: .35rem .2rem; white-space: normal; font-variant-numeric: tabular-nums; }
+.dm .dm-table th:first-child { text-align: left; }
+@media (max-width: 480px) {
+  .dm .dm-table :is(th,td) { font-size: .8rem; }
+}
+@media print { .dm #dm-controls { display: none; } }

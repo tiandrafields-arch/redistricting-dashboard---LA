@@ -1,0 +1,685 @@
+{
+  "version": "2.30",
+  "authoringApp": "Civic Lens Data",
+  "authoringAppVersion": "1.0",
+  "spatialReference": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  },
+  "baseMap": {
+    "title": "Light gray canvas",
+    "baseMapLayers": [
+      {
+        "id": "grayCanvas",
+        "layerType": "ArcGISTiledMapServiceLayer",
+        "visibility": true,
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer"
+      }
+    ]
+  },
+  "initialState": {
+    "viewpoint": {
+      "targetGeometry": {
+        "xmin": -94.1,
+        "ymin": 28.8,
+        "xmax": -88.7,
+        "ymax": 33.1,
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    }
+  },
+  "bookmarks": [
+    {
+      "name": "Louisiana",
+      "extent": {
+        "xmin": -94.1,
+        "ymin": 28.8,
+        "xmax": -88.7,
+        "ymax": 33.1,
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    },
+    {
+      "name": "East Baton Rouge Parish",
+      "extent": {
+        "xmin": -91.33,
+        "ymin": 30.29,
+        "xmax": -90.82,
+        "ymax": 30.75,
+        "spatialReference": {
+          "wkid": 4326
+        }
+      }
+    }
+  ],
+  "operationalLayers": [
+    {
+      "id": "participation",
+      "title": "December 2026 early and absentee voting by parish",
+      "layerType": "GeoJSON",
+      "url": "https://tiandrafields-arch.github.io/redistricting-dashboard---LA/data/processed/december_parish_participation.geojson",
+      "visibility": true,
+      "opacity": 1,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "classBreaks",
+            "field": "total",
+            "minValue": 0,
+            "defaultLabel": "No reported December election count",
+            "defaultSymbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "outline": {
+                "type": "esriSLS",
+                "style": "esriSLSSolid",
+                "color": [
+                  110,
+                  122,
+                  126,
+                  230
+                ],
+                "width": 0.5
+              }
+            },
+            "classBreakInfos": [
+              {
+                "classMaxValue": 499,
+                "label": "Under 500",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    237,
+                    246,
+                    245,
+                    245
+                  ],
+                  "outline": {
+                    "type": "esriSLS",
+                    "style": "esriSLSSolid",
+                    "color": [
+                      95,
+                      111,
+                      116,
+                      255
+                    ],
+                    "width": 0.5
+                  }
+                }
+              },
+              {
+                "classMaxValue": 1499,
+                "label": "500 to 1,499",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    185,
+                    223,
+                    217,
+                    245
+                  ],
+                  "outline": {
+                    "type": "esriSLS",
+                    "style": "esriSLSSolid",
+                    "color": [
+                      95,
+                      111,
+                      116,
+                      255
+                    ],
+                    "width": 0.5
+                  }
+                }
+              },
+              {
+                "classMaxValue": 4999,
+                "label": "1,500 to 4,999",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    121,
+                    191,
+                    182,
+                    245
+                  ],
+                  "outline": {
+                    "type": "esriSLS",
+                    "style": "esriSLSSolid",
+                    "color": [
+                      95,
+                      111,
+                      116,
+                      255
+                    ],
+                    "width": 0.5
+                  }
+                }
+              },
+              {
+                "classMaxValue": 9999,
+                "label": "5,000 to 9,999",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    57,
+                    144,
+                    133,
+                    245
+                  ],
+                  "outline": {
+                    "type": "esriSLS",
+                    "style": "esriSLSSolid",
+                    "color": [
+                      95,
+                      111,
+                      116,
+                      255
+                    ],
+                    "width": 0.5
+                  }
+                }
+              },
+              {
+                "classMaxValue": 2147483647,
+                "label": "10,000 or more",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    16,
+                    98,
+                    91,
+                    245
+                  ],
+                  "outline": {
+                    "type": "esriSLS",
+                    "style": "esriSLSSolid",
+                    "color": [
+                      95,
+                      111,
+                      116,
+                      255
+                    ],
+                    "width": 0.5
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "popupInfo": {
+        "title": "{parish}",
+        "fieldInfos": [
+          {
+            "fieldName": "parish",
+            "label": "Parish",
+            "visible": true
+          },
+          {
+            "fieldName": "status",
+            "label": "Reporting status",
+            "visible": true
+          },
+          {
+            "fieldName": "total",
+            "label": "All early and absentee ballots",
+            "visible": true
+          },
+          {
+            "fieldName": "in_person",
+            "label": "In person",
+            "visible": true
+          },
+          {
+            "fieldName": "absentee",
+            "label": "Absentee",
+            "visible": true
+          },
+          {
+            "fieldName": "democratic",
+            "label": "Democratic registration",
+            "visible": true
+          },
+          {
+            "fieldName": "republican",
+            "label": "Republican registration",
+            "visible": true
+          },
+          {
+            "fieldName": "no_party",
+            "label": "No party",
+            "visible": true
+          },
+          {
+            "fieldName": "other_party",
+            "label": "Other parties",
+            "visible": true
+          },
+          {
+            "fieldName": "white",
+            "label": "White",
+            "visible": true
+          },
+          {
+            "fieldName": "black",
+            "label": "Black",
+            "visible": true
+          },
+          {
+            "fieldName": "other_race",
+            "label": "Other race",
+            "visible": true
+          },
+          {
+            "fieldName": "female",
+            "label": "Female",
+            "visible": true
+          },
+          {
+            "fieldName": "male",
+            "label": "Male",
+            "visible": true
+          },
+          {
+            "fieldName": "sex_unallocated",
+            "label": "Unclassified sex",
+            "visible": true
+          },
+          {
+            "fieldName": "through",
+            "label": "Activity through",
+            "visible": true
+          }
+        ],
+        "popupElements": [
+          {
+            "type": "fields",
+            "fieldInfos": [
+              {
+                "fieldName": "parish",
+                "label": "Parish",
+                "visible": true
+              },
+              {
+                "fieldName": "status",
+                "label": "Reporting status",
+                "visible": true
+              },
+              {
+                "fieldName": "total",
+                "label": "All early and absentee ballots",
+                "visible": true
+              },
+              {
+                "fieldName": "in_person",
+                "label": "In person",
+                "visible": true
+              },
+              {
+                "fieldName": "absentee",
+                "label": "Absentee",
+                "visible": true
+              },
+              {
+                "fieldName": "democratic",
+                "label": "Democratic registration",
+                "visible": true
+              },
+              {
+                "fieldName": "republican",
+                "label": "Republican registration",
+                "visible": true
+              },
+              {
+                "fieldName": "no_party",
+                "label": "No party",
+                "visible": true
+              },
+              {
+                "fieldName": "other_party",
+                "label": "Other parties",
+                "visible": true
+              },
+              {
+                "fieldName": "white",
+                "label": "White",
+                "visible": true
+              },
+              {
+                "fieldName": "black",
+                "label": "Black",
+                "visible": true
+              },
+              {
+                "fieldName": "other_race",
+                "label": "Other race",
+                "visible": true
+              },
+              {
+                "fieldName": "female",
+                "label": "Female",
+                "visible": true
+              },
+              {
+                "fieldName": "male",
+                "label": "Male",
+                "visible": true
+              },
+              {
+                "fieldName": "sex_unallocated",
+                "label": "Unclassified sex",
+                "visible": true
+              },
+              {
+                "fieldName": "through",
+                "label": "Activity through",
+                "visible": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "districts2024",
+      "title": "2024 Act 2, SB 8 \u00b7 Congressional districts by parish",
+      "layerType": "GeoJSON",
+      "url": "https://tiandrafields-arch.github.io/redistricting-dashboard---LA/data/processed/parish_districts_2024.geojson",
+      "visibility": false,
+      "opacity": 1,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                255,
+                255,
+                0
+              ],
+              "outline": {
+                "type": "esriSLS",
+                "style": "esriSLSSolid",
+                "color": [
+                  17,
+                  95,
+                  100,
+                  235
+                ],
+                "width": 1.4
+              }
+            }
+          }
+        }
+      },
+      "popupInfo": {
+        "title": "{parish} \u00b7 District {district}",
+        "fieldInfos": [
+          {
+            "fieldName": "parish",
+            "label": "Parish",
+            "visible": true
+          },
+          {
+            "fieldName": "district",
+            "label": "Congressional district",
+            "visible": true
+          }
+        ],
+        "popupElements": [
+          {
+            "type": "fields",
+            "fieldInfos": [
+              {
+                "fieldName": "parish",
+                "label": "Parish",
+                "visible": true
+              },
+              {
+                "fieldName": "district",
+                "label": "Congressional district",
+                "visible": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "districts2026",
+      "title": "2026 Act 2, SB 121 \u00b7 Congressional districts by parish",
+      "layerType": "GeoJSON",
+      "url": "https://tiandrafields-arch.github.io/redistricting-dashboard---LA/data/processed/parish_districts_2026.geojson",
+      "visibility": true,
+      "opacity": 1,
+      "layerDefinition": {
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                255,
+                255,
+                0
+              ],
+              "outline": {
+                "type": "esriSLS",
+                "style": "esriSLSSolid",
+                "color": [
+                  47,
+                  38,
+                  62,
+                  235
+                ],
+                "width": 1.4
+              }
+            }
+          }
+        }
+      },
+      "popupInfo": {
+        "title": "{parish} \u00b7 District {district}",
+        "fieldInfos": [
+          {
+            "fieldName": "parish",
+            "label": "Parish",
+            "visible": true
+          },
+          {
+            "fieldName": "district",
+            "label": "Congressional district",
+            "visible": true
+          },
+          {
+            "fieldName": "participation_status",
+            "label": "Reporting status",
+            "visible": true
+          },
+          {
+            "fieldName": "total",
+            "label": "All early and absentee ballots",
+            "visible": true
+          },
+          {
+            "fieldName": "in_person",
+            "label": "In person",
+            "visible": true
+          },
+          {
+            "fieldName": "absentee",
+            "label": "Absentee",
+            "visible": true
+          },
+          {
+            "fieldName": "democratic",
+            "label": "Democratic registration",
+            "visible": true
+          },
+          {
+            "fieldName": "republican",
+            "label": "Republican registration",
+            "visible": true
+          },
+          {
+            "fieldName": "no_party",
+            "label": "No party",
+            "visible": true
+          },
+          {
+            "fieldName": "other_party",
+            "label": "Other parties",
+            "visible": true
+          },
+          {
+            "fieldName": "white",
+            "label": "White",
+            "visible": true
+          },
+          {
+            "fieldName": "black",
+            "label": "Black",
+            "visible": true
+          },
+          {
+            "fieldName": "other_race",
+            "label": "Other race",
+            "visible": true
+          },
+          {
+            "fieldName": "female",
+            "label": "Female",
+            "visible": true
+          },
+          {
+            "fieldName": "male",
+            "label": "Male",
+            "visible": true
+          },
+          {
+            "fieldName": "sex_unallocated",
+            "label": "Unclassified sex",
+            "visible": true
+          },
+          {
+            "fieldName": "reporting_period_end",
+            "label": "Activity through",
+            "visible": true
+          }
+        ],
+        "popupElements": [
+          {
+            "type": "fields",
+            "fieldInfos": [
+              {
+                "fieldName": "parish",
+                "label": "Parish",
+                "visible": true
+              },
+              {
+                "fieldName": "district",
+                "label": "Congressional district",
+                "visible": true
+              },
+              {
+                "fieldName": "participation_status",
+                "label": "Reporting status",
+                "visible": true
+              },
+              {
+                "fieldName": "total",
+                "label": "All early and absentee ballots",
+                "visible": true
+              },
+              {
+                "fieldName": "in_person",
+                "label": "In person",
+                "visible": true
+              },
+              {
+                "fieldName": "absentee",
+                "label": "Absentee",
+                "visible": true
+              },
+              {
+                "fieldName": "democratic",
+                "label": "Democratic registration",
+                "visible": true
+              },
+              {
+                "fieldName": "republican",
+                "label": "Republican registration",
+                "visible": true
+              },
+              {
+                "fieldName": "no_party",
+                "label": "No party",
+                "visible": true
+              },
+              {
+                "fieldName": "other_party",
+                "label": "Other parties",
+                "visible": true
+              },
+              {
+                "fieldName": "white",
+                "label": "White",
+                "visible": true
+              },
+              {
+                "fieldName": "black",
+                "label": "Black",
+                "visible": true
+              },
+              {
+                "fieldName": "other_race",
+                "label": "Other race",
+                "visible": true
+              },
+              {
+                "fieldName": "female",
+                "label": "Female",
+                "visible": true
+              },
+              {
+                "fieldName": "male",
+                "label": "Male",
+                "visible": true
+              },
+              {
+                "fieldName": "sex_unallocated",
+                "label": "Unclassified sex",
+                "visible": true
+              },
+              {
+                "fieldName": "reporting_period_end",
+                "label": "Activity through",
+                "visible": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
