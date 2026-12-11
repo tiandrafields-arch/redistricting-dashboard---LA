@@ -1,0 +1,35 @@
+name: December absentee participation updates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/absentee-updates.yml
+      - scripts/collect_absentee_updates.py
+  schedule:
+    - cron: '23 * 11-13 12 *'
+    - cron: '23 19 14-31 12 *'
+    - cron: '23 19 1-8 1 *'
+permissions:
+  contents: write
+concurrency:
+  group: december-absentee-updates
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/collect_absentee_updates.py
+      - name: Publish validated new snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f data/processed/absentee_updates_20261212.json ]; then
+            git add data/processed/absentee_updates_20261212.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Publish verified absentee participation snapshot"
+              git push origin HEAD:main
+            fi
+          fi

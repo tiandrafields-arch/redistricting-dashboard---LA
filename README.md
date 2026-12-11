@@ -146,3 +146,7 @@ python scripts/build_gis_downloads.py
 ```
 
 The geography build requires pyshp 2.x, Shapely 2.1 or later, pyproj 3.x and pdftotext. The PDF build uses ReportLab, Pillow with WebP support and fontTools. The GeoPackage build uses GDAL with ogr2ogr. The published site serves prebuilt files to readers.
+
+## Subsequent absentee reporting
+
+The separate absentee panel preserves the December 6 baseline and displays newer reconciled statewide and detailed workbook snapshots when available. Net changes since December 6 may include revisions; they are not gross receipts since the December 5 close of in person voting. The scheduled collector validates matching election dates, workbook totals and parish coverage, records source hashes and retrieval times, and retains previous successful snapshots on failure. Archived geography and demographic displays remain dated December 6. Automatic publishing depends on workflow permissions and Pages deployment; run `python scripts/collect_absentee_updates.py` for a manual check.

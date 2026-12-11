@@ -205,7 +205,7 @@ def render(data):
 <div class="dec-overview"><div class="dec-state"><dl class="dec-summary">{cards}</dl>
 <div class="dec-method-bar" aria-hidden="true"><span style="width:{in_person_share:.4f}%"></span></div>
 <p class="dec-method-caption"><span>{in_person_share:.1f}% in person</span><span>{absentee_share:.1f}% absentee</span></p>
-<p>In person early voting ended December 5. The absentee count can grow as registrars receive more ballots.</p></div>
+<p>In person early voting ended December 5. The absentee count can grow as registrars receive more ballots.</p></div><section class="dec-sources" aria-labelledby="absentee-update-title"><h3 id="absentee-update-title">Absentee reporting updates</h3><p>December 6 baseline: 145,244 in person and 34,109 absentee. Newer cumulative reports are checked separately from the archived map and demographic tables below. Net changes may include corrections and are not a count of individual receipts since December 5.</p><p id="absentee-update-status" role="status">No newer verified report displayed. <a href="https://electionstatistics.sos.la.gov/Data/Early_Voting_Statistics/statewide/2026_1212_StatewideStats.xlsx">Official statewide workbook</a>.</p><div id="absentee-update-values"></div><p><a href="data/processed/absentee_updates_20261212.json">Download subsequent verified snapshots (when available)</a></p></section><script defer src="assets/absentee-updates.js"></script>
 {district_table(data["districts"])}</div>
 {demographic_section(data, through)}
 {render_december_map(data)}
