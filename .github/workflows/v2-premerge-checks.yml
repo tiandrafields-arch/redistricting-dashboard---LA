@@ -1,0 +1,59 @@
+name: Civic Lens premerge source and archive checks
+on:
+  push:
+    branches: [v2-civic-lens]
+    paths:
+      - .github/workflows/v2-premerge-checks.yml
+      - scripts/build_v2_racial_vap.py
+      - tests/test_v2_entry_urls.py
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/v2-civic-lens'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preserve exact reviewed Version 1 commit
+        run: |
+          expected=1b414a296f1b3b7c8cf96c52c1aae4b6a39acb6b
+          test "$(git rev-parse origin/main)" = "$expected"
+          if git show-ref --verify --quiet refs/tags/v1-archive; then
+            test "$(git rev-parse 'refs/tags/v1-archive^{commit}')" = "$expected"
+          else
+            git tag v1-archive "$expected"
+            git push origin refs/tags/v1-archive
+          fi
+          test "$(git ls-remote origin refs/tags/v1-archive | cut -f1)" = "$expected"
+          echo "Verified v1-archive at $expected"
+  source:
+    if: github.ref == 'refs/heads/v2-civic-lens'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect official block allocation sources
+        run: python scripts/build_v2_racial_vap.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2-racial-vap-source-review
+          path: test-output/v2-racial-vap-review.json
+  urls:
+    if: github.ref == 'refs/heads/v2-civic-lens'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/test_v2_entry_urls.py
