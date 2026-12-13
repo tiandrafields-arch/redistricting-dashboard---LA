@@ -57,3 +57,6 @@
   #parish-map .audit-table-wrap,#post-election-research .dec-districts,.v2-view .v2-table {overflow:visible;}
   #parish-map .audit-table-wrap table {min-width:0;}
 }
+
+/* Phase 3 tables and controls use local scrolling rather than document overflow. */
+#v2-election-calendar,#v2-boundary-education,#v2-data-catalog,#v2-boundary-only{min-width:0;max-width:100%;margin-block:1.2rem}.v2-card .v2-table{min-width:0;width:100%;max-width:100%}.v2-card .v2-table th:first-child{white-space:normal;min-width:9rem}.v2-controls>label{min-width:0;max-width:100%}.v2-controls select,.v2-controls input{max-width:100%;min-width:0}#v2-precinct-table table th:first-child{min-width:8rem}.v2-table:focus-visible{outline:2px solid #32647d;outline-offset:2px}

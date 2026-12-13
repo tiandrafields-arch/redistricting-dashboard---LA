@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "election": "2026-12-12",
+  "status": "pending",
+  "reviewed": "2026-12-13",
+  "source_index": "https://electionstatistics.sos.la.gov/default.aspx?Stats=Post_Election_Statistics&Type=Statewide",
+  "note": "Audited statewide and parish participation workbooks have not been verified. No turnout or participation gap is inferred."
+}

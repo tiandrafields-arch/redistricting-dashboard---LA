@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "census_vintage": "2020",
+  "status": "official_plan_report_totals",
+  "method": "Compare published total population and voting age population under both enacted plans; identical statewide Census totals. Registration vintages in the reports differ. No race-specific or registered-voter boundary-only decomposition is claimed.",
+  "sources": [
+    {
+      "plan": "2024",
+      "url": "https://redist.legis.la.gov/2024_Files/Act2Congress/Reports/Report%20-%20Congress%20by%20Parish%20-%20Pop%20(2020,%20VAP%20(2020)%20and%20Registration%20(12-2023).pdf",
+      "sha256": "2c6ac7de20ba1fa966e942b0071dbd9ebe1964ebb51487a71e355b44c6a67429",
+      "registration_vintage": "2023-12"
+    },
+    {
+      "plan": "2026",
+      "url": "https://redist.legis.la.gov/2026_Files/Act2Congress/Reports/Report%20-%20Population%20and%20Party%20by%20Parish.pdf",
+      "sha256": "7cb6db878ce36e0967dd73291d8b99278200286e1a031439316c29e6e4c1295b",
+      "registration_vintage": "2025-12"
+    }
+  ],
+  "rows": [
+    {
+      "district": 1,
+      "pop_2024": 776327,
+      "vap_2024": 603907,
+      "pop_2026": 776249,
+      "vap_2026": 603226,
+      "pop_change": -78,
+      "vap_change": -681
+    },
+    {
+      "district": 2,
+      "pop_2024": 776316,
+      "vap_2024": 598204,
+      "pop_2026": 776248,
+      "vap_2026": 598884,
+      "pop_change": -68,
+      "vap_change": 680
+    },
+    {
+      "district": 3,
+      "pop_2024": 776287,
+      "vap_2024": 588557,
+      "pop_2026": 776355,
+      "vap_2026": 586663,
+      "pop_change": 68,
+      "vap_change": -1894
+    },
+    {
+      "district": 4,
+      "pop_2024": 776302,
+      "vap_2024": 593646,
+      "pop_2026": 776337,
+      "vap_2026": 590468,
+      "pop_change": 35,
+      "vap_change": -3178
+    },
+    {
+      "district": 5,
+      "pop_2024": 776285,
+      "vap_2024": 597217,
+      "pop_2026": 776285,
+      "vap_2026": 597119,
+      "pop_change": 0,
+      "vap_change": -98
+    },
+    {
+      "district": 6,
+      "pop_2024": 776240,
+      "vap_2024": 589017,
+      "pop_2026": 776283,
+      "vap_2026": 594188,
+      "pop_change": 43,
+      "vap_change": 5171
+    }
+  ]
+}
