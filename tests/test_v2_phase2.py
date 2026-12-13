@@ -24,6 +24,9 @@ class DataChecks(unittest.TestCase):
   with sync_playwright() as p:
    browser=p.chromium.launch()
    page=browser.new_page()
+   errors=[]
+   page.on("pageerror",lambda error:errors.append(str(error)))
+   page.on("console",lambda message:errors.append(message.text) if message.type=="error" else None)
    page.add_init_script("Date.now=()=>Date.parse('2026-12-13T19:00:00Z')")
    site="https://tiandrafields-arch.github.io/"
    html=(ROOT/"index.html").read_text()
@@ -46,7 +49,7 @@ class DataChecks(unittest.TestCase):
    expect(page.locator("#v2-vtd-review")).to_contain_text("0 discordant")
    expect(page.locator("#v2-precinct-parish-review tbody tr")).to_have_count(28)
    # Test all four routes with the narrow viewport widths in the legacy suite.
-   for width in (320,390,768):
+   for width in (320,390,768,1440):
     page.set_viewport_size({"width":width,"height":844})
     for section in ("overview","parish","explorer","library"):
      page.locator(f'[data-v2-route="{section}"]').click()
@@ -56,5 +59,6 @@ class DataChecks(unittest.TestCase):
    page.goto(site+"?view=race&group=black&measure=share&parish=17#parish-map",wait_until="domcontentloaded")
    expect(page.locator("#november-archive")).to_have_attribute("open","")
    expect(page.locator("#group-select")).to_have_value("black",timeout=20000)
+   self.assertFalse(errors,errors)
    browser.close()
 if __name__=="__main__":unittest.main()

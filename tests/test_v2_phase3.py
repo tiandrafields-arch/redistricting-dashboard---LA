@@ -3,6 +3,7 @@ import csv,json,threading,unittest
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from functools import partial
+from urllib.parse import parse_qs,urlsplit
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
 D=ROOT/"data/processed"
@@ -35,9 +36,25 @@ class Phase3(unittest.TestCase):
   try:
    with sync_playwright() as p:
     b=p.chromium.launch();page=b.new_page(accept_downloads=True)
+    errors=[]
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    page.on("console",lambda message:errors.append(message.text) if message.type=="error" else None)
     url=f"http://127.0.0.1:{server.server_port}/"
     page.goto(url+"?section=planner&cycle=2027",wait_until="domcontentloaded")
     expect(page.locator("html")).to_have_attribute("data-v2-data","ready",timeout=20000)
+    expect(page.locator('[data-calendar-cycle="2027"]')).to_be_visible()
+    expect(page.locator('[data-calendar-cycle="2028"]')).to_be_hidden()
+    # Back restores the calendar from the URL even when the selector's listener runs later.
+    page.locator('[data-v2-route="overview"]').click()
+    page.locator('[data-v2-route="explorer"]').click()
+    page.locator("#v2-cycle").select_option("2028")
+    expect(page.locator('[data-calendar-cycle="2028"]')).to_be_visible()
+    page.go_back(wait_until="domcontentloaded")
+    self.assertEqual(parse_qs(urlsplit(page.url).query)["cycle"],["2027"])
+    expect(page.locator("#v2-cycle")).to_have_value("2027")
+    self.assertFalse(page.locator('[data-calendar-cycle="2027"]').evaluate("node=>node.hidden"))
+    self.assertTrue(page.locator('[data-calendar-cycle="2028"]').evaluate("node=>node.hidden"))
+    page.locator('[data-v2-route="explorer"]').click()
     expect(page.locator('[data-calendar-cycle="2027"]')).to_be_visible()
     expect(page.locator('[data-calendar-cycle="2028"]')).to_be_hidden()
     page.locator("#v2-cycle").select_option("2028")
@@ -48,11 +65,25 @@ class Phase3(unittest.TestCase):
     expect(page.locator("#v2-priority-table")).to_contain_text("135 whole changes")
     with page.expect_download() as result:page.locator("#v2-export").click()
     self.assertIn("whole_geometry_changes",result.value.path().read_text())
-    page.locator("#v2-precinct-parish").select_option("17")
+    page.locator("#resident-parish").select_option("17")
     expect(page.locator("#v2-precinct-table")).to_contain_text("135 matching",timeout=20000)
+    # Election and demographic changes share context without resetting saved planning inputs.
+    page.locator("#v2-goal").fill("65")
+    page.locator("#v2-activity-goal").fill("12")
+    page.locator("#v2-activity-done").fill("3")
+    page.locator("#resident-election").select_option("20261212")
+    expect(page.locator("#v2-goal")).to_have_value("65")
+    expect(page.locator("#v2-activity-goal")).to_have_value("12")
+    expect(page.locator("#v2-activity-done")).to_have_value("3")
+    page.locator("#resident-election").select_option("20261103")
+    page.locator("#v2-equity-dimension").select_option("race")
+    expect(page.locator("#v2-goal")).to_have_value("65")
+    expect(page.locator("#v2-activity-goal")).to_have_value("12")
+    expect(page.locator("#v2-activity-done")).to_have_value("3")
+    expect(page.locator("#v2-goal-readout")).to_contain_text("3 of 12")
     page.locator("#v2-precinct-status").select_option("unresolved")
     expect(page.locator("#v2-precinct-table")).to_contain_text("0 matching")
-    for width in (320,390,768):
+    for width in (320,390,768,1440):
      page.set_viewport_size({"width":width,"height":844})
      for section in ("overview","parish","explorer","library"):
       page.locator(f'[data-v2-route="{section}"]').click()
@@ -75,6 +106,7 @@ class Phase3(unittest.TestCase):
     page.route("**/v2_december_turnout_20261212.json*",lambda r:r.fulfill(json=fixture))
     page.reload(wait_until="domcontentloaded")
     expect(page.locator("#v2-library [data-v2-december-turnout]")).to_contain_text("50.00%")
+    self.assertFalse(errors,errors)
     b.close()
   finally:server.shutdown();server.server_close()
 if __name__=="__main__":unittest.main()

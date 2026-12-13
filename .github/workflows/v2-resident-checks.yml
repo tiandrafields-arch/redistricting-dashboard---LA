@@ -1,17 +1,26 @@
 name: Civic Lens resident experience verification
 on:
   push:
-    branches: [v2-resident-experience]
+    branches: [v2-resident-experience, v2_interface_polish, main]
+  pull_request:
+    branches: [main]
+    paths:
+      - index.html
+      - assets/**
+      - data/**
+      - tests/**
+      - .github/workflows/v2-resident-checks.yml
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser:
-    if: github.ref == 'refs/heads/v2-resident-experience'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,7 +40,101 @@ jobs:
       - run: python tests/test_v2_phase3.py
       - run: python tests/test_v2_entry_urls.py
       - run: python tests/test_v2_resident_experience.py
+      - name: Verify preserved November results and December planner exports
+        run: python tests/test_results_release.py
+      - name: Verify interface polish and immediate URL hydration at all four widths
+        run: python tests/test_v2_interface_polish.py
       - run: python -m pip install numbers-parser openpyxl
       - run: python scripts/audit_v2_numbers_population.py
       - run: python scripts/build_v2_december_turnout.py --help
       - run: python scripts/build_v2_racial_vap.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resident-interface-verification
+          path: test-output/
+          retention-days: 7
+  live_network:
+    name: Real runoff API and browser console verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify branch with real unauthenticated runoff requests
+        run: |
+          python - <<'PY'
+          import json, threading
+          from functools import partial
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, expect
+          root = Path.cwd()
+          output = root / 'test-output/live-network'
+          output.mkdir(parents=True, exist_ok=True)
+          class Quiet(SimpleHTTPRequestHandler):
+              def log_message(self, *args): pass
+          server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(root)))
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+          base = f'http://127.0.0.1:{server.server_port}/'
+          reports = []
+          try:
+              with sync_playwright() as playwright:
+                  browser = playwright.chromium.launch()
+                  for width in (320, 390, 768, 1440):
+                      page = browser.new_page(viewport={'width': width, 'height': 900})
+                      errors, api = [], []
+                      page.on('pageerror', lambda error: errors.append({'exception': str(error)}))
+                      page.on('console', lambda message: errors.append({'console': message.text, 'location': message.location}) if message.type == 'error' else None)
+                      page.on('requestfailed', lambda request: errors.append({'request': request.url, 'failure': request.failure}))
+                      def response_seen(response):
+                          if response.url.startswith('https://api.github.com/'):
+                              item = {'url': response.url, 'status': response.status,
+                                      'remaining': response.headers.get('x-ratelimit-remaining'),
+                                      'reset': response.headers.get('x-ratelimit-reset')}
+                              if response.status >= 400:
+                                  try: item['body'] = response.text()[:1000]
+                                  except Exception: pass
+                              api.append(item)
+                          if response.status >= 400:
+                              errors.append({'http': response.status, 'url': response.url})
+                      page.on('response', response_seen)
+                      page.goto(base + '?live=1', wait_until='networkidle')
+                      expect(page.locator('#resident-rate')).to_have_text('50.25%')
+                      page.locator('#resident-parish').select_option('15')
+                      page.locator('#resident-election').select_option('20261212')
+                      page.locator('#v2-overview .resident-bridge a').click()
+                      expect(page.locator('#v2-explorer')).to_be_visible()
+                      expect(page.locator('#resident-parish')).to_have_value('15')
+                      expect(page.locator('#resident-election')).to_have_value('20261212')
+                      page.goto(base + '?view=overview&group=all&measure=rate&parish=15&live=1#runoffs', wait_until='networkidle')
+                      expect(page.locator('#v2-legacy')).to_have_attribute('open', '')
+                      expect(page.locator('#selection-title')).to_contain_text('Concordia Parish')
+                      expect(page.locator('#runoff-title')).to_be_in_viewport()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                      requests = [item for item in api if '/workflows/runoff-results.yml/runs?' in item['url']]
+                      if len(requests) != 2 or any(item['status'] != 200 for item in requests):
+                          errors.append({'api_verification': 'Both real workflow requests must return HTTP 200'})
+                      reports.append({'width': width, 'errors': errors, 'api': api})
+                      print(json.dumps(reports[-1]), flush=True)
+                      page.close()
+                  browser.close()
+          finally:
+              server.shutdown()
+              server.server_close()
+              (output / 'verification.json').write_text(json.dumps(reports, indent=2))
+          assert len(reports) == 4 and not any(report['errors'] for report in reports), 'Real API verification did not meet zero console and network errors'
+          print('PASS: actual public runoff API, Context Bridge and Concordia route at all four widths; zero console errors')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resident-live-network-verification
+          path: test-output/live-network/
+          retention-days: 7
