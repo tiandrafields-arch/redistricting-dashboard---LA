@@ -43,6 +43,14 @@ class DataChecks(unittest.TestCase):
    expect(page.locator("#v2-vtd-review")).to_contain_text("1,064")
    expect(page.locator("#v2-vtd-review")).to_contain_text("0 discordant")
    expect(page.locator("#v2-precinct-parish-review tbody tr")).to_have_count(28)
+   # Test all four routes with the narrow viewport widths in the legacy suite.
+   for width in (320,390,768):
+    page.set_viewport_size({"width":width,"height":844})
+    for section in ("overview","congressional","planner","library"):
+     page.locator(f'[data-v2-route="{section}"]').click()
+     expect(page.locator(f"#v2-{section}")).to_be_visible()
+     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), (width,section,page.evaluate("document.documentElement.scrollWidth"))
+
    page.goto(site+"?view=race&group=black&measure=share&parish=17#parish-map",wait_until="domcontentloaded")
    expect(page.locator("#november-archive")).to_have_attribute("open","")
    expect(page.locator("#group-select")).to_have_value("black",timeout=20000)

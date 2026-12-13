@@ -20,3 +20,40 @@
 @media print{.v2-nav,.v2-legacy,.v2-heading,.masthead,footer,.v2-no-print{display:none!important}.v2-view:not([hidden]){display:block!important}.v2-table{overflow:visible}.v2-table th,.v2-table td{white-space:normal}}
 
 .v2-grid>*{min-width:0}.v2-demographic{margin:1rem 0;min-width:0}.v2-demographic td .fine{display:inline-block}.v2-demographic table th,.v2-demographic table td{text-align:right}.v2-demographic table th:first-child{text-align:left}.v2-view{min-width:0;max-width:100%}.v2-view .v2-table{max-width:100%}
+
+/* Keep narrow tables inside their own readable scroll region, never clip the page.
+   Grid min-content tracks must not force the parish card or research cards wider. */
+.v2-legacy,.v2-legacy>*,
+#parish-map #view-panel,#parish-map .selection-card,#parish-map #detail-body,
+#parish-map .number-notes,#post-election-research .dec-state,
+#post-election-research .dec-districts,.v2-kpis article,.v2-result {
+  min-width:0;max-width:100%;
+}
+#parish-map .audit-table-wrap {
+  display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;
+  overscroll-behavior-inline:contain;
+}
+#parish-map .audit-table-wrap table {min-width:0;width:100%;white-space:normal;}
+#parish-map .audit-table-wrap :is(th,td) {overflow-wrap:normal;}
+#parish-map .audit-table-wrap caption {white-space:normal;overflow-wrap:anywhere;}
+#post-election-research .dec-districts {
+  overflow-x:auto;overscroll-behavior-inline:contain;
+}
+#post-election-research .dec-overview {grid-template-columns:repeat(2,minmax(0,1fr));}
+.v2-grid,.v2-kpis,.v2-table {min-width:0;max-width:100%;}
+.v2-view .v2-table {width:100%;overflow-x:auto;}
+.v2-nav-inner a {min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;}
+@media (max-width:840px) {
+  #parish-map .explorer,#post-election-research .dec-overview {grid-template-columns:minmax(0,1fr);}
+  .v2-legacy .nav-inner {max-width:100%;min-width:0;overflow-x:auto;}
+}
+@media (max-width:480px) {
+  #parish-map .audit-table-wrap table {min-width:15rem;}
+  #parish-map .audit-table-wrap th,#parish-map .audit-table-wrap td {padding:.35rem .25rem;}
+  .v2-kpis article {padding:.7rem;}
+  .v2-heading h1 {overflow-wrap:break-word;}
+}
+@media print {
+  #parish-map .audit-table-wrap,#post-election-research .dec-districts,.v2-view .v2-table {overflow:visible;}
+  #parish-map .audit-table-wrap table {min-width:0;}
+}
