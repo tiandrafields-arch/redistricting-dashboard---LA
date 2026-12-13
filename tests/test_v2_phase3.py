@@ -11,6 +11,14 @@ class Phase3(unittest.TestCase):
   p=json.loads((D/"v2_fixed_census_population.json").read_text())
   for k,total in (("pop_2024",4657757),("pop_2026",4657757),("vap_2024",3570548),("vap_2026",3570548)):
    self.assertEqual(sum(r[k] for r in p["rows"]),total)
+  for year in (2024,2026):
+   self.assertEqual(sum(r[f"black_vap_{year}"] for r in p["rows"]),1115769)
+   self.assertEqual(sum(r[f"white_vap_{year}"] for r in p["rows"]),2124511)
+   self.assertEqual(sum(r[f"remaining_vap_{year}"] for r in p["rows"]),330268)
+   for r in p["rows"]:
+    self.assertEqual(sum(r[f"{k}_vap_{year}"] for k in ("white","black","remaining")),r[f"vap_{year}"])
+  self.assertEqual(p["rows"][4]["black_vap_change"],37371)
+  self.assertEqual(p["rows"][5]["black_vap_change"],-172173)
   g=json.loads((D/"v2_boundary_education.json").read_text())
   self.assertEqual(len(g["parishes"]),64);self.assertEqual(len(g["precincts"]),3574)
   self.assertEqual(sum(x["changed"] for x in g["parishes"].values()),1064)
@@ -50,6 +58,10 @@ class Phase3(unittest.TestCase):
       page.locator(f'[data-v2-route="{section}"]').click()
       expect(page.locator(f"#v2-{section}")).to_be_visible()
       self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+1"),(width,section))
+      if section=="congressional":
+       expect(page.locator("#v2-racial-vap tbody tr")).to_have_count(8)
+       expect(page.locator("#v2-racial-vap")).to_contain_text("198,366")
+       expect(page.locator("#v2-racial-vap")).to_contain_text("145,838")
     expect(page.locator("#v2-data-catalog tbody tr")).to_have_count(11)
     expect(page.locator("#v2-library [data-v2-december-turnout]")).to_contain_text("Audit pending")
     # Invalid data never replaces pending state with invented turnout.

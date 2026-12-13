@@ -34,11 +34,12 @@ try:
         expect(page.locator("#parish-select")).to_have_value("15")
         expect(page.locator("#map-metric")).to_have_value("rate")
         expect(page.locator("#view-overview")).to_have_attribute("aria-selected","true")
+        expect(page.locator("#selection-title")).to_contain_text("Concordia Parish")
         assert parse_qs(urlsplit(page.url).query)=={"view":["overview"],"group":["all"],"measure":["rate"],"parish":["15"]}
         assert urlsplit(page.url).fragment=="runoffs"
         expect(page.locator("#runoff-title")).to_be_in_viewport()
         assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),width
-        print(f"PASS {width}px: root statewide overview; legacy #runoffs, De Soto parish, original map rate and URL preserved")
+        print(f"PASS {width}px: root statewide overview; legacy #runoffs, Concordia Parish, original map rate and URL preserved")
         page.close()
     browser.close()
 finally:server.shutdown();server.server_close()

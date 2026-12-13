@@ -62,6 +62,14 @@ def main():
         assert (counts[d]["TOT_POP"],counts[d]["VAP_TOTAL"])==(pop,vap),(d,counts[d])
     for k,v in {"TOT_POP":4657757,"VAP_TOTAL":3570548,"VAP_WHITE":2124511,"VAP_BLACK":1115769,"VAP_HISPANIC":223662}.items():
         assert report["statewide"][k]==v,(k,report["statewide"][k],v)
+    published=json.loads((ROOT/"data/processed/v2_fixed_census_population.json").read_text())
+    if "racial_vap_sources" in published:
+        for row in published["rows"]:
+            c=counts[row["district"]]
+            assert row["white_vap_2026"]==c["VAP_WHITE"]
+            assert row["black_vap_2026"]==c["VAP_BLACK"]
+            assert row["remaining_vap_2026"]==sum(c[k] for k in ("VAP_ASIAN","VAP_AMIND","VAP_OTHER"))
+            assert row["hispanic_vap_2026"]==c["VAP_HISPANIC"]
     print("PASS: exact block assignment join, six enacted district controls and statewide race controls")
     print(json.dumps(report,indent=2))
     (OUT/"v2-racial-vap-review.json").write_text(json.dumps(report,indent=2)+"\n")
