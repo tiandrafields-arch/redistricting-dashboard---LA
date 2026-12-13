@@ -198,20 +198,20 @@ jobs:
                       if width in (320, 1440):
                           page.screenshot(path=OUTPUT / f'legacy-{width}.png')
                       workflows = [item for item in api if '/workflows/runoff-results.yml/runs?' in item['url']]
-                      assert len(workflows) == 2 and all(item['status'] == 200 for item in workflows), api
-                      assert not any(errors.values()), errors
-                      record['status'] = 'passed'
+                      record['ui_status'] = 'passed'
+                      record['api_gate'] = len(workflows) == 2 and all(item['status'] == 200 for item in workflows)
+                      record['status'] = 'passed' if record['api_gate'] and not any(errors.values()) else 'failed'
                       record['root_http_status'] = 200
                       record['legacy_http_status'] = 200
                       record['release'] = RELEASE
-                      print(f'PASS {width}px: deployed release, sticky controls, statewide gap, parish comparison, Context Bridge, all seven races, exact Concordia anchor and zero console errors', flush=True)
+                      print(f'UI PASS {width}px: deployed release, sticky controls, statewide gap, parish comparison, Context Bridge, all seven races and exact Concordia anchor', flush=True)
                       print('NETWORK', json.dumps(record), flush=True)
                       page.close()
                   browser.close()
           finally:
               (OUTPUT / 'verification.json').write_text(json.dumps({'production_commit':COMMIT, 'release':RELEASE, 'public_urls':[BASE, BASE + LEGACY], 'readiness':readiness, 'results':reports}, indent=2))
 
-          assert len(reports) == 4 and all(item['status'] == 'passed' for item in reports)
+          assert len(reports) == 4 and all(item['status'] == 'passed' for item in reports), [{'width':item['width'], 'status':item['status'], 'errors':item['errors']} for item in reports]
           print('PASS: both actual public URLs verified at all four widths with zero errors', flush=True)
           PYTHON
       - uses: actions/upload-artifact@v4
