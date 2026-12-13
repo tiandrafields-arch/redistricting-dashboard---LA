@@ -1,0 +1,20 @@
+/* Phase 1 additions only. The existing Civic Lens styles and map layers are retained. */
+.v2-nav-inner{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;align-items:center;min-height:46px;padding-block:.45rem}
+.v2-nav-inner a{font-weight:600;text-decoration:none;color:inherit;padding:.35rem .2rem;border-bottom:2px solid transparent}
+.v2-nav-inner a[aria-current="page"]{border-bottom-color:currentColor}
+.v2-view[hidden]{display:none!important}
+.v2-heading{padding-top:1.5rem}
+.v2-heading h1{margin:.2rem 0 .5rem}
+.v2-kpis,.v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.v2-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v2-kpis article,.v2-card,.v2-result{border:1px solid #bdcddd;border-radius:12px;padding:1rem;background:#fff;color:var(--lens-ink,#172c47)}
+.v2-kpis article strong{display:block;font-size:clamp(1.2rem,2.5vw,2rem);font-variant-numeric:tabular-nums;line-height:1.2;margin:.3rem 0}
+.v2-kpis small,.v2-kpis span{font-size:.86rem}
+.v2-meter{height:15px;background:#dce7ee;border-radius:8px;overflow:hidden;margin:0 0 1rem}.v2-meter span{display:block;height:100%;background:#32647d}
+.v2-status{display:inline-block;font-size:.77rem;color:#234661;background:#e9f2f6;border-radius:4px;padding:.22rem .4rem;margin:.1rem .25rem}
+.v2-result{margin:.55rem 0}.v2-result summary,.v2-legacy>summary{cursor:pointer;font-weight:650}
+.v2-table{overflow-x:auto;margin:.7rem 0}.v2-table table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.v2-table th,.v2-table td{padding:.6rem .65rem;border-bottom:1px solid #d9e3e8;text-align:left;white-space:nowrap}.v2-table caption{text-align:left;font-size:.85rem;margin-bottom:.4rem}
+.v2-legacy{margin:1.5rem 0 2.5rem;border-top:1px solid #bdcddd;padding-top:1rem}.v2-legacy>summary{font-size:1.05rem}.v2-legacy .nav{position:static}
+.v2-controls{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:flex-end;margin:1rem 0}.v2-controls label{display:flex;flex-direction:column;gap:.3rem;font-weight:600;font-size:.9rem}.v2-controls input,.v2-controls select{padding:.55rem;border:1px solid #a8bbc8;border-radius:5px;font:inherit;min-width:0;max-width:100%;background:white;color:#172c47}.v2-controls button{cursor:pointer}.v2-plan-readout{font-size:1rem;font-variant-numeric:tabular-nums}.v2-status-note{font-size:.85rem}.v2-view a:focus-visible,.v2-nav a:focus-visible{outline:2px solid #32647d;outline-offset:3px}
+@media(max-width:720px){.v2-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-grid{grid-template-columns:1fr}.v2-nav-inner{gap:.15rem .65rem}.v2-nav-inner a{font-size:.82rem}.v2-controls label{max-width:100%}}
+@media print{.v2-nav,.v2-legacy,.v2-heading,.masthead,footer,.v2-no-print{display:none!important}.v2-view:not([hidden]){display:block!important}.v2-table{overflow:visible}.v2-table th,.v2-table td{white-space:normal}}
