@@ -1,0 +1,222 @@
+name: Civic Lens public production verification
+on:
+  push:
+    branches: [polish_production_check_c192cff]
+    paths:
+      - .github/workflows/polish-production-verification.yml
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify actual public URLs after production deployment
+        run: |
+          python - <<'PYTHON'
+          """Verify the deployed Civic Lens pages with real public requests."""
+          import json
+          import time
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import parse_qs, urlsplit
+          from urllib.request import Request, urlopen
+
+          from playwright.sync_api import sync_playwright, expect
+
+          BASE = 'https://tiandrafields-arch.github.io/redistricting-dashboard---LA/'
+          LEGACY = '?view=overview&group=all&measure=rate&parish=15#runoffs'
+          RELEASE = '20261213-v2-interface-polish'
+          COMMIT = '8c75ab2b46a3ecce6439174e693839c422bae529'
+          OUTPUT = Path('test-output/production-polish')
+          OUTPUT.mkdir(parents=True, exist_ok=True)
+          reports = []
+          readiness = []
+
+
+          class ReleaseParser(HTMLParser):
+              release = None
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == 'meta' and attrs.get('name') == 'dashboard-release':
+                      self.release = attrs.get('content')
+
+
+          def await_public_release():
+              for attempt in range(12):
+                  with urlopen(Request(BASE, headers={'User-Agent':'Civic Lens production verification'}), timeout=30) as response:
+                      assert response.status == 200, response.status
+                      parser = ReleaseParser()
+                      parser.feed(response.read().decode('utf-8'))
+                      readiness.append({'attempt':attempt + 1, 'http_status':response.status, 'release':parser.release})
+                      print('READINESS', json.dumps(readiness[-1]), flush=True)
+                  if parser.release == RELEASE:
+                      return
+                  if attempt < 11:
+                      time.sleep(5)
+              raise AssertionError('Expected production release did not reach the public URL within the readiness window')
+
+
+          def no_overflow(page):
+              assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1')
+
+
+          def clear_heading(page, selector):
+              page.locator(selector).evaluate("node => node.scrollIntoView({block:'start', behavior:'instant'})")
+              bounds = page.evaluate("""selector => {
+                  const shell = document.querySelector('#resident-navigation').getBoundingClientRect();
+                  const heading = document.querySelector(selector).getBoundingClientRect();
+                  return {shellBottom:shell.bottom, headingTop:heading.top, height:innerHeight};
+              }""", selector)
+              assert bounds['headingTop'] >= bounds['shellBottom'] - 1, bounds
+              assert bounds['headingTop'] < bounds['height'], bounds
+
+
+          def check_sticky(page, section):
+              clear_heading(page, '#v2-' + section + '-title')
+              for distance in (250, 650):
+                  page.evaluate("distance => window.scrollBy({top:distance, behavior:'instant'})", distance)
+                  shell = page.locator('#resident-navigation').bounding_box()
+                  assert shell and abs(shell['y']) <= 1, shell
+                  expect(page.locator('#resident-parish')).to_be_in_viewport()
+                  expect(page.locator('#resident-election')).to_be_in_viewport()
+                  no_overflow(page)
+
+
+          try:
+              await_public_release()
+              with sync_playwright() as playwright:
+                  browser = playwright.chromium.launch()
+                  for width in (320, 390, 768, 1440):
+                      page = browser.new_page(viewport={'width':width, 'height':900})
+                      errors = {'console':[], 'javascript':[], 'http':[], 'requests':[]}
+                      api = []
+                      record = {'width':width, 'status':'running', 'errors':errors, 'api':api}
+                      reports.append(record)
+                      page.on('console', lambda message: errors['console'].append({'message':message.text, 'location':message.location}) if message.type == 'error' else None)
+                      page.on('pageerror', lambda error: errors['javascript'].append(str(error)))
+                      page.on('requestfailed', lambda request: errors['requests'].append({'url':request.url, 'failure':request.failure}))
+                      def record_response(response):
+                          if response.status >= 400:
+                              detail = {'url':response.url, 'status':response.status}
+                              if response.url.startswith('https://api.github.com/'):
+                                  detail['remaining'] = response.headers.get('x-ratelimit-remaining')
+                                  detail['reset'] = response.headers.get('x-ratelimit-reset')
+                                  try: detail['body'] = response.text()[:1000]
+                                  except Exception: pass
+                              errors['http'].append(detail)
+                          if response.url.startswith('https://api.github.com/'):
+                              api.append({'url':response.url, 'status':response.status})
+                      page.on('response', record_response)
+
+                      response = page.goto(BASE, wait_until='networkidle', timeout=45000)
+                      assert response and response.status == 200
+                      expect(page.locator('meta[name="dashboard-release"]')).to_have_attribute('content', RELEASE)
+                      expect(page.locator('html')).to_have_attribute('data-v2-data', 'ready', timeout=30000)
+                      page.evaluate('document.fonts.ready')
+                      expect(page.locator('#v2-overview')).to_be_visible()
+                      expect(page.locator('[data-resident-parish]')).to_have_count(1)
+                      expect(page.locator('[data-resident-election]')).to_have_count(1)
+                      expect(page.locator('#resident-navigation #resident-parish')).to_be_visible()
+                      expect(page.locator('#resident-navigation #resident-election')).to_be_visible()
+                      expect(page.locator('#resident-comparison-label')).to_have_text('Participation gap')
+                      expect(page.locator('#resident-comparison')).to_have_text('1,485,474')
+                      expect(page.locator('#resident-comparison-note')).to_have_text('49.75% of registered voters did not vote')
+                      expect(page.locator('#resident-rate')).to_have_text('50.25%')
+                      assert not parse_qs(urlsplit(page.url).query)
+                      assert page.locator('#v2-app').get_by_text('Resident experience review', exact=True).count() == 0
+                      no_overflow(page)
+                      if width in (320, 1440):
+                          page.screenshot(path=OUTPUT / f'overview-{width}.png', full_page=True)
+
+                      page.locator('#resident-parish').select_option('15')
+                      expect(page.locator('#resident-comparison-label')).to_have_text('Statewide comparison')
+                      expect(page.locator('#resident-comparison')).to_have_text('1.21 pp')
+                      expect(page.locator('#resident-comparison-note')).to_contain_text('Below')
+                      expect(page.locator('#resident-rate')).to_have_text('49.04%')
+                      page.locator('[data-v2-route="parish"]').click()
+                      expect(page.locator('#parish-compare-content tbody tr')).to_have_count(7)
+                      expect(page.locator('#parish-compare-content')).to_contain_text('Concordia Parish')
+                      check_sticky(page, 'parish')
+                      page.locator('[data-v2-route="overview"]').click()
+                      page.locator('#resident-election').select_option('20261212')
+                      expect(page.locator('#resident-takeaway')).to_contain_text('December 12')
+                      expect(page.locator('#resident-rate')).to_have_text('Pending')
+                      page.locator('#v2-overview .resident-bridge a').click()
+                      expect(page.locator('#v2-explorer')).to_be_visible()
+                      expect(page.locator('#resident-parish')).to_have_value('15')
+                      expect(page.locator('#resident-election')).to_have_value('20261212')
+                      query = parse_qs(urlsplit(page.url).query)
+                      assert query['parish'] == ['15'] and query['election'] == ['20261212']
+                      page.locator('#resident-election').select_option('20261103')
+                      expect(page.locator('#explorer-result')).to_contain_text('Concordia Parish')
+                      check_sticky(page, 'explorer')
+                      if page.locator('#v2-election-research').get_attribute('open') is None:
+                          page.locator('#v2-election-research > summary').click()
+                      expect(page.locator('.v2-race-panel:visible')).to_have_count(1)
+                      expect(page.locator('[data-race="senate"]')).to_be_visible()
+                      expect(page.locator('#v2-race-selector [data-race-select]')).to_have_count(7)
+                      for race in ('senate', *(f'house-{number}' for number in range(1, 7))):
+                          tab = page.locator(f'[data-race-select="{race}"]')
+                          tab.click()
+                          expect(tab).to_have_attribute('aria-selected', 'true')
+                          expect(page.locator('.v2-race-panel:visible')).to_have_count(1)
+                          expect(page.locator(f'[data-race="{race}"] table')).to_be_visible()
+                          no_overflow(page)
+                      page.locator('[data-race-select="house-6"]').press('Home')
+                      expect(page.locator('[data-race="senate"]')).to_be_visible()
+                      if width in (320, 1440):
+                          page.locator('#v2-race-selector').scroll_into_view_if_needed()
+                          page.screenshot(path=OUTPUT / f'races-{width}.png')
+
+                      response = page.goto(BASE + LEGACY, wait_until='networkidle', timeout=45000)
+                      assert response and response.status == 200
+                      expect(page.locator('meta[name="dashboard-release"]')).to_have_attribute('content', RELEASE)
+                      expect(page.locator('html')).to_have_attribute('data-v2-data', 'ready', timeout=30000)
+                      page.evaluate('document.fonts.ready')
+                      expect(page.locator('#v2-legacy')).to_have_attribute('open', '')
+                      expect(page.locator('#runoffs')).to_be_visible()
+                      expect(page.locator('#runoff-title')).to_be_in_viewport()
+                      expect(page.locator('#selection-title')).to_contain_text('Concordia Parish')
+                      expect(page.locator('#civic-parish-select')).to_have_value('15')
+                      expect(page.locator('#parish-select')).to_have_value('15')
+                      expect(page.locator('#resident-parish')).to_have_value('15')
+                      expect(page.locator('#map-metric')).to_have_value('rate')
+                      expect(page.locator('#view-overview')).to_have_attribute('aria-selected', 'true')
+                      assert parse_qs(urlsplit(page.url).query) == {'view':['overview'], 'group':['all'], 'measure':['rate'], 'parish':['15']}
+                      assert urlsplit(page.url).fragment == 'runoffs'
+                      clear_heading(page, '#runoff-title')
+                      no_overflow(page)
+                      if width in (320, 1440):
+                          page.screenshot(path=OUTPUT / f'legacy-{width}.png')
+                      workflows = [item for item in api if '/workflows/runoff-results.yml/runs?' in item['url']]
+                      assert len(workflows) == 2 and all(item['status'] == 200 for item in workflows), api
+                      assert not any(errors.values()), errors
+                      record['status'] = 'passed'
+                      record['root_http_status'] = 200
+                      record['legacy_http_status'] = 200
+                      record['release'] = RELEASE
+                      print(f'PASS {width}px: deployed release, sticky controls, statewide gap, parish comparison, Context Bridge, all seven races, exact Concordia anchor and zero console errors', flush=True)
+                      print('NETWORK', json.dumps(record), flush=True)
+                      page.close()
+                  browser.close()
+          finally:
+              (OUTPUT / 'verification.json').write_text(json.dumps({'production_commit':COMMIT, 'release':RELEASE, 'public_urls':[BASE, BASE + LEGACY], 'readiness':readiness, 'results':reports}, indent=2))
+
+          assert len(reports) == 4 and all(item['status'] == 'passed' for item in reports)
+          print('PASS: both actual public URLs verified at all four widths with zero errors', flush=True)
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-lens-production-polish-verification
+          path: test-output/production-polish/
+          retention-days: 7
