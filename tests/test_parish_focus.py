@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from functools import partial
 import csv,json,math,threading
 from playwright.sync_api import sync_playwright
-from runoff_browser import check_december_page, open_november_archive
+from runoff_browser import check_december_page, open_november_archive, open_legacy
 import os
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'test-output';OUT.mkdir(exist_ok=True)
@@ -33,7 +33,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 expected=['runoffs','voting-plan','november-archive','methodology']
-navigation=['december-early','december-demographics','december-parish-map','district-boundaries','december-parish-profile','runoff-candidates','voting-plan','november-archive','methodology']
+navigation=['post-election-research','december-early','december-demographics','december-parish-map','district-boundaries','december-parish-profile','runoff-candidates','voting-plan','november-archive','methodology']
 report={'data':'PASS','parishes':64,'demographic_scope':'Early and absentee participation by race and sex. Audited all voter participation by race.'}
 try:
  with sync_playwright() as pw:
@@ -42,7 +42,11 @@ try:
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.on('response',lambda r:failures.append(r.url) if r.status>=400 and 'favicon' not in r.url else None)
   page.goto(base,wait_until='networkidle');page.wait_for_selector('html[data-parish-ready="true"][data-map-ready="true"]')
-  assert page.locator('#main > section, #main > details').evaluate_all('(es)=>es.map(e=>e.id)')==expected
+  assert page.locator('[data-v2-route]').evaluate_all('(es)=>es.map(e=>e.dataset.v2Route)')==['overview','congressional','planner','library']
+  assert page.locator('[data-v2-view]:visible').evaluate_all('(es)=>es.map(e=>e.dataset.v2View)')==['overview']
+  assert page.locator('#v2-legacy').get_attribute('open') is None
+  assert page.locator('#v2-legacy > section, #v2-legacy > details').evaluate_all('(es)=>es.map(e=>e.id)')==expected
+  open_legacy(page)
   assert page.locator('.nav-inner a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href").slice(1))')==navigation
   assert page.locator('#polling-research,#house-races,#senate-research,#election-results,#early-voting,#calculator').count()==0
   assert page.locator('#runoffs .runoff-card').count()==2
@@ -108,7 +112,7 @@ try:
   page.select_option('#map-metric','all_rate')
   assert 'Denominator' not in rows[0]
   assert 'out of every 100' in page.locator('#detail-body').inner_text()
-  assert 'denominator' not in page.locator('#main').inner_text().lower()
+  assert 'denominator' not in page.locator('#parish-map').inner_text().lower()
   page.click('#start-org-plan');assert page.locator('#vp-tab-org').get_attribute('aria-selected')=='true'
   page.click('#start-voter-plan');assert page.locator('#vp-tab-voter').get_attribute('aria-selected')=='true'
   page.select_option('#parish-select','17');page.click('#view-gender')

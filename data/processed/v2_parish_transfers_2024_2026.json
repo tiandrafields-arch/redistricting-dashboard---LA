@@ -1,0 +1,1000 @@
+{
+  "schema": 1,
+  "source": "data/sources/congressional_plans/source_manifest.json",
+  "method": "Existing verified parish roster and material area intersections (both >0.1 square km and >0.1% of parish). Area includes water. Not exact legal precinct reassignment or population movement.",
+  "parishes": [
+    {
+      "geoid": "22001",
+      "code": "01",
+      "name": "Acadia Parish",
+      "before": [
+        3
+      ],
+      "after": [
+        3
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22003",
+      "code": "02",
+      "name": "Allen Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22005",
+      "code": "03",
+      "name": "Ascension Parish",
+      "before": [
+        1,
+        2,
+        5
+      ],
+      "after": [
+        2,
+        6
+      ],
+      "flows": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "geoid": "22007",
+      "code": "04",
+      "name": "Assumption Parish",
+      "before": [
+        2
+      ],
+      "after": [
+        6
+      ],
+      "flows": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "geoid": "22009",
+      "code": "05",
+      "name": "Avoyelles Parish",
+      "before": [
+        5,
+        6
+      ],
+      "after": [
+        5
+      ],
+      "flows": [
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "geoid": "22011",
+      "code": "06",
+      "name": "Beauregard Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22013",
+      "code": "07",
+      "name": "Bienville Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22015",
+      "code": "08",
+      "name": "Bossier Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22017",
+      "code": "09",
+      "name": "Caddo Parish",
+      "before": [
+        4,
+        6
+      ],
+      "after": [
+        4
+      ],
+      "flows": [
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "geoid": "22019",
+      "code": "10",
+      "name": "Calcasieu Parish",
+      "before": [
+        3,
+        4
+      ],
+      "after": [
+        3,
+        4
+      ],
+      "flows": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "geoid": "22021",
+      "code": "11",
+      "name": "Caldwell Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22023",
+      "code": "12",
+      "name": "Cameron Parish",
+      "before": [
+        3
+      ],
+      "after": [
+        3
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22025",
+      "code": "13",
+      "name": "Catahoula Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22027",
+      "code": "14",
+      "name": "Claiborne Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22029",
+      "code": "15",
+      "name": "Concordia Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22031",
+      "code": "16",
+      "name": "De Soto Parish",
+      "before": [
+        4,
+        6
+      ],
+      "after": [
+        4
+      ],
+      "flows": [
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "geoid": "22033",
+      "code": "17",
+      "name": "East Baton Rouge Parish",
+      "before": [
+        5,
+        6
+      ],
+      "after": [
+        2,
+        6
+      ],
+      "flows": [
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          2
+        ]
+      ]
+    },
+    {
+      "geoid": "22035",
+      "code": "18",
+      "name": "East Carroll Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22037",
+      "code": "19",
+      "name": "East Feliciana Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22039",
+      "code": "20",
+      "name": "Evangeline Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22041",
+      "code": "21",
+      "name": "Franklin Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22043",
+      "code": "22",
+      "name": "Grant Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        5
+      ],
+      "flows": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "geoid": "22045",
+      "code": "23",
+      "name": "Iberia Parish",
+      "before": [
+        3
+      ],
+      "after": [
+        3
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22047",
+      "code": "24",
+      "name": "Iberville Parish",
+      "before": [
+        2
+      ],
+      "after": [
+        2,
+        6
+      ],
+      "flows": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "geoid": "22049",
+      "code": "25",
+      "name": "Jackson Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        5
+      ],
+      "flows": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "geoid": "22051",
+      "code": "26",
+      "name": "Jefferson Parish",
+      "before": [
+        1,
+        2
+      ],
+      "after": [
+        1,
+        2
+      ],
+      "flows": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "geoid": "22053",
+      "code": "27",
+      "name": "Jefferson Davis Parish",
+      "before": [
+        3
+      ],
+      "after": [
+        3
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22055",
+      "code": "28",
+      "name": "Lafayette Parish",
+      "before": [
+        3,
+        6
+      ],
+      "after": [
+        3
+      ],
+      "flows": [
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "geoid": "22057",
+      "code": "29",
+      "name": "Lafourche Parish",
+      "before": [
+        1,
+        2,
+        3
+      ],
+      "after": [
+        1,
+        6
+      ],
+      "flows": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "geoid": "22059",
+      "code": "30",
+      "name": "LaSalle Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22061",
+      "code": "31",
+      "name": "Lincoln Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        5
+      ],
+      "flows": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "geoid": "22063",
+      "code": "32",
+      "name": "Livingston Parish",
+      "before": [
+        1,
+        5
+      ],
+      "after": [
+        6
+      ],
+      "flows": [
+        [
+          1,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "geoid": "22065",
+      "code": "33",
+      "name": "Madison Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22067",
+      "code": "34",
+      "name": "Morehouse Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22069",
+      "code": "35",
+      "name": "Natchitoches Parish",
+      "before": [
+        6
+      ],
+      "after": [
+        4
+      ],
+      "flows": [
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "geoid": "22071",
+      "code": "36",
+      "name": "Orleans Parish",
+      "before": [
+        1,
+        2
+      ],
+      "after": [
+        1,
+        2
+      ],
+      "flows": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "geoid": "22073",
+      "code": "37",
+      "name": "Ouachita Parish",
+      "before": [
+        4,
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "geoid": "22075",
+      "code": "38",
+      "name": "Plaquemines Parish",
+      "before": [
+        1
+      ],
+      "after": [
+        1
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22077",
+      "code": "39",
+      "name": "Pointe Coupee Parish",
+      "before": [
+        6
+      ],
+      "after": [
+        6
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22079",
+      "code": "40",
+      "name": "Rapides Parish",
+      "before": [
+        4,
+        6
+      ],
+      "after": [
+        5
+      ],
+      "flows": [
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "geoid": "22081",
+      "code": "41",
+      "name": "Red River Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22083",
+      "code": "42",
+      "name": "Richland Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22085",
+      "code": "43",
+      "name": "Sabine Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22087",
+      "code": "44",
+      "name": "St. Bernard Parish",
+      "before": [
+        1,
+        2
+      ],
+      "after": [
+        1,
+        2
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22089",
+      "code": "45",
+      "name": "St. Charles Parish",
+      "before": [
+        1,
+        2
+      ],
+      "after": [
+        2,
+        6
+      ],
+      "flows": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "geoid": "22091",
+      "code": "46",
+      "name": "St. Helena Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22093",
+      "code": "47",
+      "name": "St. James Parish",
+      "before": [
+        2
+      ],
+      "after": [
+        2
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22095",
+      "code": "48",
+      "name": "St. John The Baptist Parish",
+      "before": [
+        2
+      ],
+      "after": [
+        2,
+        6
+      ],
+      "flows": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "geoid": "22097",
+      "code": "49",
+      "name": "St. Landry Parish",
+      "before": [
+        6
+      ],
+      "after": [
+        3,
+        5
+      ],
+      "flows": [
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "geoid": "22099",
+      "code": "50",
+      "name": "St. Martin Parish",
+      "before": [
+        3
+      ],
+      "after": [
+        3,
+        6
+      ],
+      "flows": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "geoid": "22101",
+      "code": "51",
+      "name": "St. Mary Parish",
+      "before": [
+        3
+      ],
+      "after": [
+        3
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22103",
+      "code": "52",
+      "name": "St. Tammany Parish",
+      "before": [
+        1
+      ],
+      "after": [
+        1
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22105",
+      "code": "53",
+      "name": "Tangipahoa Parish",
+      "before": [
+        1,
+        5
+      ],
+      "after": [
+        1,
+        5
+      ],
+      "flows": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "geoid": "22107",
+      "code": "54",
+      "name": "Tensas Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22109",
+      "code": "55",
+      "name": "Terrebonne Parish",
+      "before": [
+        3
+      ],
+      "after": [
+        1,
+        3
+      ],
+      "flows": [
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "geoid": "22111",
+      "code": "56",
+      "name": "Union Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22113",
+      "code": "57",
+      "name": "Vermilion Parish",
+      "before": [
+        3
+      ],
+      "after": [
+        3
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22115",
+      "code": "58",
+      "name": "Vernon Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22117",
+      "code": "59",
+      "name": "Washington Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22119",
+      "code": "60",
+      "name": "Webster Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        4
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22121",
+      "code": "61",
+      "name": "West Baton Rouge Parish",
+      "before": [
+        6
+      ],
+      "after": [
+        2,
+        6
+      ],
+      "flows": [
+        [
+          6,
+          2
+        ]
+      ]
+    },
+    {
+      "geoid": "22123",
+      "code": "62",
+      "name": "West Carroll Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22125",
+      "code": "63",
+      "name": "West Feliciana Parish",
+      "before": [
+        5
+      ],
+      "after": [
+        5
+      ],
+      "flows": []
+    },
+    {
+      "geoid": "22127",
+      "code": "64",
+      "name": "Winn Parish",
+      "before": [
+        4
+      ],
+      "after": [
+        5
+      ],
+      "flows": [
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  ],
+  "changed": 27
+}

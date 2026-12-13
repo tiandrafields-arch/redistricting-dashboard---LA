@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from runoff_browser import check_demographic_tables, open_november_archive
+from runoff_browser import check_demographic_tables, open_november_archive, open_legacy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +103,7 @@ def exercise_browser(browser, base):
         context.grant_permissions(["clipboard-read", "clipboard-write"], origin=base.rstrip("/"))
         page = context.new_page()
         page.goto(base)
+        open_legacy(page)
         page.locator("#civic-parish-select").select_option("17")
         expect_selection(page, "17")
         check_east_baton_rouge(page)

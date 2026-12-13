@@ -1,0 +1,38 @@
+"""Cross-check Phase 2 summary, shared results and legacy URL routes."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+import json,unittest
+ROOT=Path(__file__).resolve().parents[1]
+REG=json.loads((ROOT/"data/processed/v2_registration_2026.json").read_text())
+GEO=json.loads((ROOT/"data/processed/v2_parish_transfers_2024_2026.json").read_text())
+class DataChecks(unittest.TestCase):
+ def test_controls(self):
+  self.assertEqual(len(REG["rows"]),12)
+  for r in REG["rows"]:
+   for g in REG["groups"].values():self.assertEqual(sum(r[k] for k in g),r["total"])
+  self.assertEqual(len(GEO["parishes"]),64)
+  self.assertEqual(GEO["changed"],27)
+ def test_live_both_sections(self):
+  with sync_playwright() as p:
+   browser=p.chromium.launch()
+   page=browser.new_page()
+   page.add_init_script("Date.now=()=>Date.parse('2026-12-13T19:00:00Z')")
+   site="https://tiandrafields-arch.github.io/"
+   html=(ROOT/"index.html").read_text()
+   page.route(site+"**",lambda r:r.fulfill(path=ROOT/r.request.url.split(site,1)[1].split("?",1)[0]) if r.request.url.split(site,1)[1].split("?",1)[0] and (ROOT/r.request.url.split(site,1)[1].split("?",1)[0]).is_file() else r.fulfill(body=html,content_type="text/html") if not r.request.url.split(site,1)[1].split("?",1)[0] else r.fulfill(status=404))
+   jobs=[{"name":"Civic Lens | 20261212 | 5 | 2026-12-13T18:30:00Z | na | unofficial | 791/791 | 24/24 | 63=83500 | 66=60718","conclusion":"success"},{"name":"Civic Lens | 20261212 | 6 | 2026-12-13T18:30:00Z | na | unofficial | 541/541 | 11/11 | 60=62091 | 67=80133","conclusion":"success"}]
+   page.route("**/workflows/runoff-results.yml/runs?*",lambda r:r.fulfill(json={"workflow_runs":[{"conclusion":"success","event":"schedule","head_branch":"main","id":123}]}))
+   page.route("**/runs/123/jobs?*",lambda r:r.fulfill(json={"jobs":jobs}))
+   page.goto(site,wait_until="domcontentloaded")
+   expect(page.locator("#v2-overview [data-v2-runoff]")).to_contain_text("83,500",timeout=20000)
+   expect(page.locator("#v2-overview [data-v2-runoff]")).to_contain_text("Unofficial (Dec 13 SOS)")
+   page.locator('[data-v2-route="congressional"]').click()
+   expect(page.locator("#v2-congressional [data-v2-runoff]")).to_contain_text("80,133")
+   expect(page.locator("#v2-cd-summary tbody tr")).to_have_count(6)
+   expect(page.locator("#v2-cd-age tbody tr")).to_have_count(7)
+   expect(page.locator("#v2-parish-transfers tbody tr")).to_have_count(27)
+   page.goto(site+"?view=race&group=black&measure=share&parish=17#parish-map",wait_until="domcontentloaded")
+   expect(page.locator("#november-archive")).to_have_attribute("open","")
+   expect(page.locator("#group-select")).to_have_value("black",timeout=20000)
+   browser.close()
+if __name__=="__main__":unittest.main()

@@ -8,7 +8,16 @@ from playwright.sync_api import expect
 from district_explorer_checks import check_explorer
 
 
+def open_legacy(page):
+    outer = page.locator('details#v2-legacy')
+    if outer.count() and outer.get_attribute('open') is None:
+        outer.locator(':scope > summary').click()
+    if outer.count():
+        expect(outer).to_have_attribute('open', '')
+
+
 def open_november_archive(page):
+    open_legacy(page)
     archive = page.locator("details#november-archive")
     if archive.get_attribute("open") is None:
         archive.locator(":scope > summary").click()
@@ -158,6 +167,7 @@ def check_december_page(browser, base):
         page = browser.new_page(java_script_enabled=scripts, viewport={"width": 320, "height": 800})
         try:
             page.goto(base, wait_until="networkidle")
+            open_legacy(page)
             check_december_landing(page, data, scripts)
             # Reset the parish link used to verify the static fallback.
             if not scripts:

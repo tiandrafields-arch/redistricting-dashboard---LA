@@ -17,4 +17,7 @@ jobs:
       - run: node --check assets/dashboard_router.js
       - run: python -m pip install playwright==1.55.0
       - run: python -m playwright install --with-deps chromium
+      - run: node --check assets/runoff-results.js
+      - run: node --check assets/v2_geography_review.js
       - run: python tests/v2_router_checks.py
+      - run: python tests/test_v2_phase2.py

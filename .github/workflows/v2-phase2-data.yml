@@ -1,0 +1,44 @@
+name: Civic Lens V2 source and geometry validation
+on:
+  push:
+    branches: [v2-civic-lens]
+    paths:
+      - scripts/validate_v2_registration.py
+      - scripts/validate_v2_vtd.py
+      - data/processed/v2_registration_2026.json
+      - .github/workflows/v2-phase2-data.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/v2-civic-lens'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl xlrd numbers-parser pyshp shapely pyproj
+      - name: Validate raw registration and district detail
+        run: python scripts/validate_v2_registration.py
+      - name: Audit Numbers assignments and geographic changes
+        run: python scripts/validate_v2_vtd.py
+      - name: Publish derived verification files to review branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/v2-civic-lens
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/processed/v2_registration_parish_district_2026.csv data/processed/v2_vtd_validation.csv data/processed/v2_vtd_validation.json
+          if test -f data/processed/v2_current_precinct_review.csv; then git add data/processed/v2_current_precinct_review.csv; fi
+          git diff --cached --quiet || git commit -m 'Validate V2 registration and geographic source records'
+          git push origin HEAD:refs/heads/v2-civic-lens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2-phase2-source-review
+          path: |
+            data/processed/v2_registration_parish_district_2026.csv
+            data/processed/v2_vtd_validation.*
+            data/processed/v2_current_precinct_review.csv

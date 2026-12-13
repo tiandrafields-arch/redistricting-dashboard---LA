@@ -13,7 +13,8 @@
   const api = "https://api.github.com/repos/tiandrafields-arch/redistricting-dashboard---LA/actions";
   const runQuery = new URLSearchParams({branch: "main", status: "success", created: "2026-12-07..2027-01-08", per_page: "1"});
   const storageKey = "civic-results-20261212-v2";
-  const publishedWebsite = location.hostname === "tiandrafields-arch.github.io";
+  const v2Panels = [...document.querySelectorAll("[data-v2-runoff]")];
+  const publishedWebsite = location.hostname === "tiandrafields-arch.github.io" || (v2Panels.length > 0 && ["localhost","127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).get("live") === "1");
   let current;
   let lastRun;
   let nextCheck = 0;
@@ -78,6 +79,39 @@
     return now - Date.parse(snapshot.checked) > grace;
   }
 
+  function renderV2(snapshot, unavailable) {
+    if (!v2Panels.length) return;
+    const short = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",timeZone:"America/Chicago"});
+    const share = new Intl.NumberFormat("en-US",{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2});
+    const status = snapshot.official ? "Official" : "Unofficial";
+    const started = districts.every(id=>Object.values(snapshot.races[id].votes).some(v=>v>0));
+    if (!started) return;
+    for (const panel of v2Panels) {
+      const badge = element("span", status+" ("+short.format(new Date(snapshot.checked))+" SOS)", "v2-status");
+      const wrap = element("div",undefined,"v2-table"),table=element("table");
+      table.createCaption().textContent="December 12 reported House candidate votes and shares";
+      const header=table.createTHead().insertRow();
+      for(const name of ["CD","Candidate","Votes","Share","Precincts","Absentee units"]){const th=element("th",name);th.scope="col";header.append(th);}
+      const body=table.createTBody(),margins=[];
+      for (const id of districts) {
+        const race=snapshot.races[id],total=Object.values(race.votes).reduce((a,b)=>a+b,0);
+        for(const [number,name] of ballots[id]) {
+          const row=body.insertRow(),th=element("th",id);th.scope="row";row.append(th);
+          for(const v of [name,numbers.format(race.votes[number]),total?share.format(race.votes[number]/total):"Not available",race.precincts.join("/"),race.absentee.join("/")])row.insertCell().textContent=v;
+        }
+        const v=Object.values(race.votes);margins.push("CD "+id+": "+numbers.format(Math.abs(v[0]-v[1]))+" vote margin"+(total?" ("+(100*Math.abs(v[0]-v[1])/total).toFixed(2)+" percentage points)":""));
+      }
+      wrap.append(table);
+      const stamp=element("p","State source checked "+dates.format(new Date(snapshot.checked))+". "+(snapshot.updated?"Results timestamp "+dates.format(new Date(snapshot.updated))+".":"State results update timestamp unavailable."),"runoff-stamp");
+      const link=element("a","Verified GitHub workflow record");link.href=api.replace("api.github.com/repos/","github.com/")+"/runs/"+(snapshot.run_id||lastRun||"");
+      const note=element("p",snapshot.official?"Official result status is distinct from audited voter participation.":"Reporting completeness does not establish certification or audited turnout.");
+      const content=[badge,wrap,element("p",margins.join(" · ")),stamp,note];
+      if(snapshot.run_id||lastRun)content.push(link);
+      if(unavailable||isStale(snapshot))content.push(element("p","Showing the last verified snapshot; live source may be unavailable or older.","runoff-stale"));
+      panel.replaceChildren(...content);
+    }
+  }
+
   function render(current, unavailable = false) {
     for (const id of districts) {
       const parent = panels.get(id);
@@ -108,11 +142,13 @@
       }
       body.replaceChildren(...content);
     }
+    renderV2(current, unavailable);
   }
 
   function accept(snapshot) {
     if (!valid(snapshot)) throw Error("Unverified results snapshot");
-    if (!current || snapshot.checked >= current.checked) current = snapshot;
+    const started = s => districts.every(id => Object.values(s.races[id].votes).some(v=>v>0));
+    if (!current || (!current.official && snapshot.official) || (current.official===snapshot.official && snapshot.checked >= current.checked && (!started(current)||started(snapshot)))) current = snapshot;
     render(current);
   }
 
@@ -162,6 +198,7 @@
       if (run.id !== lastRun) {
         const jobs = await json(api + "/runs/" + run.id + "/jobs?per_page=10");
         const snapshot = fromJobs(jobs.jobs);
+        snapshot.run_id = run.id;
         accept(snapshot);
         lastRun = run.id;
         try { localStorage.setItem(storageKey, JSON.stringify({id: run.id, snapshot})); } catch { /* Optional offline cache. */ }
@@ -196,6 +233,7 @@
       } catch { /* The verified published file is always available without storage. */ }
     }
     try { accept(await json("data/processed/runoff_results_20261212.json")); } catch { fallback(); }
+    if(v2Panels.length) { try { accept(await json("data/processed/v2_runoff_reference_20261212.json")); } catch { /* Do not invent counts. */ } }
     if (publishedWebsite) {
       if (Date.now() < cutoff) document.addEventListener("visibilitychange", checkWhileOpen);
       // Later visits do one lookup against the fixed historical window. The dated

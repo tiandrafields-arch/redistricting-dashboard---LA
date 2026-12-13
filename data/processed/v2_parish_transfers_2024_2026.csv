@@ -1,0 +1,65 @@
+parish_code,parish,geoid,districts_2024,districts_2026,material_transfers
+01,"Acadia Parish",22001,3,3,
+02,"Allen Parish",22003,4,4,
+03,"Ascension Parish",22005,1;2;5,2;6,1>6;2>6;5>6
+04,"Assumption Parish",22007,2,6,2>6
+05,"Avoyelles Parish",22009,5;6,5,6>5
+06,"Beauregard Parish",22011,4,4,
+07,"Bienville Parish",22013,4,4,
+08,"Bossier Parish",22015,4,4,
+09,"Caddo Parish",22017,4;6,4,6>4
+10,"Calcasieu Parish",22019,3;4,3;4,3>4;4>3
+11,"Caldwell Parish",22021,5,5,
+12,"Cameron Parish",22023,3,3,
+13,"Catahoula Parish",22025,5,5,
+14,"Claiborne Parish",22027,4,4,
+15,"Concordia Parish",22029,5,5,
+16,"De Soto Parish",22031,4;6,4,6>4
+17,"East Baton Rouge Parish",22033,5;6,2;6,5>6;6>2
+18,"East Carroll Parish",22035,5,5,
+19,"East Feliciana Parish",22037,5,5,
+20,"Evangeline Parish",22039,4,4,
+21,"Franklin Parish",22041,5,5,
+22,"Grant Parish",22043,4,5,4>5
+23,"Iberia Parish",22045,3,3,
+24,"Iberville Parish",22047,2,2;6,2>6
+25,"Jackson Parish",22049,4,5,4>5
+26,"Jefferson Parish",22051,1;2,1;2,1>2;2>1
+27,"Jefferson Davis Parish",22053,3,3,
+28,"Lafayette Parish",22055,3;6,3,6>3
+29,"Lafourche Parish",22057,1;2;3,1;6,1>6;2>6;3>1;3>6
+30,"LaSalle Parish",22059,5,5,
+31,"Lincoln Parish",22061,4,5,4>5
+32,"Livingston Parish",22063,1;5,6,1>6;5>6
+33,"Madison Parish",22065,5,5,
+34,"Morehouse Parish",22067,5,5,
+35,"Natchitoches Parish",22069,6,4,6>4
+36,"Orleans Parish",22071,1;2,1;2,1>2;2>1
+37,"Ouachita Parish",22073,4;5,5,4>5
+38,"Plaquemines Parish",22075,1,1,
+39,"Pointe Coupee Parish",22077,6,6,
+40,"Rapides Parish",22079,4;6,5,4>5;6>5
+41,"Red River Parish",22081,4,4,
+42,"Richland Parish",22083,5,5,
+43,"Sabine Parish",22085,4,4,
+44,"St. Bernard Parish",22087,1;2,1;2,
+45,"St. Charles Parish",22089,1;2,2;6,1>6;2>6
+46,"St. Helena Parish",22091,5,5,
+47,"St. James Parish",22093,2,2,
+48,"St. John The Baptist Parish",22095,2,2;6,2>6
+49,"St. Landry Parish",22097,6,3;5,6>3;6>5
+50,"St. Martin Parish",22099,3,3;6,3>6
+51,"St. Mary Parish",22101,3,3,
+52,"St. Tammany Parish",22103,1,1,
+53,"Tangipahoa Parish",22105,1;5,1;5,1>5;5>1
+54,"Tensas Parish",22107,5,5,
+55,"Terrebonne Parish",22109,3,1;3,3>1
+56,"Union Parish",22111,4,4,
+57,"Vermilion Parish",22113,3,3,
+58,"Vernon Parish",22115,4,4,
+59,"Washington Parish",22117,5,5,
+60,"Webster Parish",22119,4,4,
+61,"West Baton Rouge Parish",22121,6,2;6,6>2
+62,"West Carroll Parish",22123,5,5,
+63,"West Feliciana Parish",22125,5,5,
+64,"Winn Parish",22127,4,5,4>5
