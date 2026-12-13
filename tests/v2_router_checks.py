@@ -15,8 +15,11 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         expect(page.locator("html")).to_have_attribute("data-v2-data","ready",timeout=20000)
         expect(page.locator("[data-v2-route]")).to_have_count(4)
         expect(page.locator("#v2-overview")).to_be_visible()
-        assert "1,485,474" in page.locator("#v2-overview").inner_text()
-        page.locator('[data-v2-route="planner"]').click()
+        assert "1,500,524" in page.locator("#v2-overview").inner_text()
+        page.goto(base+"?section=planner",wait_until="domcontentloaded")
+        expect(page.locator("#v2-explorer")).to_be_visible()
+        expect(page.locator("#v2-planner")).to_have_attribute("open","")
+        assert "1,485,474" in page.locator("#v2-election-analysis").text_content()
         expect(page.locator("#v2-planner")).to_be_visible()
         expect(page.locator("#v2-priority-table tbody tr")).to_have_count(64)
         first=page.locator("#v2-priority-table tbody tr").first

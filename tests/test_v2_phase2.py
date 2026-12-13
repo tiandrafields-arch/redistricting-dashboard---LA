@@ -32,9 +32,11 @@ class DataChecks(unittest.TestCase):
    page.route("**/workflows/runoff-results.yml/runs?*",lambda r:r.fulfill(json={"workflow_runs":[{"conclusion":"success","event":"schedule","head_branch":"main","id":123}]}))
    page.route("**/runs/123/jobs?*",lambda r:r.fulfill(json={"jobs":jobs}))
    page.goto(site,wait_until="domcontentloaded")
-   expect(page.locator("#v2-overview [data-v2-runoff]")).to_contain_text("83,500",timeout=20000)
-   expect(page.locator("#v2-overview [data-v2-runoff]")).to_contain_text("Unofficial (Dec 13 SOS)")
-   page.locator('[data-v2-route="congressional"]').click()
+   expect(page.locator("#v2-election-analysis [data-v2-runoff]")).to_contain_text("83,500",timeout=20000)
+   expect(page.locator("#v2-election-analysis [data-v2-runoff]")).to_contain_text("Unofficial (Dec 13 SOS)")
+   page.goto(site+"?section=congressional",wait_until="domcontentloaded")
+   expect(page.locator("#v2-explorer")).to_be_visible()
+   expect(page.locator("#v2-congressional")).to_have_attribute("open","")
    expect(page.locator("#v2-congressional [data-v2-runoff]")).to_contain_text("80,133")
    expect(page.locator("#v2-cd-summary tbody tr")).to_have_count(6)
    expect(page.locator("#v2-cd-age tbody tr")).to_have_count(7)
@@ -46,7 +48,7 @@ class DataChecks(unittest.TestCase):
    # Test all four routes with the narrow viewport widths in the legacy suite.
    for width in (320,390,768):
     page.set_viewport_size({"width":width,"height":844})
-    for section in ("overview","congressional","planner","library"):
+    for section in ("overview","parish","explorer","library"):
      page.locator(f'[data-v2-route="{section}"]').click()
      expect(page.locator(f"#v2-{section}")).to_be_visible()
      assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), (width,section,page.evaluate("document.documentElement.scrollWidth"))

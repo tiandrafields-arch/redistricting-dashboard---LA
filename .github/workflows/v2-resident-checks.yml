@@ -1,0 +1,37 @@
+name: Civic Lens resident experience verification
+on:
+  push:
+    branches: [v2-resident-experience]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/v2-resident-experience'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_v2_parish_neighbors.py --check
+      - run: |
+          node --check assets/dashboard_router.js
+          node --check assets/v2_phase3.js
+          node --check assets/v2_resident_overview.js
+          node --check assets/v2_parish_comparison.js
+          node --check assets/v2_data_explorer.js
+          node --check assets/runoff-results.js
+          node --check assets/v2_geography_review.js
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/v2_router_checks.py
+      - run: python tests/test_v2_phase2.py
+      - run: python tests/test_v2_phase3.py
+      - run: python tests/test_v2_entry_urls.py
+      - run: python tests/test_v2_resident_experience.py
+      - run: python -m pip install numbers-parser openpyxl
+      - run: python scripts/audit_v2_numbers_population.py
+      - run: python scripts/build_v2_december_turnout.py --help
+      - run: python scripts/build_v2_racial_vap.py

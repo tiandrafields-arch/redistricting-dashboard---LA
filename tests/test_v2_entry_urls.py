@@ -20,6 +20,8 @@ try:
             page.goto(base+suffix,wait_until="networkidle")
             expect(page.locator("#v2-overview")).to_be_visible()
             expect(page.locator("#v2-legacy")).not_to_have_attribute("open","")
+            expect(page.locator("#v2-parish")).to_be_hidden()
+            expect(page.locator("#v2-explorer")).to_be_hidden()
             expect(page.locator("#v2-congressional")).to_be_hidden()
             expect(page.locator("#v2-planner")).to_be_hidden()
             expect(page.locator("#v2-library")).to_be_hidden()

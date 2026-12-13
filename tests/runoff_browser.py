@@ -172,7 +172,7 @@ def check_december_page(browser, base):
             # Reset the parish link used to verify the static fallback.
             if not scripts:
                 page.goto(base, wait_until="networkidle")
-            candidate_link = page.locator('a[href="#runoff-candidates"]').first
+            candidate_link = page.locator('#v2-legacy a[href="#runoff-candidates"]').first
             candidate_link.focus()
             page.keyboard.press("Enter")
             page.wait_for_function("location.hash === '#runoff-candidates'")

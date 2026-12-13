@@ -54,11 +54,12 @@ class Phase3(unittest.TestCase):
     expect(page.locator("#v2-precinct-table")).to_contain_text("0 matching")
     for width in (320,390,768):
      page.set_viewport_size({"width":width,"height":844})
-     for section in ("overview","congressional","planner","library"):
+     for section in ("overview","parish","explorer","library"):
       page.locator(f'[data-v2-route="{section}"]').click()
       expect(page.locator(f"#v2-{section}")).to_be_visible()
       self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+1"),(width,section))
-      if section=="congressional":
+      if section=="explorer":
+       if page.locator("#v2-congressional").get_attribute("open") is None:page.locator("#v2-congressional > summary").click()
        expect(page.locator("#v2-racial-vap tbody tr")).to_have_count(8)
        expect(page.locator("#v2-racial-vap")).to_contain_text("198,366")
        expect(page.locator("#v2-racial-vap")).to_contain_text("145,838")
