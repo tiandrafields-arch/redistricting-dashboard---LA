@@ -42,11 +42,15 @@ jobs:
               else:
                   raise AssertionError("Approved resident release not served at public root")
               probe.close()
+              all_errors = []
               for width in (320,390,768,1440):
                   page = b.new_page(viewport={"width":width,"height":900})
                   errors = []
-                  page.on("pageerror",lambda e:errors.append(str(e)))
-                  page.on("console",lambda m:errors.append(m.text) if m.type=="error" else None)
+                  page_errors = []
+                  failed_responses = []
+                  page.on("pageerror",lambda e:page_errors.append(str(e)))
+                  page.on("console",lambda m:errors.append({"message":m.text,"location":m.location}) if m.type=="error" else None)
+                  page.on("response",lambda r:failed_responses.append({"url":r.url,"status":r.status}) if r.status>=400 else None)
                   r=page.goto(base,wait_until="networkidle",timeout=45000)
                   assert r and r.status==200, ("root HTTP",width)
                   expect(page.locator('meta[name="dashboard-release"]')).to_have_attribute("content",release)
@@ -81,12 +85,17 @@ jobs:
                   assert urlsplit(page.url).fragment=="runoffs"
                   expect(page.locator("#runoff-title")).to_be_in_viewport()
                   assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),(width,"legacy overflow")
-                  assert not errors,(width,errors)
-                  print(f"PASS {width}px: legacy HTTP 200, original parameters, Concordia, runoff anchor and zero JS console errors")
+                  print(f"PASS {width}px: legacy HTTP 200, original parameters, Concordia and runoff anchor")
+                  print("NETWORK/CONSOLE",width,failed_responses,errors,"JS EXCEPTIONS",page_errors)
+                  if failed_responses or errors or page_errors:
+                      print("RUNOFF STATUS",page.locator("#runoff-status-5").inner_text()[:900],page.locator("#runoff-status-6").inner_text()[:900])
+                      all_errors.append({"width":width,"responses":failed_responses,"console":errors,"exceptions":page_errors})
                   if width in (390,1440):page.screenshot(path=str(out/f"legacy-{width}.png"),full_page=False)
                   page.close()
               b.close()
-          print("PASS: approved resident release verified at both live URLs across all four widths")
+          print("PASS: approved resident release functional checks at both URLs across all four widths")
+          assert not all_errors, all_errors
+          print("PASS: zero console and network errors")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
