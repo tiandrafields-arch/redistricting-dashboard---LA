@@ -11,6 +11,9 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
     with sync_playwright() as p:
         browser=p.chromium.launch()
         page=browser.new_page(accept_downloads=True)
+        errors=[]
+        page.on("pageerror",lambda error:errors.append(str(error)))
+        page.on("console",lambda message:errors.append(message.text) if message.type=="error" else None)
         page.goto(base,wait_until="domcontentloaded")
         expect(page.locator("html")).to_have_attribute("data-v2-data","ready",timeout=20000)
         expect(page.locator("[data-v2-route]")).to_have_count(4)
@@ -30,7 +33,7 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         page.locator("#v2-parish-search").fill("East Baton Rouge")
         expect(page.locator("#v2-priority-table tbody tr")).to_have_count(1)
         page.locator("#v2-cycle").select_option("2028")
-        page.locator("#v2-goal-parish").select_option("17")
+        page.locator("#resident-parish").select_option("17")
         page.locator("#v2-goal").fill("65")
         expect(page.locator("#v2-goal-readout")).to_contain_text("Goal participants")
         with page.expect_download() as result:
@@ -55,5 +58,6 @@ with socketserver.TCPServer(("127.0.0.1",0),Handler) as server:
         expect(page.locator("#v2-congressional")).to_be_visible()
         page.locator("#v2-congressional a[href='#district-boundaries']").click()
         expect(page.locator("#district-boundaries")).to_be_visible()
+        assert not errors,errors
         browser.close()
         print("PASS: V2 navigation, legacy query state, parish ranking, cycle and local goals, CSV export")

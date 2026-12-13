@@ -1,19 +1,90 @@
-/* Map-scale neighbors, with manual additional comparisons. */
-(()=>{
-"use strict";const C=window.CivicResident,host=document.getElementById("parish-compare-content");if(!C||!host)return;
-let neighbors=null,failed=false,extras=new Set();
-const extra=document.getElementById("comparison-extra");
-function render(){if(!window.CivicBaseline)return;const s=C.read(),p=s.parish,ids=p==="state"?["state"]:[p,"state",...(neighbors?.neighbors[p]||[])];for(const x of extras)if(!ids.includes(x))ids.push(x);
-const e=C.el;host.replaceChildren();if(p==="state")host.append(e("p","Choose a parish to compare neighboring communities, or add any parish below."));
-else if(failed)host.append(e("p","Neighbor reference is unavailable; you can still add parishes manually."));
-else if(!neighbors)host.append(e("p","Loading shared boundary reference."));
-const chart=e("div",null,{class:"resident-chart"});chart.append(e("h3","Turnout comparison"));for(const code of ids)chart.append(C.chartRow(C.name(code),C.record(code,s.election)));host.append(chart);
-const wrap=e("div",null,{class:"v2-table",role:"region",tabindex:"0","aria-label":"Parish turnout comparison"}),t=e("table"),h=t.createTHead().insertRow(),body=t.createTBody();t.createCaption().textContent="Registered and participating voters in the selected election";
-for(const col of ["Place","Registered","Voted","Did not vote","Turnout"])h.append(e("th",col,{scope:"col"}));
-for(const code of ids){const r=C.record(code,s.election),v=C.rate(r),row=body.insertRow();row.append(e("th",C.name(code),{scope:"row"}));for(const val of r?[C.fmt(r.registered),C.fmt(r.voted),C.fmt(r.registered-r.voted),v===null?"Not available":C.percent(v)]:["Not available","Not available","Not available","Not available"])row.insertCell().textContent=val;}wrap.append(t);host.append(wrap);
-if(extras.size)host.append(e("p","Added comparisons: "+[...extras].map(C.name).join(", "),{class:"fine"}));
-}
-document.getElementById("comparison-add").addEventListener("click",()=>{if(extra.value)extras.add(extra.value);render()});document.getElementById("comparison-reset").addEventListener("click",()=>{extras.clear();render()});
-document.addEventListener("civic:resident-state",render);document.addEventListener("civic:baseline-error",()=>{host.textContent="Participation data could not be loaded.";});
-fetch("data/processed/v2_parish_neighbors.json").then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).then(d=>{if(d.schema!==1||Object.keys(d.neighbors).length!==64||d.pair_count!==161||Object.values(d.neighbors).reduce((s,a)=>s+a.length,0)!==322||Object.entries(d.neighbors).some(([p,ns])=>!ns.length||ns.includes(p)||new Set(ns).size!==ns.length||ns.some(n=>!d.neighbors[n]?.includes(p))))throw Error("Invalid neighbor reference");neighbors=d;render();host.dataset.neighborsReady="true";}).catch(()=>{failed=true;render();host.dataset.neighborsReady="error";});if(window.CivicBaseline)render();
+/* Shared boundary neighbors and additional comparison choices. */
+(() => {
+  "use strict";
+  const C = window.CivicResident, host = document.getElementById("parish-compare-content");
+  if (!C || !host) return;
+  let neighbors = null, failed = false;
+  const extras = new Set();
+  const extra = document.getElementById("comparison-extra");
+
+  function validateNeighbors(data) {
+    if (data?.schema !== 1 || !data.neighbors || Object.keys(data.neighbors).length !== 64 || data.pair_count !== 161 || Object.values(data.neighbors).some(values => !Array.isArray(values)) || Object.values(data.neighbors).reduce((sum, values) => sum + values.length, 0) !== 322 || Object.entries(data.neighbors).some(([code, values]) => !values.length || values.includes(code) || new Set(values).size !== values.length || values.some(neighbor => !data.neighbors[neighbor]?.includes(code)))) throw Error("Invalid neighbor reference");
+    return data;
+  }
+  try {
+    if (window.CivicInitial?.neighbors) {
+      neighbors = validateNeighbors(window.CivicInitial.neighbors);
+      host.dataset.neighborsReady = "true";
+    }
+  } catch {
+    failed = true;
+  }
+
+  function render() {
+    const e = C.el;
+    if (!window.CivicBaseline) {
+      host.replaceChildren(e("p", "Participation data is unavailable. Open Sources & Methodology for the published records."));
+      return;
+    }
+    const selection = C.read(), parish = selection.parish;
+    const codes = parish === "state" ? ["state"] : [parish, "state", ...(neighbors?.neighbors[parish] || [])];
+    for (const code of extras) if (!codes.includes(code)) codes.push(code);
+    host.replaceChildren();
+    if (parish === "state") host.append(e("p", "Choose a parish in the control bar to compare its neighbors, or add a comparison below."));
+    else if (!neighbors) host.append(e("p", failed ? "Neighbor reference is unavailable; you can still add parishes manually." : "Use the published neighbor reference or add parishes manually."));
+    const chart = e("div", null, {class: "resident-chart"});
+    chart.append(e("h3", "Turnout comparison"));
+    for (const code of codes) chart.append(C.chartRow(C.name(code), C.record(code, selection.election)));
+    host.append(chart);
+    const wrap = e("div", null, {class: "v2-table", role: "region", tabindex: "0", "aria-label": "Parish turnout comparison"});
+    const table = e("table"), head = table.createTHead().insertRow(), body = table.createTBody();
+    table.createCaption().textContent = "Registered and participating voters in the selected election";
+    for (const column of ["Place", "Registered", "Voted", "Did not vote", "Turnout"]) head.append(e("th", column, {scope: "col"}));
+    for (const code of codes) {
+      const record = C.record(code, selection.election), turnout = C.rate(record), row = body.insertRow();
+      row.append(e("th", C.name(code), {scope: "row"}));
+      const values = record ? [C.fmt(record.registered), C.fmt(record.voted), C.fmt(record.registered - record.voted), turnout === null ? "Not available" : C.percent(turnout)] : ["Not available", "Not available", "Not available", "Not available"];
+      for (const value of values) row.insertCell().textContent = value;
+    }
+    wrap.append(table);
+    host.append(wrap);
+    if (extras.size) host.append(e("p", "Added comparisons: " + [...extras].map(C.name).join(", "), {class: "fine"}));
+    host.dataset.hydrated = "true";
+  }
+
+  function addComparison() {
+    const value = extra.value.trim();
+    const match = window.CivicBaseline?.parishes.find(parish => parish.parish_code === value || parish.name.toLocaleLowerCase("en-US") === value.toLocaleLowerCase("en-US"));
+    extra.setCustomValidity(match ? "" : "Choose a full parish name from the suggestions or enter its two digit parish code.");
+    if (!match) { extra.reportValidity(); return; }
+    extras.add(match.parish_code);
+    extra.value = "";
+    render();
+  }
+  document.getElementById("comparison-add").addEventListener("click", addComparison);
+  extra.addEventListener("input", () => extra.setCustomValidity(""));
+  extra.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); addComparison(); } });
+  document.getElementById("comparison-reset").addEventListener("click", () => {
+    extras.clear();
+    extra.value = "";
+    extra.setCustomValidity("");
+    render();
+  });
+  for (const event of ["civic:resident-state", "civic:baseline", "civic:december-audit"]) document.addEventListener(event, render);
+  document.addEventListener("civic:baseline-error", render);
+  render();
+  fetch("data/processed/v2_parish_neighbors.json")
+    .then(response => { if (!response.ok) throw Error("Unavailable"); return response.json(); })
+    .then(validateNeighbors)
+    .then(data => {
+      neighbors = data;
+      failed = false;
+      host.dataset.neighborsReady = "true";
+      render();
+    })
+    .catch(() => {
+      failed = !neighbors;
+      host.dataset.neighborsReady = neighbors ? "true" : "error";
+      render();
+    });
 })();

@@ -16,6 +16,9 @@ try:
     browser=p.chromium.launch()
     for width in (320,390,768,1440):
         page=browser.new_page(viewport={"width":width,"height":900})
+        errors=[]
+        page.on("pageerror",lambda error:errors.append(str(error)))
+        page.on("console",lambda message:errors.append(message.text) if message.type=="error" else None)
         for suffix in ("","?"):
             page.goto(base+suffix,wait_until="networkidle")
             expect(page.locator("#v2-overview")).to_be_visible()
@@ -41,7 +44,8 @@ try:
         assert urlsplit(page.url).fragment=="runoffs"
         expect(page.locator("#runoff-title")).to_be_in_viewport()
         assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),width
-        print(f"PASS {width}px: root statewide overview; legacy #runoffs, Concordia Parish, original map rate and URL preserved")
+        assert not errors,(width,errors)
+        print(f"PASS {width}px: root statewide overview; legacy #runoffs, Concordia Parish, original map rate and URL preserved; zero console errors")
         page.close()
     browser.close()
 finally:server.shutdown();server.server_close()
