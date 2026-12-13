@@ -1,7 +1,7 @@
 """Cross-check Phase 2 summary, shared results and legacy URL routes."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
-import json,unittest
+import csv,json,unittest
 ROOT=Path(__file__).resolve().parents[1]
 REG=json.loads((ROOT/"data/processed/v2_registration_2026.json").read_text())
 GEO=json.loads((ROOT/"data/processed/v2_parish_transfers_2024_2026.json").read_text())
@@ -12,6 +12,14 @@ class DataChecks(unittest.TestCase):
    for g in REG["groups"].values():self.assertEqual(sum(r[k] for k in g),r["total"])
   self.assertEqual(len(GEO["parishes"]),64)
   self.assertEqual(GEO["changed"],27)
+  v=json.loads((ROOT/"data/processed/v2_vtd_validation.json").read_text())
+  with (ROOT/"data/processed/v2_current_precinct_review.csv").open(newline="") as f: precincts=list(csv.DictReader(f))
+  with (ROOT/"data/processed/v2_current_precinct_changes.csv").open(newline="") as f: changed=list(csv.DictReader(f))
+  self.assertEqual(len(precincts),v["current_precinct_review"]["precinct_rows"])
+  self.assertEqual(len({r["precinct_geoid"] for r in precincts}),len(precincts))
+  self.assertEqual(changed,[r for r in precincts if r["whole_area_change"]])
+  self.assertEqual(len(changed),v["current_precinct_review"]["whole_geometry_changes"])
+  self.assertEqual(sum(v["current_precinct_review"]["by_parish"].values()),len(changed))
  def test_live_both_sections(self):
   with sync_playwright() as p:
    browser=p.chromium.launch()
@@ -31,6 +39,10 @@ class DataChecks(unittest.TestCase):
    expect(page.locator("#v2-cd-summary tbody tr")).to_have_count(6)
    expect(page.locator("#v2-cd-age tbody tr")).to_have_count(7)
    expect(page.locator("#v2-parish-transfers tbody tr")).to_have_count(27)
+   expect(page.locator("#v2-vtd-review")).to_have_attribute("data-review-ready","true",timeout=20000)
+   expect(page.locator("#v2-vtd-review")).to_contain_text("1,064")
+   expect(page.locator("#v2-vtd-review")).to_contain_text("0 discordant")
+   expect(page.locator("#v2-precinct-parish-review tbody tr")).to_have_count(28)
    page.goto(site+"?view=race&group=black&measure=share&parish=17#parish-map",wait_until="domcontentloaded")
    expect(page.locator("#november-archive")).to_have_attribute("open","")
    expect(page.locator("#group-select")).to_have_value("black",timeout=20000)
