@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "method": "Historical census VTD IDs joined to the preserved 2021 validated VTD shapefile. Equal area intersections against both generalized parish district layers: whole only when coverage reconciles within 0.2% and one district covers at least 99.9%. This is a geometry screen, not a legal precinct crosswalk. Split, edge, unmatched and discordant rows are retained; no voter count is allocated.",
+  "counts": {
+    "workbook_rows": 3539,
+    "matched": 3539,
+    "agree": 2961,
+    "uncertain": 578,
+    "whole_area_changes": 772
+  },
+  "parish_summary": [
+    {
+      "geoid": "22001",
+      "agree": 45
+    },
+    {
+      "geoid": "22003",
+      "agree": 29
+    },
+    {
+      "geoid": "22005",
+      "uncertain": 22,
+      "agree": 42,
+      "whole_area_changes": 35
+    },
+    {
+      "geoid": "22007",
+      "agree": 23,
+      "whole_area_changes": 23,
+      "uncertain": 1
+    },
+    {
+      "geoid": "22009",
+      "agree": 39,
+      "uncertain": 10,
+      "whole_area_changes": 18
+    },
+    {
+      "geoid": "22011",
+      "agree": 38,
+      "uncertain": 2
+    },
+    {
+      "geoid": "22013",
+      "agree": 33
+    },
+    {
+      "geoid": "22015",
+      "agree": 69,
+      "uncertain": 4
+    },
+    {
+      "geoid": "22017",
+      "agree": 105,
+      "whole_area_changes": 48,
+      "uncertain": 41
+    },
+    {
+      "geoid": "22019",
+      "agree": 101,
+      "uncertain": 22,
+      "whole_area_changes": 7
+    },
+    {
+      "geoid": "22021",
+      "agree": 19
+    },
+    {
+      "geoid": "22023",
+      "agree": 14
+    },
+    {
+      "geoid": "22025",
+      "agree": 25
+    },
+    {
+      "geoid": "22027",
+      "agree": 25
+    },
+    {
+      "geoid": "22029",
+      "agree": 18,
+      "uncertain": 2
+    },
+    {
+      "geoid": "22031",
+      "agree": 21,
+      "whole_area_changes": 15,
+      "uncertain": 12
+    },
+    {
+      "geoid": "22033",
+      "agree": 138,
+      "whole_area_changes": 89,
+      "uncertain": 75
+    },
+    {
+      "geoid": "22035",
+      "agree": 16,
+      "uncertain": 1
+    },
+    {
+      "geoid": "22037",
+      "agree": 14
+    },
+    {
+      "geoid": "22039",
+      "agree": 52,
+      "uncertain": 4
+    },
+    {
+      "geoid": "22041",
+      "agree": 24
+    },
+    {
+      "geoid": "22043",
+      "agree": 22,
+      "whole_area_changes": 22,
+      "uncertain": 6
+    },
+    {
+      "geoid": "22045",
+      "agree": 37
+    },
+    {
+      "geoid": "22047",
+      "agree": 23,
+      "uncertain": 9,
+      "whole_area_changes": 10
+    },
+    {
+      "geoid": "22049",
+      "agree": 30,
+      "whole_area_changes": 30,
+      "uncertain": 1
+    },
+    {
+      "geoid": "22051",
+      "agree": 226,
+      "uncertain": 48,
+      "whole_area_changes": 1
+    },
+    {
+      "geoid": "22053",
+      "agree": 22
+    },
+    {
+      "geoid": "22055",
+      "uncertain": 14,
+      "agree": 113,
+      "whole_area_changes": 31
+    },
+    {
+      "geoid": "22057",
+      "agree": 46,
+      "whole_area_changes": 22,
+      "uncertain": 24
+    },
+    {
+      "geoid": "22059",
+      "agree": 18,
+      "uncertain": 6
+    },
+    {
+      "geoid": "22061",
+      "agree": 48,
+      "whole_area_changes": 48,
+      "uncertain": 2
+    },
+    {
+      "geoid": "22063",
+      "agree": 67,
+      "whole_area_changes": 67,
+      "uncertain": 12
+    },
+    {
+      "geoid": "22065",
+      "agree": 26
+    },
+    {
+      "geoid": "22067",
+      "agree": 28,
+      "uncertain": 2
+    },
+    {
+      "geoid": "22069",
+      "agree": 46,
+      "whole_area_changes": 46,
+      "uncertain": 4
+    },
+    {
+      "geoid": "22071",
+      "agree": 264,
+      "uncertain": 88,
+      "whole_area_changes": 10
+    },
+    {
+      "geoid": "22073",
+      "uncertain": 25,
+      "agree": 62,
+      "whole_area_changes": 17
+    },
+    {
+      "geoid": "22075",
+      "agree": 14,
+      "uncertain": 2
+    },
+    {
+      "geoid": "22077",
+      "agree": 19,
+      "uncertain": 1
+    },
+    {
+      "geoid": "22079",
+      "agree": 87,
+      "whole_area_changes": 87,
+      "uncertain": 15
+    },
+    {
+      "geoid": "22081",
+      "agree": 16,
+      "uncertain": 2
+    },
+    {
+      "geoid": "22083",
+      "agree": 23
+    },
+    {
+      "geoid": "22085",
+      "agree": 34,
+      "uncertain": 6
+    },
+    {
+      "geoid": "22087",
+      "agree": 19,
+      "uncertain": 12
+    },
+    {
+      "geoid": "22089",
+      "agree": 22,
+      "uncertain": 11,
+      "whole_area_changes": 8
+    },
+    {
+      "geoid": "22091",
+      "agree": 10,
+      "uncertain": 1
+    },
+    {
+      "geoid": "22093",
+      "agree": 18,
+      "uncertain": 1
+    },
+    {
+      "geoid": "22095",
+      "agree": 14,
+      "uncertain": 15,
+      "whole_area_changes": 8
+    },
+    {
+      "geoid": "22097",
+      "agree": 41,
+      "whole_area_changes": 41,
+      "uncertain": 12
+    },
+    {
+      "geoid": "22099",
+      "agree": 27,
+      "whole_area_changes": 2,
+      "uncertain": 2
+    },
+    {
+      "geoid": "22101",
+      "agree": 44,
+      "uncertain": 1
+    },
+    {
+      "geoid": "22103",
+      "agree": 162,
+      "uncertain": 9
+    },
+    {
+      "geoid": "22105",
+      "agree": 68,
+      "uncertain": 17,
+      "whole_area_changes": 4
+    },
+    {
+      "geoid": "22107",
+      "agree": 15,
+      "uncertain": 1
+    },
+    {
+      "geoid": "22109",
+      "uncertain": 6,
+      "agree": 61,
+      "whole_area_changes": 53
+    },
+    {
+      "geoid": "22111",
+      "uncertain": 2,
+      "agree": 26
+    },
+    {
+      "geoid": "22113",
+      "agree": 55
+    },
+    {
+      "geoid": "22115",
+      "agree": 71,
+      "uncertain": 2
+    },
+    {
+      "geoid": "22117",
+      "agree": 35,
+      "uncertain": 6
+    },
+    {
+      "geoid": "22119",
+      "uncertain": 1,
+      "agree": 38
+    },
+    {
+      "geoid": "22121",
+      "agree": 16,
+      "uncertain": 13,
+      "whole_area_changes": 2
+    },
+    {
+      "geoid": "22123",
+      "agree": 17
+    },
+    {
+      "geoid": "22125",
+      "agree": 13
+    },
+    {
+      "geoid": "22127",
+      "agree": 28,
+      "whole_area_changes": 28,
+      "uncertain": 3
+    }
+  ],
+  "numbers_source": "Data/Registration/SB121_VTD_assignment.numbers",
+  "current_precinct_status": "verified_geometry_screen",
+  "current_precinct_review": {
+    "source": "https://redist.legis.la.gov/2026_Files/Shapefiles/2026%20Precinct%20Shapefiles%20%2801-27-2026%29.zip",
+    "sha256": "ee7c4fab405f60fb1e21653605378754ab93b1566c7a1b2e7a010ac349609766",
+    "prior_plan_sha256": "86ba79cd56fb51c41822121a2adebb1b28bc90e8d5f2445b8ae992ed24eb731e",
+    "precinct_rows": 3574,
+    "whole_geometry_changes": 1064,
+    "by_parish": {
+      "22005": 58,
+      "22007": 24,
+      "22009": 20,
+      "22017": 60,
+      "22019": 12,
+      "22031": 16,
+      "22033": 135,
+      "22043": 31,
+      "22047": 13,
+      "22049": 31,
+      "22051": 7,
+      "22055": 38,
+      "22057": 45,
+      "22061": 50,
+      "22063": 80,
+      "22069": 50,
+      "22071": 36,
+      "22073": 27,
+      "22079": 102,
+      "22087": 2,
+      "22089": 15,
+      "22095": 19,
+      "22097": 91,
+      "22099": 2,
+      "22105": 10,
+      "22109": 53,
+      "22121": 11,
+      "22127": 26
+    },
+    "caution": "2026 precinct geometry compared on both plans, not an official election precinct assignment certification. Edge and split units are not classified as whole transfers."
+  }
+}
