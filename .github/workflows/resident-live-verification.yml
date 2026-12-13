@@ -1,0 +1,96 @@
+name: Civic Lens resident live verification
+on:
+  push:
+    branches: [v2-resident-live-verification-0d75bb0]
+    paths:
+      - .github/workflows/resident-live-verification.yml
+permissions:
+  contents: read
+jobs:
+  live:
+    if: github.ref == 'refs/heads/v2-resident-live-verification-0d75bb0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify approved release, resident overview, context bridge and Concordia legacy link
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit, parse_qs
+          from playwright.sync_api import sync_playwright, expect
+          import time
+          base = "https://tiandrafields-arch.github.io/redistricting-dashboard---LA/"
+          release = "20261213-v2-resident"
+          out = Path("test-output/live")
+          out.mkdir(parents=True, exist_ok=True)
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              probe = b.new_page()
+              for _ in range(18):
+                  response = probe.goto(base, wait_until="domcontentloaded", timeout=30000)
+                  if response and response.ok and probe.locator('meta[name="dashboard-release"]').get_attribute("content") == release and probe.locator("#resident-kpis article").count() == 3:
+                      break
+                  time.sleep(5)
+              else:
+                  raise AssertionError("Approved resident release not served at public root")
+              probe.close()
+              for width in (320,390,768,1440):
+                  page = b.new_page(viewport={"width":width,"height":900})
+                  errors = []
+                  page.on("pageerror",lambda e:errors.append(str(e)))
+                  page.on("console",lambda m:errors.append(m.text) if m.type=="error" else None)
+                  r=page.goto(base,wait_until="networkidle",timeout=45000)
+                  assert r and r.status==200, ("root HTTP",width)
+                  expect(page.locator('meta[name="dashboard-release"]')).to_have_attribute("content",release)
+                  expect(page.locator("html")).to_have_attribute("data-v2-data","ready",timeout=30000)
+                  expect(page.locator("#v2-overview")).to_be_visible()
+                  expect(page.locator("#resident-kpis article")).to_have_count(3)
+                  expect(page.locator("#resident-rate")).to_have_text("50.25%")
+                  expect(page.locator("#resident-chart")).to_be_visible()
+                  expect(page.locator("#v2-legacy")).not_to_have_attribute("open","")
+                  assert not parse_qs(urlsplit(page.url).query)
+                  assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),(width,"root overflow")
+                  if width in (390,1440):page.screenshot(path=str(out/f"overview-{width}.png"),full_page=False)
+                  print(f"PASS {width}px: resident root HTTP 200; three cards, audited rate and chart")
+                  page.locator("#resident-parish").select_option("15")
+                  expect(page.locator("#resident-rate")).to_have_text("49.04%")
+                  page.locator("#v2-overview .resident-bridge a").click()
+                  expect(page.locator("#v2-explorer")).to_be_visible()
+                  expect(page.locator("#v2-equity-geo")).to_have_value("15")
+                  expect(page.locator("#explorer-election")).to_have_value("20261103")
+                  print(f"PASS {width}px: Context Bridge preserves Concordia and selected election")
+                  r=page.goto(base+"?view=overview&group=all&measure=rate&parish=15#runoffs",wait_until="networkidle",timeout=45000)
+                  assert r and r.status==200, ("legacy HTTP",width)
+                  expect(page.locator("html")).to_have_attribute("data-v2-data","ready",timeout=30000)
+                  expect(page.locator("#v2-legacy")).to_have_attribute("open","")
+                  expect(page.locator("#runoffs")).to_be_visible()
+                  expect(page.locator("#civic-parish-select")).to_have_value("15")
+                  expect(page.locator("#parish-select")).to_have_value("15")
+                  expect(page.locator("#selection-title")).to_contain_text("Concordia Parish")
+                  expect(page.locator("#map-metric")).to_have_value("rate")
+                  expect(page.locator("#view-overview")).to_have_attribute("aria-selected","true")
+                  assert parse_qs(urlsplit(page.url).query)=={"view":["overview"],"group":["all"],"measure":["rate"],"parish":["15"]}
+                  assert urlsplit(page.url).fragment=="runoffs"
+                  expect(page.locator("#runoff-title")).to_be_in_viewport()
+                  assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),(width,"legacy overflow")
+                  assert not errors,(width,errors)
+                  print(f"PASS {width}px: legacy HTTP 200, original parameters, Concordia, runoff anchor and zero JS console errors")
+                  if width in (390,1440):page.screenshot(path=str(out/f"legacy-{width}.png"),full_page=False)
+                  page.close()
+              b.close()
+          print("PASS: approved resident release verified at both live URLs across all four widths")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resident-live-verification
+          path: test-output/live
+          retention-days: 7
